@@ -3,8 +3,8 @@
 // Runs a TypeScript script with `require`, so it goes through the Babel hook from
 // babelRegister.mjs. (Node would send a `.ts` entry file through its ESM loader, which fails.)
 //
-//   node --no-experimental-strip-types --import ./build/babelRegister.mjs \
-//      -r tsconfig-paths/register ./build/runTs.cjs <script.ts> [args...]
+//   node --import ./build/babelRegister.mjs -r tsconfig-paths/register \
+//      ./build/runTs.cjs <script.ts> [args...]
 //
 // process.argv ends up as [node, script.ts, args...], as it did under ts-node.
 

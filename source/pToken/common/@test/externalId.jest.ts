@@ -123,7 +123,6 @@ describe('ExternalId (unit)', () => {
          parseExternalId(mockSource, [], callback);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback.mock.calls).toEqualRangeless([
             [
                {
@@ -155,7 +154,6 @@ describe('ExternalId (unit)', () => {
          parseExternalId(mockSource, [], callback);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback.mock.calls).toEqualRangeless([
             [
                {
@@ -215,7 +213,6 @@ describe('ExternalId (unit)', () => {
          parseExternalId(mockSource, [], callback);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback.mock.calls).toEqualRangeless([
             [
                {
@@ -254,7 +251,6 @@ describe('ExternalId (unit)', () => {
          parseExternalId(mockSource, [], callback);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback.mock.calls).toEqualRangeless([
             [
                {
@@ -292,7 +288,6 @@ describe('ExternalId (unit)', () => {
          parseExternalId(mockSource, [], callback);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback.mock.calls).toEqualRangeless([
             [
                {
@@ -331,7 +326,6 @@ describe('ExternalId (unit)', () => {
          parseExternalId(mockSource, [], callback);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback.mock.calls).toEqualRangeless([
             [
                {
@@ -360,7 +354,6 @@ describe('ExternalId (unit)', () => {
             parseExternalId(mockSource, [], callback);
             mockSource.respondInAsyncTime();
 
-            // @ts-expect-error 2329/matchers
             expect(callback.mock.calls).toEqualRangeless([
                [
                   {
@@ -388,7 +381,6 @@ describe('ExternalId (unit)', () => {
             parseExternalId(mockSource, [], callback);
             mockSource.respondInAsyncTime();
 
-            // @ts-expect-error 2329/matchers
             expect(callback.mock.calls).toEqualRangeless([
                [
                   {
@@ -424,7 +416,6 @@ describe('ExternalId (unit)', () => {
             parseExternalId(mockSource, [], callback);
             mockSource.respondInAsyncTime();
 
-            // @ts-expect-error 2329/matchers
             expect(callback.mock.calls).toEqualRangeless([
                [
                   {
@@ -454,7 +445,6 @@ describe('ExternalId (unit)', () => {
                const mockSource = new MockSTokenSource([['BOGUS', 'peekWord', ['"', "'"]]]);
 
                resumeParseExternalId(mockSource, 'externalType', sourceStr, undefined, (result) => {
-                  // @ts-expect-error 2329/matchers
                   expect(result).toEqualRangeless({
                      preSpace: sourceStr,
                      externalId: undefined,
@@ -474,7 +464,6 @@ describe('ExternalId (unit)', () => {
                ]);
 
                resumeParseExternalId(mockSource, 'externalType', sourceStr, undefined, (result) => {
-                  // @ts-expect-error 2329/matchers
                   expect(result).toEqualRangeless({
                      preSpace: sourceStr,
                      externalId: new ExternalIdP({
@@ -503,7 +492,6 @@ describe('ExternalId (unit)', () => {
                ]);
 
                resumeParseExternalId(mockSource, 'externalType', sourceStr, undefined, (result) => {
-                  // @ts-expect-error 2329/matchers
                   expect(result).toEqualRangeless({
                      preSpace: sourceStr,
                      externalId: new ExternalIdP({
@@ -539,7 +527,6 @@ describe('ExternalId (unit)', () => {
                      externalTypeSpace: toSToken(' '),
                   },
                   (result) => {
-                     // @ts-expect-error 2329/matchers
                      expect(result).toEqualRangeless({
                         externalId: new ExternalIdP({
                            externalType: toSToken('PUBLIC'),
@@ -574,7 +561,6 @@ describe('ExternalId (unit)', () => {
                      externalTypeSpace: toSToken(' '),
                   },
                   (result) => {
-                     // @ts-expect-error 2329/matchers
                      expect(result).toEqualRangeless({
                         externalId: new ExternalIdP({
                            externalType: toSToken('PUBLIC'),
@@ -604,7 +590,6 @@ describe('ExternalId (unit)', () => {
                      publicSpace: toSToken(' '),
                   },
                   (result) => {
-                     // @ts-expect-error 2329/matchers
                      expect(result).toEqualRangeless({
                         externalId: new ExternalIdP({
                            externalType: toSToken('PUBLIC'),
@@ -633,7 +618,6 @@ describe('ExternalId (unit)', () => {
                      externalTypeSpace: toSToken(' '),
                   },
                   (result) => {
-                     // @ts-expect-error 2329/matchers
                      expect(result).toEqualRangeless({
                         externalId: new ExternalIdP({
                            externalType: toSToken('SYSTEM'),

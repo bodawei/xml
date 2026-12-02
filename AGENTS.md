@@ -24,7 +24,7 @@ pipeline: `basic` → `pToken` → `token` / `xToken` / `flat` → `wellformedne
 
 | Purpose            | Command                                                      |
 | ------------------ | ------------------------------------------------------------ |
-| Jasmine specs      | `npm test` (nodemon; watches and reruns)                     |
+| Vitest, watch mode | `npm test`                                                   |
 | All Vitest specs   | `npm run vitest:all`                                         |
 | One Vitest spec    | `npx vitest run <path> --coverage=false`                     |
 | Type-check         | `npm run check:types` (TypeScript 7; should report no errors) |
@@ -91,25 +91,21 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
 ## Tests
 
 -  Vitest specs live in `source/**/@test/**/*.jest.ts`. Add new tests as Vitest.
--  Jasmine specs live in `source/**/*test.ts` and are run by `npm test`.
--  Do not add new Jasmine specs unless you are extending an existing Jasmine file.
--  The Jasmine scripts (and `build:xmlconf` / `build:flat`) run
-   `node --no-experimental-strip-types --import ./build/babelRegister.mjs -r tsconfig-paths/register`.
+-  Custom matchers are registered by the `setupFiles` in `vitest.config.mts`. To add one,
+   type it in a `declare module 'vitest'` block next to its implementation, as
+   `source/pToken/@test/helper/matchers.ts` does, rather than suppressing the error with
+   `@ts-expect-error` at each call.
+-  `build:xmlconf` and `build:flat` run their TypeScript with
+   `node --import ./build/babelRegister.mjs -r tsconfig-paths/register ./build/runTs.cjs`.
    `babelRegister.mjs` compiles each `.ts` file with Babel as it is required (types are
-   stripped, not checked; `npm run check:types` does that). Keep `--no-experimental-strip-types`:
-   Jasmine 7 always tries `import()` first, and Node's native type stripping would load the
-   `.ts` specs itself, bypassing the Babel hook and `tsconfig-paths` (aliases such as `basic`
-   then fail). With it off, `import()` fails with `ERR_UNKNOWN_FILE_EXTENSION` and Jasmine
-   falls back to `require()`. A `.ts` script run directly as the entry file has no such
-   fallback, so the build scripts go through `build/runTs.cjs`.
--  Jasmine 7 throws on duplicate suite or spec names within a parent. Give each a
-   unique name.
+   stripped, not checked; `npm run check:types` does that). A `.ts` entry file would go
+   through Node's ESM loader, so `build/runTs.cjs` `require()`s it instead.
 -  Import through the `tsconfig.json` path aliases rather than long relative paths.
    If you move a module, update the alias and the relevant `index.ts` export.
 
 ## Definition of done
 
--  Relevant specs pass: `npm run vitest:all` and/or `npm test`.
+-  Relevant specs pass: `npm run vitest:all`.
 -  `npx oxlint` passes for the files you touched (no new errors or warnings).
 -  `npx oxfmt --check` passes for the files you touched.
 -  Type-check your changes: `npm run check:types` should report no errors.

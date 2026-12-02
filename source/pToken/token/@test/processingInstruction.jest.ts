@@ -93,7 +93,6 @@ describe('ProcessingInstructionPToken (unit)', () => {
          parseProcessingInstruction(mockSource, { open: toSToken('<?') }, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ProcessingInstructionPToken({
                open: toSToken('<?'),
@@ -109,7 +108,6 @@ describe('ProcessingInstructionPToken (unit)', () => {
          parseProcessingInstruction(mockSource, { open: toSToken('<?') }, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless({
             open: toSToken('<?'),
             instruction: undefined,

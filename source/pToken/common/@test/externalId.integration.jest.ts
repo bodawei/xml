@@ -18,7 +18,6 @@ describe('parseExternalId()', () => {
          source.addText('PUBLIC "pub.xml"\t"sys.xml">');
 
          parseExternalId(source, [], (result) => {
-            // @ts-expect-error 2329/matchers
             expect(result).toEqualRangeless({
                externalId: {
                   externalType: toSToken('PUBLIC'),
@@ -57,7 +56,6 @@ describe('parseExternalId()', () => {
                system: undefined,
             };
 
-            // @ts-expect-error 2329/matchers
             expect(result).toEqualRangeless({
                externalId,
                nextPropName: 'system',

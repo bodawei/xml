@@ -17,8 +17,8 @@ README goals and the current code; edit, reorder, or replace them as priorities 
 | P7  | done   | Bring all pkg dependencies up to date.                                                  |
 | P8  | done   | Try swapping oxfmt in for prettier.                                                     |
 | P9  | done   | Bring oxlint into the picture.                                                          |
-| P10 | blocked | Replace jest with vitest (migrated; awaiting keep/revert decision)                      |
-| P11 | idea   | Kill jasmine, move those to vitest.                                                     |
+| P10 | done   | Replace jest with vitest.                                                               |
+| P4  | done   | Kill Jasmine; move its specs to Vitest.                                                 |
 | P12 | idea   | Switch to one of the mono repo systems so we can lock down cross "package" dependencies |
 | P13 | idea   | Clarify/fix the impossible to "fix" core of the parsing loop                            |
 | P14 | idea   | Make `xToken` lint-perfect on as near to the stock oxlint settings as possible          |
@@ -43,7 +43,7 @@ line: a clean audit including moderate and low advisories is not reliably achiev
 in a dev-only toolchain.
 
 Scope rule: P7 modernizes every dependency regardless of whether a later project
-(P8, P9, P10, P11) would replace the tool. Replacement is decided later, from a
+(P4, P8, P9, P10) would replace the tool. Replacement is decided later, from a
 current baseline rather than a four-year-old one.
 
 ### Current state
@@ -279,7 +279,7 @@ Jest was innovative in its time, but last I saw it had a tiny team working on it
 
 ### Current state
 
-**Migration implemented and verified on 2026-11-11; waiting on the keep/revert decision.**
+**Done.** Migration implemented and verified on 2026-11-11; kept, and merged in #48.
 
 All 265 suites and 9768 tests pass under Vitest 5.1.0, the 68 inline snapshots match
 unchanged, and `npm run check:types` is clean. Coverage is 98.09 / 98.31 / 98.46 /
@@ -311,8 +311,8 @@ JSON loader rejects its lone surrogate escape, and the config, dependency, tscon
 and CI swap. Full detail, including the six tests that needed behavioural changes,
 is in `doc/vitestMigration.md`.
 
-Open decisions: keep or revert; whether to rename `*.jest.ts` (still used because
-`.test.ts` belongs to Jasmine); v8 versus istanbul coverage; keep `threads`.
+Decided: keep Vitest. Still open: whether to rename `*.jest.ts` (tracked in P4, which
+removed Jasmine); v8 versus istanbul coverage; keep `threads`.
 
 ### Next actions
 
@@ -320,9 +320,8 @@ Open decisions: keep or revert; whether to rename `*.jest.ts` (still used becaus
 -  [x] Replace Jest with Vitest, including configuration and test updates.
 -  [x] Measure Vitest's performance.
 -  [x] Report the performance change and the code changes required.
--  [ ] Human decides whether to proceed.
--  [ ] If yes, merge this migration (or apply the decided naming/coverage changes).
-       If no, revert the branch.
+-  [x] Human decides whether to proceed: kept.
+-  [x] Merge the migration (#48).
 
 
 ## P14: Make `xToken` lint-perfect on close-to-stock oxlint settings
@@ -519,24 +518,43 @@ with no Node-only APIs on the core path.
 -  [ ] Inventory Node-only dependencies and decide replacements or adapters.
 -  [ ] Add a minimal browser smoke test and a bundling step.
 
-## P4: Consolidate the test suites on Jest
+## P4: Consolidate the test suites on Vitest
 
 **Goal:** Have one test runner, so there is one convention and one command.
 
 **Done when:** No Jasmine specs remain, `build/jasmine.json` is removed, and
-`npm test` runs the Jest suite.
+`npm test` runs the Vitest suite.
 
-**Current state:** Jest covers most of the repo (`*.jest.ts`, 265 suites). Jasmine
-still runs 336 specs via `npm test` and nodemon.
+**Current state:** Done on 2026-12-02. This item absorbed P11 ("Kill jasmine, move those
+to vitest"), which duplicated it.
+
+All 58 Jasmine specs are now Vitest `*.jest.ts` files in place (`source/simpleobj`'s one
+moved into a new `@test/`), and all 336 tests pass. `npm run vitest:all` runs 323 files /
+10104 tests (265 / 9768 before, plus the 336). Jasmine, `@types/jasmine`, nodemon,
+`build/jasmine.json`, the `test:jasmine` script and its CI job are gone, and `npm test` is
+`vitest --watch`.
+
+The port followed P10's conventions: `done` callbacks became promises, `jasmine.createSpy`
+became `vi.fn()`, and `spyOn` became `vi.spyOn(...).mockImplementation(() => undefined)`
+(Jasmine spies stub by default; Vitest's call through). The two custom matchers from
+`beforeJasmine.ts` now live, typed, in `source/pToken/@test/helper/matchers.ts` with their spec
+beside them. Typing them made 144 `// @ts-expect-error 2329/matchers` comments in pToken specs
+unnecessary, so those were removed. The build scripts no longer pass
+`--no-experimental-strip-types`; both produce byte-identical output without it.
+
+Coverage is unchanged (98.09 / 98.31 / 98.46 / 98.08), because `vitest.config.mts` measures only
+a curated list of modules and `token`, most of `expand`, `node` and `simpleobj` are not on it.
+The ported specs exercise them, but adding them to that list is a separate decision.
 
 **Next actions:**
 
--  [ ] Inventory the remaining Jasmine files and their helpers.
--  [ ] Port them to `@test/*.jest.ts`, keeping the existing coverage.
--  [ ] Remove the Jasmine config, nodemon script, and the `--no-experimental-strip-types` workaround.
--  [ ] Update `AGENTS.md` and the README once the switch is complete.
+-  [x] Inventory the remaining Jasmine files and their helpers.
+-  [x] Port them to `@test/*.jest.ts`, keeping the existing coverage.
+-  [ ] Decide whether to rename `*.jest.ts` now that `.test.ts` is free (open from P10).
+-  [x] Remove the Jasmine config, nodemon script, and the `--no-experimental-strip-types` workaround.
+-  [x] Update `AGENTS.md` and the README once the switch is complete.
 
-**Notes:** none outstanding.
+**Notes:** Rename and coverage scope are left open and do not block `done`.
 
 ## P5: Toolchain modernization
 

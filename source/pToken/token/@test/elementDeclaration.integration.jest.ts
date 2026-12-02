@@ -36,7 +36,6 @@ describe('elementDeclaration', () => {
                   close: toSToken('>'),
                });
 
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(expected);
                done?.();
             });
@@ -70,7 +69,6 @@ describe('elementDeclaration', () => {
                   close: toSToken('>'),
                });
 
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(expected);
                done?.();
             });
@@ -1056,7 +1054,6 @@ describe('elementDeclaration', () => {
             source.endText();
 
             parseElementDeclaration(source, { open: toSToken('<!') }, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result.unexpanded).toEqualRangeless({
                   tokens: [
                      new ParameterEntityReferencePToken({
@@ -1104,7 +1101,6 @@ describe('elementDeclaration', () => {
                      close: toSToken('>'),
                   });
 
-                  // @ts-expect-error 2329/matchers
                   expect(result).toEqualRangeless(expected);
                   done?.();
                },
@@ -1195,7 +1191,6 @@ describe('elementDeclaration', () => {
                      close: toSToken('>'),
                   });
 
-                  // @ts-expect-error 2329/matchers
                   expect(result).toEqualRangeless(expected);
                   done?.();
                },
@@ -1232,7 +1227,6 @@ describe('elementDeclaration', () => {
                      close: toSToken('>'),
                   });
 
-                  // @ts-expect-error 2329/matchers
                   expect(result).toEqualRangeless(expected);
                   done?.();
                },
@@ -1276,7 +1270,6 @@ describe('elementDeclaration', () => {
                      close: toSToken('>'),
                   });
 
-                  // @ts-expect-error 2329/matchers
                   expect(result).toEqualRangeless(expected);
                   done?.();
                },

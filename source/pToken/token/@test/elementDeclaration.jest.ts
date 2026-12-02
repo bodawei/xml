@@ -162,7 +162,6 @@ describe('elementDeclaration (unit)', () => {
          parseElementDeclaration(mockSource, declarationStart, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ElementDeclarationPToken({
                open: toSToken('<!'),
@@ -193,7 +192,6 @@ describe('elementDeclaration (unit)', () => {
          parseElementDeclaration(mockSource, declarationStart, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ElementDeclarationPToken({
                open: toSToken('<!'),
@@ -234,7 +232,6 @@ describe('elementDeclaration (unit)', () => {
          parseElementDeclaration(mockSource, declarationStart, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ElementDeclarationPToken({
                open: toSToken('<!'),
@@ -261,7 +258,6 @@ describe('elementDeclaration (unit)', () => {
          parseElementDeclaration(mockSource, declarationStart, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ElementDeclarationPToken({
                open: toSToken('<!'),
@@ -299,7 +295,6 @@ describe('elementDeclaration (unit)', () => {
          parseElementDeclaration(mockSource, declarationStart, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ElementDeclarationPToken({
                open: toSToken('<!'),
@@ -341,7 +336,6 @@ describe('elementDeclaration (unit)', () => {
          parseElementDeclaration(mockSource, declarationStart, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ElementDeclarationPToken({
                open: toSToken('<!'),
@@ -380,7 +374,6 @@ describe('elementDeclaration (unit)', () => {
          parseElementDeclaration(mockSource, declarationStart, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ElementDeclarationPToken({
                open: toSToken('<!'),
@@ -451,7 +444,6 @@ describe('elementDeclaration (unit)', () => {
          resumeParseElementDeclaration(mockSource, elementDecl, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ElementDeclarationPToken({
                open: toSToken('<!'),
@@ -490,7 +482,6 @@ describe('elementDeclaration (unit)', () => {
          resumeParseElementDeclaration(mockSource, elementDecl, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ElementDeclarationPToken({
                open: toSToken('<!'),
@@ -528,7 +519,6 @@ describe('elementDeclaration (unit)', () => {
          resumeParseElementDeclaration(mockSource, elementDecl, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ElementDeclarationPToken({
                open: toSToken('<!'),
@@ -597,7 +587,6 @@ describe('elementDeclaration (unit)', () => {
          resumeParseElementDeclaration(mockSource, elementDecl, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ElementDeclarationPToken({
                open: toSToken('<!'),
@@ -635,7 +624,6 @@ describe('elementDeclaration (unit)', () => {
          resumeParseElementDeclaration(mockSource, elementDecl, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ElementDeclarationPToken({
                open: toSToken('<!'),
@@ -675,7 +663,6 @@ describe('elementDeclaration (unit)', () => {
          resumeParseElementDeclaration(mockSource, elementDecl, getResult);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(result).toEqualRangeless(
             new ElementDeclarationPToken({
                open: toSToken('<!'),

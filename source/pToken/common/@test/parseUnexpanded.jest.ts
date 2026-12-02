@@ -79,7 +79,6 @@ describe('parseUnexpanded (unit)', () => {
          ]);
 
          parseUnexpanded(mockSource, 'foo', (result) => {
-            // @ts-expect-error 2329/matchers
             expect(result).toEqualRangeless({
                propName: 'foo',
                tokens: [
@@ -130,7 +129,6 @@ describe('parseUnexpanded (unit)', () => {
          ]);
 
          parseUnexpanded(mockSource, 'foo', (result) => {
-            // @ts-expect-error 2329/matchers
             expect(result).toEqualRangeless({
                propName: 'foo',
                tokens: [
@@ -185,7 +183,6 @@ describe('parseUnexpanded (unit)', () => {
          ]);
 
          parseUnexpanded(mockSource, 'foo', (result) => {
-            // @ts-expect-error 2329/matchers
             expect(result).toEqualRangeless({
                propName: 'foo',
                tokens: [
@@ -231,7 +228,6 @@ describe('parseUnexpanded (unit)', () => {
          ]);
 
          parseUnexpanded(mockSource, 'foo', (result) => {
-            // @ts-expect-error 2329/matchers
             expect(result).toEqualRangeless({
                propName: 'foo',
                tokens: [
@@ -270,7 +266,6 @@ describe('parseUnexpanded (unit)', () => {
          ]);
 
          parseUnexpanded(mockSource, 'foo', (result) => {
-            // @ts-expect-error 2329/matchers
             expect(result).toEqualRangeless({
                propName: 'foo',
                tokens: [new ParameterEntityReferencePToken({ open: toSToken('%') }), textPToken],
@@ -306,7 +301,6 @@ describe('parseUnexpanded (unit)', () => {
          ]);
 
          parseUnexpanded(mockSource, 'foo', (result) => {
-            // @ts-expect-error 2329/matchers
             expect(result).toEqualRangeless({
                propName: 'foo',
                tokens: [new ParameterEntityReferencePToken({ open: toSToken('%') }), textPToken],
@@ -345,7 +339,6 @@ describe('parseUnexpanded (unit)', () => {
          ]);
 
          parseUnexpanded(mockSource, 'foo', (result) => {
-            // @ts-expect-error 2329/matchers
             expect(result).toEqualRangeless({
                propName: 'foo',
                tokens: [
@@ -380,7 +373,6 @@ describe('parseUnexpanded (unit)', () => {
             ]);
 
             parseUnexpandedAfterPeRef(mockSource, 'foo', (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless({
                   propName: 'foo',
                   tokens: [textPToken],
@@ -442,7 +434,6 @@ describe('parseUnexpanded (unit)', () => {
             ]);
 
             parseUnexpandedAfterPeRef(mockSource, 'foo', (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless({
                   propName: 'foo',
                   tokens: [peRef],
@@ -480,7 +471,6 @@ describe('parseUnexpanded (unit)', () => {
             ]);
 
             parseUnexpandedAfterPeRef(mockSource, 'foo', (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless({
                   propName: 'foo',
                   tokens: [textPToken],

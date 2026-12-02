@@ -17,7 +17,6 @@ describe('ProcessingInstructionPToken (integration)', () => {
             source.endText();
 
             parseProcessingInstruction(source, { open: toSToken('<?') }, (parsing) => {
-               // @ts-expect-error 2329/matchers
                expect(parsing).toEqualRangeless({
                   type: PROCESSING_INSTRUCTION_PTOKEN,
                   open: toSToken('<?'),
