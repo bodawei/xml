@@ -1,6 +1,6 @@
 # Agent notes
 
-This repository is **YAXT / XXUT / Something**, a TypeScript XML toolkit. It is organized as a
+This repository is **tiramisu-xml**, a TypeScript XML toolkit. It is organized as a
 pipeline: `basic` → `pToken` → `token` / `xToken` / `flat` → `wellformedness` /
 `valid`, with `node` and `demo` on top.
 
@@ -126,16 +126,16 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
 ## Workspace packages
 
 The repo is moving to one pnpm workspace package per module (ROADMAP P12). So far only
-`source/xToken` is one, published in the workspace as `@yaxt/xtoken`. Everything else is
-still part of the root package and reached through path aliases.
+`source/xToken` is one, published in the workspace as `@tiramisu-xml/xtoken`.
+Everything else is still part of the root package and reached through path aliases.
 
 - A package's `package.json` `exports` lists what other modules may import. Today that is
   `"."` pointing straight at `index.ts`, so there is no build step, and a deep import such
-  as `@yaxt/xtoken/types` fails in `tsc`, Vitest and Node alike.
-- A consumer must declare the package (`"@yaxt/xtoken": "workspace:*"`); the root
+  as `@tiramisu-xml/xtoken/types` fails in `tsc`, Vitest and Node alike.
+- A consumer must declare the package (`"@tiramisu-xml/xtoken": "workspace:*"`); the root
   `package.json` does so for the rest of the repo.
 - To split out the next module: add its directory to `pnpm-workspace.yaml`; give it a
-  `package.json` (lowercase `@yaxt/<name>`, `private`, `exports`); add it to the
+  `package.json` (lowercase `@tiramisu-xml/<name>`, `private`, `exports`); add it to the
   dependencies of every package that imports it; delete its entries from `paths` in
   `tsconfig.json` and from `resolve.alias` in `vitest.config.mts` (an alias is resolved
   before `node_modules`, so it would bypass `exports`); rewrite the importers to the package

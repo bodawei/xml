@@ -1,5 +1,5 @@
 {
-   "name": "@yaxt/xtoken",
+   "name": "@tiramisu-xml/xtoken",
    "version": "0.0.0",
    "description": "Lean XTokens converted from PTokens",
    "author": "柏大衛",
