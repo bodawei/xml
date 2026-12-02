@@ -208,13 +208,13 @@ importers:
         specifier: 5.1.0
         version: 5.1.0(vitest@5.1.0)
       oxfmt:
-        specifier: ^0.77.0
+        specifier: 0.77.0
         version: 0.77.0
       oxlint:
-        specifier: ^1.93.0
+        specifier: 1.93.0
         version: 1.93.0(oxlint-tsgolint@7.0.2006)
       oxlint-tsgolint:
-        specifier: ^7.0.2006
+        specifier: 7.0.2006
         version: 7.0.2006
       properties-parser:
         specifier: 0.6.0
