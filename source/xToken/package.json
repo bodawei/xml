@@ -1,5 +1,5 @@
 {
-   "name": "@yaxt/xtoken",
+   "name": "@tiramisu-xml/xtoken",
    "version": "0.0.0",
    "description": "Lean XTokens converted from PTokens",
    "author": "柏大衛",
@@ -16,6 +16,7 @@
    "devDependencies": {
       "oxfmt": "0.77.0",
       "oxlint": "1.93.0",
-      "oxlint-tsgolint": "7.0.2006"
+      "oxlint-tsgolint": "7.0.2006",
+      "vitest": "5.1.0"
    }
 }

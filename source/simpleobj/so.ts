@@ -10,7 +10,7 @@ import {
    CHARREF_XTOKEN,
    ElementStartXToken,
    XToken,
-} from '@yaxt/xtoken';
+} from '@tiramisu-xml/xtoken';
 
 type Token = { type: string };
 

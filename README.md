@@ -1,12 +1,4 @@
-# YAXT: Yet-Another XML Toolkit
-
-or
-
-# XXUT: eXtensible XML Utility Toolkit
-
-or
-
-# ???
+# tiramisu-xml (YAXT: Yet-Another XML Toolkit or XXUT: eXtensible XML Utility Toolkit)
 
 # What Is It
 

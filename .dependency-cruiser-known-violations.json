@@ -1,0 +1,4258 @@
+[
+   {
+      "type": "cycle",
+      "from": "source/basic/index.ts",
+      "to": "source/basic/token/problem.ts",
+      "unresolvedTo": "./token/problem",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/basic/token/problem.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/basic/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/basic/index.ts",
+      "to": "source/basic/util/collector.ts",
+      "unresolvedTo": "./util/collector",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/basic/util/collector.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/basic/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/basic/index.ts",
+      "to": "source/basic/util/makeOffset.ts",
+      "unresolvedTo": "./util/makeOffset",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/basic/util/makeOffset.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/basic/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/basic/index.ts",
+      "to": "source/basic/util/problemCollector.ts",
+      "unresolvedTo": "./util/problemCollector",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/basic/util/problemCollector.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/basic/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/basic/token/problem.ts",
+      "to": "source/basic/util/makeOffset.ts",
+      "unresolvedTo": "../util/makeOffset",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/basic/util/makeOffset.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/basic/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/basic/token/problem.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/basic/util/collector.ts",
+      "to": "source/basic/token/problem.ts",
+      "unresolvedTo": "../token/problem",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/basic/token/problem.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/basic/util/makeOffset.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/basic/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/basic/util/collector.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/basic/util/problemCollector.ts",
+      "to": "source/basic/token/problem.ts",
+      "unresolvedTo": "../token/problem",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/basic/token/problem.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/basic/util/makeOffset.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/basic/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/basic/util/problemCollector.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/basic/util/problemCollector.ts",
+      "to": "source/basic/util/collector.ts",
+      "unresolvedTo": "./collector",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/basic/util/collector.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/basic/token/problem.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/basic/util/makeOffset.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/basic/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/basic/util/problemCollector.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/basic/util/problemCollector.ts",
+      "to": "source/basic/util/makeOffset.ts",
+      "unresolvedTo": "./makeOffset",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/basic/util/makeOffset.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/basic/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/basic/util/problemCollector.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/expand/types.ts",
+      "to": "source/expand/utils/EntityDetails.ts",
+      "unresolvedTo": "./utils/EntityDetails",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/expand/utils/EntityDetails.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/expand/types.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/expand/utils/addProtoReplacementText.ts",
+      "to": "source/expand/utils/expandEntityValue.ts",
+      "unresolvedTo": "./expandEntityValue",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/expand/utils/expandEntityValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/expand/utils/addProtoReplacementText.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/bridge/entityDeclaration.ts",
+      "to": "source/pToken/common/externalId.ts",
+      "unresolvedTo": "../common/externalId",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/common/externalId.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/bridge/entityDeclaration.ts",
+      "to": "source/pToken/common/parseUnexpanded.ts",
+      "unresolvedTo": "../common/parseUnexpanded",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/common/parseUnexpanded.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/bridge/entityDeclaration.ts",
+      "to": "source/pToken/token/generalEntityDeclaration.ts",
+      "unresolvedTo": "../token/generalEntityDeclaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/generalEntityDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/bridge/entityDeclaration.ts",
+      "to": "source/pToken/token/parameterEntityDeclaration.ts",
+      "unresolvedTo": "../token/parameterEntityDeclaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/parameterEntityDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/bridge/entityDeclaration.ts",
+      "to": "source/token/bridge/declaration.ts",
+      "unresolvedTo": "../../token/bridge/declaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/bridge/entityDeclaration.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/bridge/instruction.ts",
+      "to": "source/pToken/token/processingInstruction.ts",
+      "unresolvedTo": "../token/processingInstruction",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/processingInstruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/instruction.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/bridge/instruction.ts",
+      "to": "source/pToken/token/textDeclaration.ts",
+      "unresolvedTo": "../token/textDeclaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/textDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/instruction.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/bridge/instruction.ts",
+      "to": "source/pToken/token/xmlDeclaration.ts",
+      "unresolvedTo": "../token/xmlDeclaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/xmlDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/instruction.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/common/externalId.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/common/externalId.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/common/fieldedInstruction.ts",
+      "to": "source/pToken/bridge/instruction.ts",
+      "unresolvedTo": "../bridge/instruction",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/bridge/instruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/textDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/common/fieldedInstruction.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/common/fieldedInstruction.ts",
+      "to": "source/pToken/index.ts",
+      "unresolvedTo": "pToken",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/common/fieldedInstruction.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/common/fieldedInstruction.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/common/fieldedInstruction.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/common/parseUnexpanded.ts",
+      "to": "source/pToken/types.ts",
+      "unresolvedTo": "../types",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/common/parseUnexpanded.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/common/externalId.ts",
+      "unresolvedTo": "./common/externalId",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/common/externalId.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/pTokenLiteralParser.ts",
+      "unresolvedTo": "./pTokenLiteralParser",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/pTokenLiteralParser.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/bridge/instruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/textDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/common/fieldedInstruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/pTokenParser3.ts",
+      "unresolvedTo": "./pTokenParser3",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/pTokenParser3.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/token/attListDeclaration.ts",
+      "unresolvedTo": "./token/attListDeclaration",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/token/elementDeclaration.ts",
+      "unresolvedTo": "./token/elementDeclaration",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/elementDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/common/parseUnexpanded.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/token/generalEntityDeclaration.ts",
+      "unresolvedTo": "./token/generalEntityDeclaration",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/generalEntityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/token/notationDeclaration.ts",
+      "unresolvedTo": "./token/notationDeclaration",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/notationDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/token/parameterEntityDeclaration.ts",
+      "unresolvedTo": "./token/parameterEntityDeclaration",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/parameterEntityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/token/processingInstruction.ts",
+      "unresolvedTo": "./token/processingInstruction",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/processingInstruction.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/bridge/instruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/textDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/common/fieldedInstruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/token/textDeclaration.ts",
+      "unresolvedTo": "./token/textDeclaration",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/textDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/common/fieldedInstruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/token/xmlDeclaration.ts",
+      "unresolvedTo": "./token/xmlDeclaration",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/xmlDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/bridge/instruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/textDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/common/fieldedInstruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/types.ts",
+      "unresolvedTo": "./types",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/util/externalIdToEntityId.ts",
+      "unresolvedTo": "./util/externalIdToEntityId",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/util/externalIdToEntityId.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/index.ts",
+      "to": "source/pToken/util/pTokenArrayToString.ts",
+      "unresolvedTo": "./util/pTokenArrayToString",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/util/pTokenArrayToString.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/pTokenLiteralParser.ts",
+      "to": "source/pToken/types.ts",
+      "unresolvedTo": "./types",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/pTokenLiteralParser.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/pTokenParser3.ts",
+      "to": "source/token/index.ts",
+      "unresolvedTo": "token",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/pTokenParser3.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/attListDeclaration.ts",
+      "to": "source/pToken/types.ts",
+      "unresolvedTo": "../types",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/attListDeclaration.ts",
+      "to": "source/token/common/attribute.ts",
+      "unresolvedTo": "../../token/common/attribute",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/common/attribute.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/attListDeclaration.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/elementDeclaration.ts",
+      "to": "source/pToken/common/parseUnexpanded.ts",
+      "unresolvedTo": "../common/parseUnexpanded",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/common/parseUnexpanded.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/elementDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/elementDeclaration.ts",
+      "to": "source/pToken/types.ts",
+      "unresolvedTo": "../types",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/elementDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/elementDeclaration.ts",
+      "to": "source/token/index.ts",
+      "unresolvedTo": "token",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/token/elementDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/generalEntityDeclaration.ts",
+      "to": "source/pToken/common/externalId.ts",
+      "unresolvedTo": "../common/externalId",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/common/externalId.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/token/generalEntityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/generalEntityDeclaration.ts",
+      "to": "source/pToken/types.ts",
+      "unresolvedTo": "../types",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/generalEntityDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/generalEntityDeclaration.ts",
+      "to": "source/token/index.ts",
+      "unresolvedTo": "token",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/token/generalEntityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/notationDeclaration.ts",
+      "to": "source/pToken/common/externalId.ts",
+      "unresolvedTo": "../common/externalId",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/common/externalId.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/token/notationDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/notationDeclaration.ts",
+      "to": "source/pToken/common/parseUnexpanded.ts",
+      "unresolvedTo": "../common/parseUnexpanded",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/common/parseUnexpanded.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/notationDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/notationDeclaration.ts",
+      "to": "source/pToken/types.ts",
+      "unresolvedTo": "../types",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/notationDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/parameterEntityDeclaration.ts",
+      "to": "source/pToken/common/externalId.ts",
+      "unresolvedTo": "../common/externalId",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/common/externalId.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/token/parameterEntityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/parameterEntityDeclaration.ts",
+      "to": "source/pToken/types.ts",
+      "unresolvedTo": "../types",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/parameterEntityDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/parameterEntityDeclaration.ts",
+      "to": "source/token/index.ts",
+      "unresolvedTo": "token",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/token/parameterEntityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/textDeclaration.ts",
+      "to": "source/pToken/common/fieldedInstruction.ts",
+      "unresolvedTo": "../common/fieldedInstruction",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/common/fieldedInstruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/token/textDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/token/xmlDeclaration.ts",
+      "to": "source/pToken/common/fieldedInstruction.ts",
+      "unresolvedTo": "../common/fieldedInstruction",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/common/fieldedInstruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/token/xmlDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/types.ts",
+      "to": "source/pToken/token/processingInstruction.ts",
+      "unresolvedTo": "./token/processingInstruction",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/processingInstruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/instruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/textDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/common/fieldedInstruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/types.ts",
+      "to": "source/pToken/token/xmlDeclaration.ts",
+      "unresolvedTo": "./token/xmlDeclaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/token/xmlDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/instruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/textDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/common/fieldedInstruction.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/types.ts",
+      "to": "source/token/index.ts",
+      "unresolvedTo": "token",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/util/externalIdToEntityId.ts",
+      "to": "source/pToken/common/externalId.ts",
+      "unresolvedTo": "../common/externalId",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/common/externalId.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/util/externalIdToEntityId.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/pToken/util/externalIdToEntityId.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/util/externalIdToEntityId.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/bridge/declaration.ts",
+      "to": "source/token/index.ts",
+      "unresolvedTo": "token",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/bridge/section.ts",
+      "to": "source/token/cdata.ts",
+      "unresolvedTo": "../cdata",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/cdata.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/bridge/section.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/bridge/section.ts",
+      "to": "source/token/conditionalStart.ts",
+      "unresolvedTo": "../conditionalStart",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/conditionalStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/bridge/section.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/common/attribute.ts",
+      "to": "source/pToken/index.ts",
+      "unresolvedTo": "pToken",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/pTokenParser3.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/common/attribute.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/common/attribute.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "./literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/common/attribute.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/common/attribute.ts",
+      "to": "source/token/marker/generalEntityEnd.ts",
+      "unresolvedTo": "../marker/generalEntityEnd",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/common/attribute.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/common/attribute.ts",
+      "to": "source/token/marker/generalEntityStart.ts",
+      "unresolvedTo": "../marker/generalEntityStart",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/generalEntityStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/common/attribute.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/common/attribute.ts",
+      "to": "source/token/marker/parameterEntityEnd.ts",
+      "unresolvedTo": "../marker/parameterEntityEnd",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/common/attribute.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/common/attribute.ts",
+      "to": "source/token/marker/parameterEntityStart.ts",
+      "unresolvedTo": "../marker/parameterEntityStart",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/parameterEntityStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/common/attribute.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/common/literalValue.ts",
+      "to": "source/pToken/index.ts",
+      "unresolvedTo": "pToken",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/pTokenLiteralParser.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/elementDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/common/literalValue.ts",
+      "to": "source/token/marker/generalEntityEnd.ts",
+      "unresolvedTo": "../marker/generalEntityEnd",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/common/literalValue.ts",
+      "to": "source/token/marker/generalEntityStart.ts",
+      "unresolvedTo": "../marker/generalEntityStart",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/generalEntityStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/common/literalValue.ts",
+      "to": "source/token/marker/parameterEntityEnd.ts",
+      "unresolvedTo": "../marker/parameterEntityEnd",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/common/literalValue.ts",
+      "to": "source/token/marker/parameterEntityStart.ts",
+      "unresolvedTo": "../marker/parameterEntityStart",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/parameterEntityStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/docTypeEnd.ts",
+      "to": "source/token/docTypeStart.ts",
+      "unresolvedTo": "./docTypeStart",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/docTypeStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/common/externalId.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/docTypeEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/docTypeStart.ts",
+      "to": "source/pToken/common/externalId.ts",
+      "unresolvedTo": "../pToken/common/externalId",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/common/externalId.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/docTypeStart.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/elementStart.ts",
+      "to": "source/token/common/attribute.ts",
+      "unresolvedTo": "./common/attribute",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/common/attribute.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/elementStart.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/ElidedEntityDeclarationPToken.ts",
+      "to": "source/token/EntityValuePToken.ts",
+      "unresolvedTo": "./EntityValuePToken",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/ElidedEntityDeclarationPToken.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/EntityValuePToken.ts",
+      "to": "source/pToken/index.ts",
+      "unresolvedTo": "pToken",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/pTokenLiteralParser.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/attribute.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/EntityValuePToken.ts",
+      "to": "source/token/marker/parameterEntityEnd.ts",
+      "unresolvedTo": "./marker/parameterEntityEnd",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/EntityValuePToken.ts",
+      "to": "source/token/marker/parameterEntityStart.ts",
+      "unresolvedTo": "./marker/parameterEntityStart",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/parameterEntityStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/getFirstSToken.ts",
+      "to": "source/token/docTypeEnd.ts",
+      "unresolvedTo": "./docTypeEnd",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/docTypeEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/docTypeStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/common/externalId.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/getFirstSToken.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/getFirstSToken.ts",
+      "to": "source/token/marker/generalEntityEnd.ts",
+      "unresolvedTo": "./marker/generalEntityEnd",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/getFirstSToken.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/getFirstSToken.ts",
+      "to": "source/token/marker/generalEntityStart.ts",
+      "unresolvedTo": "./marker/generalEntityStart",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/generalEntityStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/getFirstSToken.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/getFirstSToken.ts",
+      "to": "source/token/marker/parameterEntityStart.ts",
+      "unresolvedTo": "./marker/parameterEntityStart",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/parameterEntityStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/token/getFirstSToken.ts",
+            "dependencyTypes": ["local", "export"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/index.ts",
+      "to": "source/token/bridge/section.ts",
+      "unresolvedTo": "./bridge/section",
+      "dependencyTypes": ["local", "export"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/bridge/section.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/pTokenLiteralParser.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/index.ts",
+      "to": "source/token/cdata.ts",
+      "unresolvedTo": "./cdata",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/cdata.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/bridge/section.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/conditionalStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/index.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "./common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/common/literal.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/literalValue.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/index.ts",
+      "to": "source/token/conditionalStart.ts",
+      "unresolvedTo": "./conditionalStart",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/conditionalStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/pTokenLiteralParser.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/index.ts",
+      "to": "source/token/marker/generalEntityEnd.ts",
+      "unresolvedTo": "./marker/generalEntityEnd",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/index.ts",
+      "to": "source/token/marker/generalEntityStart.ts",
+      "unresolvedTo": "./marker/generalEntityStart",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/generalEntityStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/EntityValuePToken.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/index.ts",
+      "to": "source/token/marker/parameterEntityEnd.ts",
+      "unresolvedTo": "./marker/parameterEntityEnd",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/index.ts",
+      "to": "source/token/marker/parameterEntityStart.ts",
+      "unresolvedTo": "./marker/parameterEntityStart",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/token/marker/parameterEntityStart.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/bridge/entityDeclaration.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/token/bridge/declaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/marker/generalEntityEnd.ts",
+      "to": "source/pToken/index.ts",
+      "unresolvedTo": "pToken",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/pTokenLiteralParser.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/attribute.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/marker/generalEntityStart.ts",
+      "to": "source/pToken/index.ts",
+      "unresolvedTo": "pToken",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/pTokenLiteralParser.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/attribute.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/generalEntityStart.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/marker/parameterEntityEnd.ts",
+      "to": "source/pToken/index.ts",
+      "unresolvedTo": "pToken",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/pTokenLiteralParser.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/attribute.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityEnd.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/token/marker/parameterEntityStart.ts",
+      "to": "source/pToken/index.ts",
+      "unresolvedTo": "pToken",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/pToken/index.ts",
+            "dependencyTypes": ["undetermined", "import"]
+         },
+         {
+            "name": "source/pToken/pTokenLiteralParser.ts",
+            "dependencyTypes": ["local", "export"]
+         },
+         {
+            "name": "source/pToken/types.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/pToken/token/attListDeclaration.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/common/attribute.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/token/marker/parameterEntityStart.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/wellformedness/checkMap.ts",
+      "to": "source/wellformedness/token/attListDeclarationCheck.ts",
+      "unresolvedTo": "./token/attListDeclarationCheck",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/wellformedness/token/attListDeclarationCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/literalCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/literalValueCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/checkMap.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/wellformedness/checkMap.ts",
+      "to": "source/wellformedness/token/docTypeStartCheck.ts",
+      "unresolvedTo": "./token/docTypeStartCheck",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/wellformedness/token/docTypeStartCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/externalIdCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/literalCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/literalValueCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/checkMap.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/wellformedness/checkMap.ts",
+      "to": "source/wellformedness/token/elementStartCheck.ts",
+      "unresolvedTo": "./token/elementStartCheck",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/wellformedness/token/elementStartCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/attributeCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/literalCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/literalValueCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/checkMap.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/wellformedness/checkMap.ts",
+      "to": "source/wellformedness/token/entityDeclarationCheck.ts",
+      "unresolvedTo": "./token/entityDeclarationCheck",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/wellformedness/token/entityDeclarationCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/externalIdCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/literalCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/literalValueCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/checkMap.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/wellformedness/checkMap.ts",
+      "to": "source/wellformedness/token/notationDeclarationCheck.ts",
+      "unresolvedTo": "./token/notationDeclarationCheck",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/wellformedness/token/notationDeclarationCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/externalIdCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/literalCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/literalValueCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/checkMap.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "cycle",
+      "from": "source/wellformedness/token/entityDeclarationCheck.ts",
+      "to": "source/wellformedness/common/literalCheck.ts",
+      "unresolvedTo": "../common/literalCheck",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "no-circular"
+      },
+      "cycle": [
+         {
+            "name": "source/wellformedness/common/literalCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/common/literalValueCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/checkMap.ts",
+            "dependencyTypes": ["local", "import"]
+         },
+         {
+            "name": "source/wellformedness/token/entityDeclarationCheck.ts",
+            "dependencyTypes": ["local", "import"]
+         }
+      ]
+   },
+   {
+      "type": "dependency",
+      "from": "source/basic/token/problem.ts",
+      "to": "source/basic/index.ts",
+      "unresolvedTo": "basic",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "not-to-own-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/basic/util/collector.ts",
+      "to": "source/basic/index.ts",
+      "unresolvedTo": "basic",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "not-to-own-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/basic/util/makeOffset.ts",
+      "to": "source/basic/index.ts",
+      "unresolvedTo": "basic",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "not-to-own-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/basic/util/problemCollector.ts",
+      "to": "source/basic/index.ts",
+      "unresolvedTo": "basic",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "not-to-own-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/common/fieldedInstruction.ts",
+      "to": "source/pToken/index.ts",
+      "unresolvedTo": "pToken",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "not-to-own-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/pTokenParser.ts",
+      "to": "source/pToken/index.ts",
+      "unresolvedTo": "pToken",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "not-to-own-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/pTokenParser3.ts",
+      "to": "source/pToken/index.ts",
+      "unresolvedTo": "pToken",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "not-to-own-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/util/externalIdToEntityId.ts",
+      "to": "source/pToken/index.ts",
+      "unresolvedTo": "pToken",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "not-to-own-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/util/pTokenArrayToString.ts",
+      "to": "source/pToken/index.ts",
+      "unresolvedTo": "../index",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "not-to-own-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/token/bridge/declaration.ts",
+      "to": "source/token/index.ts",
+      "unresolvedTo": "token",
+      "dependencyTypes": ["undetermined", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "not-to-own-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/attFixer/@test/attFixer.test.ts",
+      "to": "source/token/common/attribute.ts",
+      "unresolvedTo": "../../token/common/attribute",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/attFixer/attFixer.ts",
+      "to": "source/token/common/attribute.ts",
+      "unresolvedTo": "../token/common/attribute",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/attFixer/attFixer.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/conformance/@test/build/buildTestData.ts",
+      "to": "source/simpleobj/so.ts",
+      "unresolvedTo": "../../../simpleobj/so",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/conformance/@test/xmlconf.test.ts",
+      "to": "source/node/CheckValidityStream.ts",
+      "unresolvedTo": "../../node/CheckValidityStream",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/expand/@test/EntityExpander.test.ts",
+      "to": "source/pToken/bridge/entityDeclaration.ts",
+      "unresolvedTo": "../../pToken/bridge/entityDeclaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/expand/@test/EntityExpander.test.ts",
+      "to": "source/pToken/token/attListDeclaration.ts",
+      "unresolvedTo": "../../pToken/token/attListDeclaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/expand/@test/EntityExpander.test.ts",
+      "to": "source/pToken/token/elementDeclaration.ts",
+      "unresolvedTo": "../../pToken/token/elementDeclaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/expand/@test/EntityExpander.test.ts",
+      "to": "source/pToken/token/notationDeclaration.ts",
+      "unresolvedTo": "../../pToken/token/notationDeclaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/node/EntityExpanderStream.ts",
+      "to": "source/expand/types.ts",
+      "unresolvedTo": "../expand/types",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/@test/helper/index.ts",
+      "to": "source/basic/sToken/sToken.ts",
+      "unresolvedTo": "../../../basic/sToken/sToken",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/@test/helper/index.ts",
+      "to": "source/basic/sToken/STokenSource.ts",
+      "unresolvedTo": "../../../basic/sToken/STokenSource",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/@test/helper/index.ts",
+      "to": "source/basic/token/entityId.ts",
+      "unresolvedTo": "../../../basic/token/entityId",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/@test/helper/index.ts",
+      "to": "source/basic/util/range.ts",
+      "unresolvedTo": "../../../basic/util/range",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/@test/pTokenParser.test.ts",
+      "to": "source/token/bridge/declaration.ts",
+      "unresolvedTo": "../../token/bridge/declaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/@test/pTokenParser.test.ts",
+      "to": "source/token/bridge/section.ts",
+      "unresolvedTo": "../../token/bridge/section",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/@test/pTokenParser.test.ts",
+      "to": "source/token/charData.ts",
+      "unresolvedTo": "../../token/charData",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/@test/pTokenParser.test.ts",
+      "to": "source/token/comment.ts",
+      "unresolvedTo": "../../token/comment",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/@test/pTokenParser.test.ts",
+      "to": "source/token/elementEnd.ts",
+      "unresolvedTo": "../../token/elementEnd",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/@test/pTokenParser.test.ts",
+      "to": "source/token/elementStart.ts",
+      "unresolvedTo": "../../token/elementStart",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/@test/pTokenParser.test.ts",
+      "to": "source/token/space.ts",
+      "unresolvedTo": "../../token/space",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/bridge/@test/entityDeclaration.test.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/bridge/entityDeclaration.ts",
+      "to": "source/token/bridge/declaration.ts",
+      "unresolvedTo": "../../token/bridge/declaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/bridge/entityDeclaration.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/common/@test/externalId.test.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/common/@test/fieldedInstruction.test.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/common/externalId.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/common/fieldedInstruction.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/token/@test/attListDeclaration.integration.test.ts",
+      "to": "source/token/common/wordList.ts",
+      "unresolvedTo": "../../../token/common/wordList",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/token/@test/attListDeclaration.test.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/token/@test/attListDeclaration.test.ts",
+      "to": "source/token/common/wordList.ts",
+      "unresolvedTo": "../../../token/common/wordList",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/token/@test/notationDeclaration.integration.test.ts",
+      "to": "source/token/bridge/declaration.ts",
+      "unresolvedTo": "../../../token/bridge/declaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/token/attListDeclaration.ts",
+      "to": "source/token/bridge/declaration.ts",
+      "unresolvedTo": "../../token/bridge/declaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/token/attListDeclaration.ts",
+      "to": "source/token/common/attribute.ts",
+      "unresolvedTo": "../../token/common/attribute",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/token/attListDeclaration.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/token/attListDeclaration.ts",
+      "to": "source/token/common/wordList.ts",
+      "unresolvedTo": "../../token/common/wordList",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/token/generalEntityDeclaration.ts",
+      "to": "source/token/bridge/declaration.ts",
+      "unresolvedTo": "../../token/bridge/declaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/token/notationDeclaration.ts",
+      "to": "source/token/bridge/declaration.ts",
+      "unresolvedTo": "../../token/bridge/declaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/token/parameterEntityDeclaration.ts",
+      "to": "source/token/bridge/declaration.ts",
+      "unresolvedTo": "../../token/bridge/declaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/pToken/util/externalIdToEntityId.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/token/@test/conditional.unit.test.ts",
+      "to": "source/pToken/token/parameterEntityReference.ts",
+      "unresolvedTo": "../../pToken/token/parameterEntityReference",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/token/@test/docTypeStart.unit.test.ts",
+      "to": "source/pToken/common/externalId.ts",
+      "unresolvedTo": "../../pToken/common/externalId",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/token/bridge/@test/declaration.unit.test.ts",
+      "to": "source/pToken/bridge/entityDeclaration.ts",
+      "unresolvedTo": "../../../pToken/bridge/entityDeclaration",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/token/bridge/@test/section.unit.test.ts",
+      "to": "source/pToken/token/parameterEntityReference.ts",
+      "unresolvedTo": "../../../pToken/token/parameterEntityReference",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/token/common/@test/literalValue.integration.test.ts",
+      "to": "source/basic/sToken/sToken.ts",
+      "unresolvedTo": "../../../basic/sToken/sToken",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/token/common/@test/literalValue.unit.test.ts",
+      "to": "source/pToken/token/charRef.ts",
+      "unresolvedTo": "../../../pToken/token/charRef",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/token/common/@test/literalValue.unit.test.ts",
+      "to": "source/pToken/token/generalEntityReference.ts",
+      "unresolvedTo": "../../../pToken/token/generalEntityReference",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/token/common/@test/literalValue.unit.test.ts",
+      "to": "source/pToken/token/parameterEntityReference.ts",
+      "unresolvedTo": "../../../pToken/token/parameterEntityReference",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/token/docTypeStart.ts",
+      "to": "source/pToken/common/externalId.ts",
+      "unresolvedTo": "../pToken/common/externalId",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/wellformedness/checkUtils.ts",
+      "to": "source/token/common/attribute.ts",
+      "unresolvedTo": "../token/common/attribute",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/wellformedness/checkUtils.ts",
+      "to": "source/token/common/literal.ts",
+      "unresolvedTo": "../token/common/literal",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   },
+   {
+      "type": "dependency",
+      "from": "source/wellformedness/token/@test/textDeclaration.integration.test.ts",
+      "to": "source/pToken/bridge/instruction.ts",
+      "unresolvedTo": "../../../pToken/bridge/instruction",
+      "dependencyTypes": ["local", "import"],
+      "rule": {
+         "severity": "error",
+         "name": "only-through-entry-point"
+      }
+   }
+]

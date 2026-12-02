@@ -10,7 +10,7 @@ concurrency:
    group: ci-${{ github.ref }}
    cancel-in-progress: true
 
-# Three independent jobs, run in parallel, so each shows up as its own check on the PR
+# Four independent jobs, run in parallel, so each shows up as its own check on the PR
 # and a failure points straight at the command that failed.
 jobs:
    lint:
@@ -56,3 +56,18 @@ jobs:
               cache: pnpm
          - run: pnpm install --frozen-lockfile
          - run: pnpm run vitest:all
+
+   deps:
+      name: Dependencies
+      runs-on: ubuntu-latest
+      steps:
+         - uses: actions/checkout@v4
+         - uses: pnpm/action-setup@v6
+         - uses: actions/setup-node@v4
+           with:
+              node-version: 26
+              cache: pnpm
+         - run: pnpm install --frozen-lockfile
+         # dependency-cruiser's rules (.dependency-cruiser.cjs); violations recorded in
+         # .dependency-cruiser-known-violations.json do not fail it.
+         - run: pnpm run check:deps

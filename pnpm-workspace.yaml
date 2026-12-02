@@ -2,3 +2,8 @@
 # everything not yet split out; each entry here is a module that has its own package.json.
 packages:
    - source/xToken
+
+# Build scripts pnpm may run. @swc/core's postinstall only checks for its native binding,
+# which comes from its optional per-platform package, so it is not needed.
+allowBuilds:
+   '@swc/core': false

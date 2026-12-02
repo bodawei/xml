@@ -1,6 +1,6 @@
 # Agent notes
 
-This repository is **YAXT / XXUT / Something**, a TypeScript XML toolkit. It is organized as a
+This repository is **tiramisu-xml**, a TypeScript XML toolkit. It is organized as a
 pipeline: `basic` → `pToken` → `token` / `xToken` / `flat` → `wellformedness` /
 `valid`, with `node` and `demo` on top.
 
@@ -39,6 +39,8 @@ pipeline: `basic` → `pToken` → `token` / `xToken` / `flat` → `wellformedne
 | Type-check         | `pnpm run check:types` (TypeScript 7; should report no errors) |
 | Lint touched files | `pnpm exec oxlint <files>`                                     |
 | Format check       | `pnpm exec oxfmt --check <files>`                              |
+| Dependency rules   | `pnpm run check:deps`                                          |
+| Module graph       | `pnpm run graph:deps` (Mermaid, one box per module)            |
 
 The package manager is pnpm, pinned by `packageManager` in `package.json`; do not use
 npm (there is no `package-lock.json`). pnpm does not hoist transitive dependencies, so
@@ -76,7 +78,7 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
   seems inconsistent.
 - Treat that as a claim about _style_, not about lint. `xToken` has its own, near-stock
   `source/xToken/.oxlintrc.json` and `.oxfmtrc.json`, which oxlint and oxfmt use for its
-  files instead of the root configs (run them with `pnpm -F @yaxt/xtoken lint` /
+  files instead of the root configs (run them with `pnpm -F @tiramisu-xml/xtoken lint` /
   `format:check`). It is formatting- and `sort-keys`-clean, but still reports 8
   `no-misused-spread` warnings and 1 `no-duplicate-type-constituents`. Making it
   lint-perfect is ROADMAP P14 — so do not read "canonical" as "lint-clean", and do not
@@ -129,23 +131,43 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
 ## Workspace packages
 
 The repo is moving to one pnpm workspace package per module (ROADMAP P12). So far only
-`source/xToken` is one, published in the workspace as `@yaxt/xtoken`. Everything else is
-still part of the root package and reached through path aliases.
+`source/xToken` is one, published in the workspace as `@tiramisu-xml/xtoken`.
+Everything else is still part of the root package and reached through path aliases.
 
 - A package's `package.json` `exports` lists what other modules may import. Today that is
   `"."` pointing straight at `index.ts`, so there is no build step, and a deep import such
-  as `@yaxt/xtoken/types` fails in `tsc`, Vitest and Node alike.
-- A consumer must declare the package (`"@yaxt/xtoken": "workspace:*"`); the root
+  as `@tiramisu-xml/xtoken/types` fails in `tsc`, Vitest and Node alike.
+- A consumer must declare the package (`"@tiramisu-xml/xtoken": "workspace:*"`); the root
   `package.json` does so for the rest of the repo.
 - To split out the next module: add its directory to `pnpm-workspace.yaml`; give it a
-  `package.json` (lowercase `@yaxt/<name>`, `private`, `exports`); add it to the
+  `package.json` (lowercase `@tiramisu-xml/<name>`, `private`, `exports`); add it to the
   dependencies of every package that imports it; delete its entries from `paths` in
   `tsconfig.json` and from `resolve.alias` in `vitest.config.mts` (an alias is resolved
   before `node_modules`, so it would bypass `exports`); rewrite the importers to the package
   name; `pnpm install`.
+- A package declares the external packages its own files use, tests included (xToken lists
+  `vitest`), at the root's exact version so pnpm links a single instance.
+  `pnpm run check:deps` (`no-undeclared-package`) reports any it misses.
 - Not enforced yet: xToken still reaches `basic`, `token`, `pToken` and the `token-test`
   helper through aliases, since those are not packages. And because the packages live under
   the root, Node's upward search still finds the root's own dependencies from inside them.
+
+## Dependency rules
+
+`pnpm run check:deps` runs dependency-cruiser over `source/` with the rules in
+`.dependency-cruiser.cjs`: no cycles, nothing unresolvable, no package a file's own
+`package.json` does not declare, `basic` imports no other module, `basic` / `pToken` /
+`token` import only each other, other modules are reached only through their `index.ts`,
+a module's own code does not import its own `index.ts`, and only tests import test helpers.
+
+- Violations that predate a rule are listed in `.dependency-cruiser-known-violations.json`
+  and do not fail the check; new ones do. When you fix some, run
+  `pnpm run check:deps:baseline` so they cannot come back unnoticed. Do not regenerate it to
+  hide a violation you introduced.
+- It parses with `@swc/core` (`parser: 'swc'`): TypeScript 7.0 has no JavaScript API, so
+  dependency-cruiser prints a `missing-tsc-transpiler` warning on every run. Ignore it; the
+  swc parse is complete. pnpm is told not to run swc's postinstall (`allowBuilds` in
+  `pnpm-workspace.yaml`), which only checks for the native binding.
 
 ## Definition of done
 
@@ -153,6 +175,7 @@ still part of the root package and reached through path aliases.
 - `pnpm exec oxlint` passes for the files you touched (no new errors or warnings).
 - `pnpm exec oxfmt --check` passes for the files you touched.
 - Type-check your changes: `pnpm run check:types` should report no errors.
+- `pnpm run check:deps` reports no new dependency violations.
 - `ROADMAP.md` is updated if the work changed a project's state.
 - Commit messages follow the existing `fix(Area): ...` / `feat(Area): ...` pattern.
 - PRs target `main`.
