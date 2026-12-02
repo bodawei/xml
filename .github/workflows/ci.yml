@@ -10,7 +10,7 @@ concurrency:
    group: ci-${{ github.ref }}
    cancel-in-progress: true
 
-# Four independent jobs, run in parallel, so each shows up as its own check on the PR
+# Five independent jobs, run in parallel, so each shows up as its own check on the PR
 # and a failure points straight at the command that failed.
 jobs:
    lint:
@@ -56,6 +56,21 @@ jobs:
               cache: pnpm
          - run: pnpm install --frozen-lockfile
          - run: pnpm run vitest:all
+
+   xtoken-coverage:
+      name: xToken coverage
+      runs-on: ubuntu-latest
+      steps:
+         - uses: actions/checkout@v4
+         - uses: pnpm/action-setup@v6
+         - uses: actions/setup-node@v4
+           with:
+              node-version: 26
+              cache: pnpm
+         - run: pnpm install --frozen-lockfile
+         # xToken must stay at 100% statement, branch, function and line coverage;
+         # `test:cover` sets that threshold and fails below it.
+         - run: pnpm -F @tiramisu-xml/xtoken test:cover
 
    deps:
       name: Dependencies

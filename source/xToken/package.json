@@ -9,6 +9,9 @@
       ".": "./index.ts"
    },
    "scripts": {
+      "test": "vitest run --root ../.. --coverage=false source/xToken/",
+      "test:watch": "vitest --root ../.. --coverage=false source/xToken/",
+      "test:cover": "vitest run --root ../.. --coverage.enabled --coverage.thresholds.100 --coverage.include=\"source/xToken/**/*.ts\" --coverage.reportsDirectory=temp/coverage-xtoken source/xToken/",
       "lint": "oxlint --type-aware",
       "format": "oxfmt",
       "format:check": "oxfmt --check"
