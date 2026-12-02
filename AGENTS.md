@@ -66,7 +66,7 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
    set in `.oxlintrc.jsonc`; use them for foundational patterns that `xToken` does not
    cover.
 -  Match: the copyright header, camelCase filenames, 3-space indentation, declarations
-   before logic with a blank line after, and a `@test/` directory containing `*.jest.ts`
+   before logic with a blank line after, and a `@test/` directory containing `*.test.ts`
    files.
 -  Import grouping is no longer yours to get right: oxfmt's `sortImports` owns it. It puts
    Node builtins first, then externals together with the `basic` / `pToken` / `token` style
@@ -90,7 +90,7 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
 
 ## Tests
 
--  Vitest specs live in `source/**/@test/**/*.jest.ts`. Add new tests as Vitest.
+-  Vitest specs live in `source/**/@test/**/*.test.ts`.
 -  Custom matchers are registered by the `setupFiles` in `vitest.config.mts`. To add one,
    type it in a `declare module 'vitest'` block next to its implementation, as
    `source/pToken/@test/helper/matchers.ts` does, rather than suppressing the error with
