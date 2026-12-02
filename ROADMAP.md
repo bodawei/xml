@@ -19,7 +19,7 @@ README goals and the current code; edit, reorder, or replace them as priorities 
 | P9  | done   | Bring oxlint into the picture.                                                          |
 | P10 | done   | Replace jest with vitest.                                                               |
 | P4  | done   | Kill Jasmine; move its specs to Vitest.                                                 |
-| P12 | idea   | Switch to one of the mono repo systems so we can lock down cross "package" dependencies |
+| P12 | active | Switch to one of the mono repo systems so we can lock down cross "package" dependencies |
 | P13 | idea   | Clarify/fix the impossible to "fix" core of the parsing loop                            |
 | P14 | idea   | Make `xToken` lint-perfect on as near to the stock oxlint settings as possible          |
 | P15 | idea   | Make the suite safe for shared-worker (`isolate: false`) runs                           |
@@ -392,30 +392,38 @@ optional add-ons, to be considered only once pnpm is in place.
 
 ### Current state
 
-Code is still one undifferentiated set; no workspace packages yet. The repo now uses
-pnpm (2026-12-02):
+xToken is the first workspace package (2026-12-02), which meets "Done when". The rest of
+the repo is unchanged and is the root package.
 
--  `packageManager: pnpm@12.25.1`; `pnpm-lock.yaml` was produced by `pnpm import` from the
-   old `package-lock.json`, which is deleted. CI installs with `pnpm/action-setup@v6` and
-   `pnpm install --frozen-lockfile`. `AGENTS.md` and `README.md` use `pnpm`.
--  The two phantom dependencies are declared in `devDependencies`: `vite` (tsconfig
-   `types` names `vite/client`; it was only a peer of `vitest`) and `semver` (used by
-   `build/githooks/update-package-version.js`). No others turned up.
--  Verified under pnpm: all 323 spec files / 10104 tests pass, coverage unchanged
-   (98.09 / 98.31 / 98.46 / 98.08), `check:types` and `lint:ci` clean, and `build:xmlconf`,
-   `build:flat`, `build:locale` run. Transitive packages (e.g. `picocolors`) no longer
-   resolve from the root, so isolation is in effect.
--  Local gotcha: pnpm 10 (e.g. Homebrew's) cannot self-switch to 12.x (`ENOEXEC`); use a
-   global pnpm 12 or `npx pnpm@12.25.1`. Noted in `AGENTS.md`.
--  Unrelated finding: `build:xmlconf` regenerates `conformance/@test/data/xmlconf.json`
-   with two differences from the committed copy (a typo fix in test 113's description,
-   and a stray `ibm04n21-copy.xml` dropped). The committed file is stale; not changed here.
+-  `pnpm-workspace.yaml` lists `source/xToken` (the files did not move).
+   `source/xToken/package.json` names it `@yaxt/xtoken`, with `exports: { ".": "./index.ts" }`.
+   The root `package.json` depends on it as `workspace:*`; pnpm links
+   `node_modules/@yaxt/xtoken` to the directory.
+-  The `xToken` and `xToken-test` aliases are gone from `tsconfig.json`, and `xToken` from
+   `vitest.config.mts` (`xToken-test` pointed at a directory that does not exist).
+   `node/pToXTokenStream.ts`, its test (including `vi.mock`) and `simpleobj/so.ts` import
+   `@yaxt/xtoken`.
+-  No `moduleResolution` change was needed: TypeScript 7 already resolves with `bundler`,
+   so `tsc` honours `exports`. Checked with a throwaway import of `@yaxt/xtoken/types`: it
+   fails in `tsc`, in Vitest and in Node, and the root import works in all three.
+-  `.babelrc` became `babel.config.json` (same contents). A `.babelrc` only applies up to
+   the nearest `package.json`, so under the Babel hook the files in `source/xToken` were no
+   longer compiled and Node's own loader failed on their extensionless imports. A root
+   `babel.config.json` applies project-wide.
+-  Verified: 323 spec files / 10104 tests pass, coverage unchanged (98.09 / 98.31 / 98.46 /
+   98.08); `check:types` and `lint:ci` clean; `build:flat`, `build:xmlconf`, `build:locale`
+   run (only the known stale `xmlconf.json` differences).
+-  The recipe for splitting out the next module is in `AGENTS.md` ("Workspace packages").
+-  Not enforced yet: xToken's outbound imports (`basic`, `token`, `pToken`, `token-test`)
+   still go through aliases, since those are not packages. The packages sit under the
+   root, so Node's upward search also finds the root's dependencies from inside them.
 
 ### Next actions
 
--  Set xToken up as the first pnpm workspace package (see Notes for the xToken extraction).
--  Have all the tooling in place so that as other sets of files are disentangled, they can
-   be set up as new modules.
+-  Package `basic` next (it imports no other module), then declare it in
+   `source/xToken/package.json`.
+-  Decide how test helpers (`token-test` and friends) are shared once their module is a
+   package: alias-only for tests, or a test-helper subpath in `exports`.
 -  Then decide on the optional add-ons: dependency-cruiser and/or Nx.
 
 ## P14: Make `xToken` lint-perfect on close-to-stock oxlint settings

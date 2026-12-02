@@ -1,0 +1,11 @@
+{
+   "name": "@yaxt/xtoken",
+   "version": "0.0.0",
+   "description": "Lean XTokens converted from PTokens",
+   "author": "柏大衛",
+   "license": "UNLICENCED",
+   "private": true,
+   "exports": {
+      ".": "./index.ts"
+   }
+}

@@ -27,8 +27,6 @@
          "valid": ["./source/valid"],
          "wellformedness": ["./source/wellformedness"],
          "wellformedness-test": ["./source/wellformedness/@test/helper"],
-         "xToken": ["./source/xToken"],
-         "xToken-test": ["./source/xToken/@test/helper"],
          "xTokenStream": ["./source/xTokenStream"]
       }
    },

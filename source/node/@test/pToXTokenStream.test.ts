@@ -1,12 +1,12 @@
 /* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
+import { convertPTokenToXToken, TextXToken } from '@yaxt/xtoken';
 import { makeTextPToken } from 'token-test';
 import { describe, expect, it, vi, type MockedFunction } from 'vitest';
-import { convertPTokenToXToken, TextXToken } from 'xToken';
 
 import { PToXTokenStream } from '../pToXTokenStream';
 
-vi.mock('xToken');
+vi.mock('@yaxt/xtoken');
 
 describe('PToXTokenStream (unit)', () => {
    let pToXTokenStream: PToXTokenStream;

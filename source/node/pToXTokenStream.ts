@@ -1,9 +1,9 @@
-/* Copyright ® 2021 by 柏大衛. All rights reserved. */
+/* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
 import { Transform } from 'stream';
 
+import { convertPTokenToXToken } from '@yaxt/xtoken';
 import { ParseToken } from 'pToken';
-import { convertPTokenToXToken } from 'xToken';
 
 // eslint-disable-next-line @typescript-eslint/no-empty-interface
 interface PTokenStreamOptions {}

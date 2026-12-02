@@ -108,9 +108,33 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
   `node --import ./build/babelRegister.mjs -r tsconfig-paths/register ./build/runTs.cjs`.
   `babelRegister.mjs` compiles each `.ts` file with Babel as it is required (types are
   stripped, not checked; `pnpm run check:types` does that). A `.ts` entry file would go
-  through Node's ESM loader, so `build/runTs.cjs` `require()`s it instead.
-- Import through the `tsconfig.json` path aliases rather than long relative paths.
-  If you move a module, update the alias and the relevant `index.ts` export.
+  through Node's ESM loader, so `build/runTs.cjs` `require()`s it instead. The Babel config
+  is the root `babel.config.json`, not a `.babelrc`: a `.babelrc` stops at the nearest
+  `package.json`, so it would skip every workspace package.
+- Import another module through its package name if it is a workspace package (see below),
+  otherwise through its `tsconfig.json` path alias, rather than long relative paths. If you
+  move a module, update the alias and the relevant `index.ts` export.
+
+## Workspace packages
+
+The repo is moving to one pnpm workspace package per module (ROADMAP P12). So far only
+`source/xToken` is one, published in the workspace as `@yaxt/xtoken`. Everything else is
+still part of the root package and reached through path aliases.
+
+- A package's `package.json` `exports` lists what other modules may import. Today that is
+  `"."` pointing straight at `index.ts`, so there is no build step, and a deep import such
+  as `@yaxt/xtoken/types` fails in `tsc`, Vitest and Node alike.
+- A consumer must declare the package (`"@yaxt/xtoken": "workspace:*"`); the root
+  `package.json` does so for the rest of the repo.
+- To split out the next module: add its directory to `pnpm-workspace.yaml`; give it a
+  `package.json` (lowercase `@yaxt/<name>`, `private`, `exports`); add it to the
+  dependencies of every package that imports it; delete its entries from `paths` in
+  `tsconfig.json` and from `resolve.alias` in `vitest.config.mts` (an alias is resolved
+  before `node_modules`, so it would bypass `exports`); rewrite the importers to the package
+  name; `pnpm install`.
+- Not enforced yet: xToken still reaches `basic`, `token`, `pToken` and the `token-test`
+  helper through aliases, since those are not packages. And because the packages live under
+  the root, Node's upward search still finds the root's own dependencies from inside them.
 
 ## Definition of done
 
