@@ -2,7 +2,7 @@
    "compilerOptions": {
       "strict": true,
       "skipLibCheck": true,
-      "types": ["node", "jasmine", "vitest/globals", "vite/client"],
+      "types": ["node", "vitest/globals", "vite/client"],
       "noImplicitAny": true,
       "allowJs": true,
       "pretty": true,

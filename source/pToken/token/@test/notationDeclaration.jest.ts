@@ -105,7 +105,6 @@ describe('notationdeDeclaration (unit)', () => {
          );
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback.mock.calls[0][0]).toEqualRangeless(
             new NotationDeclarationPToken({
                open: toSToken('<!'),
@@ -140,7 +139,6 @@ describe('notationdeDeclaration (unit)', () => {
          );
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback.mock.calls[0][0]).toEqualRangeless(
             new NotationDeclarationPToken({
                open: toSToken('<!'),
@@ -182,7 +180,6 @@ describe('notationdeDeclaration (unit)', () => {
          );
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback.mock.calls[0][0]).toEqualRangeless(
             new NotationDeclarationPToken({
                open: toSToken('<!'),
@@ -228,7 +225,6 @@ describe('notationdeDeclaration (unit)', () => {
          );
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback.mock.calls[0][0]).toEqualRangeless(
             new NotationDeclarationPToken({
                open: toSToken('<!'),
@@ -279,7 +275,6 @@ describe('notationdeDeclaration (unit)', () => {
          );
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback.mock.calls[0][0]).toEqualRangeless(
             new NotationDeclarationPToken({
                open: toSToken('<!'),
@@ -330,7 +325,6 @@ describe('notationdeDeclaration (unit)', () => {
             ]);
 
             resumeParseNotationDeclaration(mockSource, notationDeclaration, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(
                   new NotationDeclarationPToken({
                      open: toSToken('<!'),
@@ -375,7 +369,6 @@ describe('notationdeDeclaration (unit)', () => {
             ]);
 
             resumeParseNotationDeclaration(mockSource, notationDeclaration, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(
                   new NotationDeclarationPToken({
                      open: toSToken('<!'),
@@ -419,7 +412,6 @@ describe('notationdeDeclaration (unit)', () => {
             ]);
 
             resumeParseNotationDeclaration(mockSource, notationDeclaration, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(
                   new NotationDeclarationPToken({
                      open: toSToken('<!'),
@@ -458,7 +450,6 @@ describe('notationdeDeclaration (unit)', () => {
             const mockSource = new MockSTokenSource([['\n', 'space']]);
 
             resumeParseNotationDeclaration(mockSource, notationDeclaration, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(
                   new NotationDeclarationPToken({
                      open: toSToken('<!'),
@@ -501,7 +492,6 @@ describe('notationdeDeclaration (unit)', () => {
             ]);
 
             resumeParseNotationDeclaration(mockSource, notationDeclaration, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(
                   new NotationDeclarationPToken({
                      open: toSToken('<!'),

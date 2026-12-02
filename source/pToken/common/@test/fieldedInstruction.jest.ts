@@ -140,7 +140,6 @@ describe('FieldedInstruction (unit)', () => {
          parseFieldedInstruction(mockSource, start, legalParams, callback);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback).toEqualRangeless(expected);
       });
 
@@ -211,7 +210,6 @@ describe('FieldedInstruction (unit)', () => {
          parseFieldedInstruction(mockSource, start, legalParams, callback);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback).toEqualRangeless(expected);
       });
 
@@ -230,7 +228,6 @@ describe('FieldedInstruction (unit)', () => {
          parseFieldedInstruction(mockSource, start, legalParams, callback);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback).toEqualRangeless(expected);
       });
 
@@ -268,7 +265,6 @@ describe('FieldedInstruction (unit)', () => {
          parseFieldedInstruction(mockSource, start, legalParams, callback);
          mockSource.respondInAsyncTime();
 
-         // @ts-expect-error 2329/matchers
          expect(callback).toEqualRangeless(expected);
       });
    });

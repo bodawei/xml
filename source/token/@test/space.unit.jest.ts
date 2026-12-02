@@ -1,0 +1,44 @@
+/* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
+
+import { makeSTokenMaker, MockSTokenSource, STokenMaker } from 'pToken-test';
+import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+
+import { SpacePToken, parseSpace } from '../space';
+
+describe('space (unit)', () => {
+   let spacePToken: SpacePToken;
+   let makeSToken: STokenMaker;
+
+   beforeEach(() => {
+      makeSToken = makeSTokenMaker();
+      spacePToken = new SpacePToken({
+         text: makeSToken(' '),
+      });
+   });
+
+   describe('parseSpace()', () => {
+      let callback: Mock;
+
+      beforeEach(() => {
+         callback = vi.fn();
+      });
+
+      it('does a simple parseSpace', () => {
+         const mockSource = new MockSTokenSource([[' ', 'space', undefined]]);
+
+         parseSpace(mockSource, callback);
+         mockSource.respondInAsyncTime();
+
+         expect(callback).toContainPTokenProps(spacePToken);
+      });
+
+      it('copes with EOF', () => {
+         const mockSource = new MockSTokenSource([[undefined, 'space', undefined]]);
+
+         parseSpace(mockSource, callback);
+         mockSource.respondInAsyncTime();
+
+         expect(callback.mock.calls[0]).toEqual([undefined]);
+      });
+   });
+});

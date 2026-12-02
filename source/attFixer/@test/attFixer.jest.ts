@@ -463,7 +463,6 @@ describe('AttFixer', () => {
 
          const result = fixAttributes.processPToken(elementStart) as ElementStartPToken;
 
-         // @ts-expect-error 2329/matchers
          expect(result.attributes[0].value).toEqualRangeless([
             new TextPToken({ text: new SToken('a ', '   \na   ', []) }),
             new CharRefPToken({ open: toSToken('&'), digits: toSToken('65') }),
@@ -496,7 +495,6 @@ describe('AttFixer', () => {
 
          const result = fixAttributes.processPToken(elementStart) as ElementStartPToken;
 
-         // @ts-expect-error 2329/matchers
          expect(result.attributes[0].value).toEqualRangeless([
             new TextPToken({ text: new SToken('a ', '   \na   ', []) }),
             new GeneralEntityStartPToken(reference),

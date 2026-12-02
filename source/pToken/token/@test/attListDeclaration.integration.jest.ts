@@ -22,7 +22,6 @@ describe('attListDeclaration (integration)', () => {
             source.endText();
 
             parseAttListDeclaration(source, { open: toSToken('<!') }, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(
                   new AttListDeclarationPToken({
                      open: toSToken('<!'),
@@ -70,7 +69,6 @@ describe('attListDeclaration (integration)', () => {
             source.endText();
 
             parseAttListDeclaration(source, { open: toSToken('<!') }, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(
                   new AttListDeclarationPToken({
                      open: toSToken('<!'),
@@ -131,7 +129,6 @@ describe('attListDeclaration (integration)', () => {
             source.endText();
 
             parseAttListDeclaration(source, { open: toSToken('<!') }, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(
                   new AttListDeclarationPToken({
                      open: toSToken('<!'),
@@ -185,7 +182,6 @@ describe('attListDeclaration (integration)', () => {
             source.endText();
 
             parseAttListDeclaration(source, { open: toSToken('<!') }, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(
                   new AttListDeclarationPToken({
                      open: toSToken('<!'),
@@ -250,7 +246,6 @@ describe('attListDeclaration (integration)', () => {
                   close: toSToken('>'),
                });
 
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(expected);
                done?.();
             });
@@ -297,7 +292,6 @@ describe('attListDeclaration (integration)', () => {
                   close: toSToken('>'),
                });
 
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(expected);
                done?.();
             });
@@ -357,7 +351,6 @@ describe('attListDeclaration (integration)', () => {
                   close: toSToken('>'),
                });
 
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(expected);
                done?.();
             });
@@ -417,7 +410,6 @@ describe('attListDeclaration (integration)', () => {
                   close: toSToken('>'),
                });
 
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(expected);
                done?.();
             });
@@ -465,7 +457,6 @@ describe('attListDeclaration (integration)', () => {
                   close: toSToken('>'),
                });
 
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(expected);
                done?.();
             });
@@ -505,7 +496,6 @@ describe('attListDeclaration (integration)', () => {
             });
 
             resumeParseAttListDeclaration(source, attListDecl, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(
                   new AttListDeclarationPToken({
                      open: toSToken('<!'),
@@ -582,7 +572,6 @@ describe('attListDeclaration (integration)', () => {
             });
 
             resumeParseAttListDeclaration(source, attListDecl, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(
                   new AttListDeclarationPToken({
                      open: toSToken('<!'),

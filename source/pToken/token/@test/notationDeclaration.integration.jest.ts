@@ -45,7 +45,6 @@ describe('notationDeclaration (integration)', () => {
             source.endText();
 
             parseNotationDeclaration(source, declarationStart, (parsing) => {
-               // @ts-expect-error 2329/matchers
                expect(parsing.unexpanded).toEqualRangeless({
                   propName: 'trailing',
                   tokens: [
@@ -67,7 +66,6 @@ describe('notationDeclaration (integration)', () => {
             source.endText();
 
             parseNotationDeclaration(source, { open: toSToken('<!') }, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(
                   new NotationDeclarationPToken({
                      open: toSToken('<!'),
@@ -97,7 +95,6 @@ describe('notationDeclaration (integration)', () => {
             source.endText();
 
             parseNotationDeclaration(source, { open: toSToken('<!') }, (result) => {
-               // @ts-expect-error 2329/matchers
                expect(result).toEqualRangeless(
                   new NotationDeclarationPToken({
                      type: NOTATION_DECLARATION_PTOKEN,
@@ -144,7 +141,6 @@ describe('notationDeclaration (integration)', () => {
             source.endText();
 
             resumeParseNotationDeclaration(source, nd, (parsed) => {
-               // @ts-expect-error 2329/matchers
                expect(parsed).toEqualRangeless(
                   new NotationDeclarationPToken({
                      open: toSToken('<!'),
@@ -204,7 +200,6 @@ describe('notationDeclaration (integration)', () => {
             source.endText();
 
             resumeParseNotationDeclaration(source, nd, (parsed) => {
-               // @ts-expect-error 2329/matchers
                expect(parsed).toEqualRangeless(
                   new NotationDeclarationPToken({
                      open: toSToken('<!'),
