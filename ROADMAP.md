@@ -96,20 +96,20 @@ on TypeScript 6.0.x.
 
 ### Next actions
 
--  [x] Evaluate all the packages and put together a proposed order for upgrading
--  [x] Decide the TypeScript 7 approach (`ts7-eslint`, DEP-13)
--  [x] DEP-1 … DEP-5 (dead deps, Prettier 3, TypeScript 6.0, `@types/node` 26, typescript-eslint 8)
--  [x] DEP-6a (remove airbnb-base)
--  [x] DEP-6b (prune config; decisions on adopting stylistic/strict presets left open)
--  [x] DEP-6c (flat config on ESLint 9), 6d (ESLint 10 + import-x)
--  [x] DEP-7 … DEP-11 (Jest 30, Babel 8, iconv-lite, nodemon 3, Jasmine 7)
--  [x] DEP-12 (`properties-parser`)
--  [x] Swap `ts-node` for `@babel/register` (Jasmine and the two build scripts)
--  [x] `import-x` cleanup (dropped 4 parsing rules and the parsers setting; per-rule counts unchanged)
--  [x] Turn off `no-deprecated`, `no-unnecessary-condition`, `no-unnecessary-type-assertion` (they crash ts7-eslint)
--  [x] DEP-13 (TS 7 swap): `tsc` 6.5× faster (2.39 s → 0.37 s); details in `doc/dependencyUpgrade.md`
--  [x] Final bumps: `eslint-plugin-import-x` 4.18.1, `globals` 17.14.0; cleared the 2 high advisories (`braces`, `picomatch`)
--  [x] Follow-up: the three rules are on again, under oxlint rather than `ts7-eslint` (P9).
+- [x] Evaluate all the packages and put together a proposed order for upgrading
+- [x] Decide the TypeScript 7 approach (`ts7-eslint`, DEP-13)
+- [x] DEP-1 … DEP-5 (dead deps, Prettier 3, TypeScript 6.0, `@types/node` 26, typescript-eslint 8)
+- [x] DEP-6a (remove airbnb-base)
+- [x] DEP-6b (prune config; decisions on adopting stylistic/strict presets left open)
+- [x] DEP-6c (flat config on ESLint 9), 6d (ESLint 10 + import-x)
+- [x] DEP-7 … DEP-11 (Jest 30, Babel 8, iconv-lite, nodemon 3, Jasmine 7)
+- [x] DEP-12 (`properties-parser`)
+- [x] Swap `ts-node` for `@babel/register` (Jasmine and the two build scripts)
+- [x] `import-x` cleanup (dropped 4 parsing rules and the parsers setting; per-rule counts unchanged)
+- [x] Turn off `no-deprecated`, `no-unnecessary-condition`, `no-unnecessary-type-assertion` (they crash ts7-eslint)
+- [x] DEP-13 (TS 7 swap): `tsc` 6.5× faster (2.39 s → 0.37 s); details in `doc/dependencyUpgrade.md`
+- [x] Final bumps: `eslint-plugin-import-x` 4.18.1, `globals` 17.14.0; cleared the 2 high advisories (`braces`, `picomatch`)
+- [x] Follow-up: the three rules are on again, under oxlint rather than `ts7-eslint` (P9).
 
 ## P8: Try swapping oxfmt in for prettier
 
@@ -136,10 +136,10 @@ to 2795, exactly the 454 `prettier/prettier` findings that no longer exist.
 
 ### Next actions
 
--  [x] Measure prettier performance, then try out oxfmt.
--  [x] oxfmt caused no concerns, so it replaces prettier.
--  [x] Reformatted the 91 non-conforming files in their own format-only commit (done with P9,
-       because enabling oxfmt import sorting rewrites the whole tree anyway).
+- [x] Measure prettier performance, then try out oxfmt.
+- [x] oxfmt caused no concerns, so it replaces prettier.
+- [x] Reformatted the 91 non-conforming files in their own format-only commit (done with P9,
+      because enabling oxfmt import sorting rewrites the whole tree anyway).
 
 ## P9: Try swapping oxlint
 
@@ -174,33 +174,33 @@ listed explicitly, extracted from `eslint --print-config` for one file per group
 
 **Timings** (whole repo, warm, this laptop):
 
-| Command                             | ESLint 10 + ts7-eslint | oxlint 1.93 + tsgolint |
-| ----------------------------------- | ---------------------- | ---------------------- |
-| whole tree (647-649 `source/**/*.ts`) | 6.8-7.9 s            | 0.5 s (1.2 s cold)     |
-| `lint:ci` subset (204 files)        | 2.3 s                  | 0.35 s                 |
+| Command                               | ESLint 10 + ts7-eslint | oxlint 1.93 + tsgolint |
+| ------------------------------------- | ---------------------- | ---------------------- |
+| whole tree (647-649 `source/**/*.ts`) | 6.8-7.9 s              | 0.5 s (1.2 s cold)     |
+| `lint:ci` subset (204 files)          | 2.3 s                  | 0.35 s                 |
 
 **Findings.** 2795 under ESLint, 1785 under oxlint, and the difference is fully accounted for:
 
--  `sort-keys` 2351 -> 1285. The same 136 files, no file added or dropped: oxlint reports one
-   finding per unsorted object, ESLint reported one per misplaced key.
--  All 18 other rules that both linters run report **identical** counts (439 findings in total).
--  `+46 no-unnecessary-condition` and `+15 no-unnecessary-type-assertion`: re-enabled, see below.
-   `no-deprecated` reports 0, as it did on TypeScript 6.
--  `-3 import-x/order` and `-2` parse errors on `source/basic/extractor/*New.ts` (now in
-   `ignorePatterns`, matching the `tsconfig.json` exclude).
+- `sort-keys` 2351 -> 1285. The same 136 files, no file added or dropped: oxlint reports one
+  finding per unsorted object, ESLint reported one per misplaced key.
+- All 18 other rules that both linters run report **identical** counts (439 findings in total).
+- `+46 no-unnecessary-condition` and `+15 no-unnecessary-type-assertion`: re-enabled, see below.
+  `no-deprecated` reports 0, as it did on TypeScript 6.
+- `-3 import-x/order` and `-2` parse errors on `source/basic/extractor/*New.ts` (now in
+  `ignorePatterns`, matching the `tsconfig.json` exclude).
 
 **Rule coverage.** Of the 101 rules the ESLint config enabled, 90 exist in oxlint under the
 `typescript/` or `import/` name, and 8 more exist as the plain core rule (oxlint folds the
 TypeScript handling into `no-unused-vars`, `no-empty-function` and the like instead of shipping
 a typescript-eslint extension rule). Three have no equivalent:
 
--  `import-x/order` - "won't be implemented", and `@oxlint/migrate --details` gives the reason:
-   "Not implementing this in Oxlint as its behavior is covered very well by Oxfmt's import
-   sorting." So the replacement is the formatter's `sortImports` option, not a lint rule. It is
-   off by default and not enabled here; see the follow-up below. The rule was reporting 3
-   findings, and import grouping is part of `doc/codingStyle.md`.
--  `import-x/no-extraneous-dependencies` - was on for the `basic`/`valid` Jest files only, 0 findings.
--  `@typescript-eslint/typedef` - every one of its options was `false`, so it reported nothing.
+- `import-x/order` - "won't be implemented", and `@oxlint/migrate --details` gives the reason:
+  "Not implementing this in Oxlint as its behavior is covered very well by Oxfmt's import
+  sorting." So the replacement is the formatter's `sortImports` option, not a lint rule. It is
+  off by default and not enabled here; see the follow-up below. The rule was reporting 3
+  findings, and import grouping is part of `doc/codingStyle.md`.
+- `import-x/no-extraneous-dependencies` - was on for the `basic`/`valid` Jest files only, 0 findings.
+- `@typescript-eslint/typedef` - every one of its options was `false`, so it reported nothing.
 
 The three rules DEP-13 had to switch off because `ts7-eslint` crashed in them
 (`no-deprecated`, `no-unnecessary-condition`, `no-unnecessary-type-assertion`) are on again:
@@ -215,12 +215,12 @@ went away with ESLint.
 
 Two things were deliberately **not** done, to keep the cutover mechanical:
 
--  oxlint turns its `unicorn` and `oxc` plugins on by default, and defaults the `correctness`
-   category to on. `.oxlintrc.jsonc` switches all of that off, so the configuration is exactly
-   what ESLint was running. Turning any of it on is a separate decision.
--  The 70 `eslint-disable` comments in `source/` are left as they are. oxlint honours them
-   (`respectEslintDisableDirectives` defaults to true); rewriting them to `oxlint-disable` would
-   touch ~40 files for no behaviour change.
+- oxlint turns its `unicorn` and `oxc` plugins on by default, and defaults the `correctness`
+  category to on. `.oxlintrc.jsonc` switches all of that off, so the configuration is exactly
+  what ESLint was running. Turning any of it on is a separate decision.
+- The 70 `eslint-disable` comments in `source/` are left as they are. oxlint honours them
+  (`respectEslintDisableDirectives` defaults to true); rewriting them to `oxlint-disable` would
+  touch ~40 files for no behaviour change.
 
 **Import ordering (done 2026-11-10, after the cutover).** `.oxfmtrc.json` now sets
 `sortImports: true`, which is oxc's own answer to the `import-x/order` gap: the default `groups`
@@ -250,26 +250,28 @@ should get from a `lint` command.
 
 ### Next actions
 
--  [x] Measure eslint performance for the whole repo.
--  [x] Measure oxlint performance for the whole repo.
--  [x] Explore the options (full cutover / stay / hybrid) and pick one: full cutover.
--  [ ] Optional: decide whether to turn on `correctness`, `unicorn` and `oxc`, and triage what
-       they report.
--  [x] Replaced `import-x/order` with oxfmt's `sortImports`, on its own branch. See below.
--  [ ] Optional: `oxlint --type-check` can also report TypeScript compiler diagnostics, which
-       could merge the Lint and Type check CI jobs. Not done: `npm run check:types` is the
-       documented command and `tsc` is already 0.8 s.
-
+- [x] Measure eslint performance for the whole repo.
+- [x] Measure oxlint performance for the whole repo.
+- [x] Explore the options (full cutover / stay / hybrid) and pick one: full cutover.
+- [ ] Optional: decide whether to turn on `correctness`, `unicorn` and `oxc`, and triage what
+      they report.
+- [x] Replaced `import-x/order` with oxfmt's `sortImports`, on its own branch. See below.
+- [ ] Optional: `oxlint --type-check` can also report TypeScript compiler diagnostics, which
+      could merge the Lint and Type check CI jobs. Not done: `npm run check:types` is the
+      documented command and `tsc` is already 0.8 s.
 
 ## P10: Replace jest with vitest
 
 ### Goal
+
 Explor the possibility of replacing jest with vitest.
 
 ### Background
-Jest was innovative in its time, but last I saw it had a tiny team working on it (effectively 1 person). Meanwhile, the view ecosystem has been building excellent tooling.  One of their tools is vitest ( https://vitest.dev ).
+
+Jest was innovative in its time, but last I saw it had a tiny team working on it (effectively 1 person). Meanwhile, the view ecosystem has been building excellent tooling. One of their tools is vitest ( https://vitest.dev ).
 
 ### Done
+
 1. we have gather timing for running the whole jest suite now
 2. Replace jest with vitest, including moving configuration and updating any test files as needed to match vitest's style
 3. Measure vitest's performance
@@ -288,11 +290,11 @@ unchanged, and `npm run check:types` is clean. Coverage is 98.09 / 98.31 / 98.46
 
 Measured on an M4 / 10-core, Node 26, wall clock including npm:
 
-| Runner                    | With coverage   | Without coverage |
-| ------------------------- | --------------- | ---------------- |
-| Jest (baseline)           | 16.5-17.5 s     | 10.3-13.6 s      |
-| Vitest, `pool: 'threads'` | 20.6-22.4 s     | 13.5-14.6 s      |
-| Vitest, default `forks`   | 24.8-27.5 s     | 19.0-20.3 s      |
+| Runner                    | With coverage | Without coverage |
+| ------------------------- | ------------- | ---------------- |
+| Jest (baseline)           | 16.5-17.5 s   | 10.3-13.6 s      |
+| Vitest, `pool: 'threads'` | 20.6-22.4 s   | 13.5-14.6 s      |
+| Vitest, default `forks`   | 24.8-27.5 s   | 19.0-20.3 s      |
 
 Watch mode reverses the result: a single test-file edit reruns in 0.27-0.39 s
 under Vitest versus 0.52-0.68 s under Jest (0.41-0.49 s versus 3.5-6.9 s with
@@ -316,21 +318,22 @@ versus istanbul coverage; keep `threads`.
 
 ### Next actions
 
--  [x] Gather timing for the whole Jest suite.
--  [x] Replace Jest with Vitest, including configuration and test updates.
--  [x] Measure Vitest's performance.
--  [x] Report the performance change and the code changes required.
--  [x] Human decides whether to proceed: kept.
--  [x] Merge the migration (#48).
-
+- [x] Gather timing for the whole Jest suite.
+- [x] Replace Jest with Vitest, including configuration and test updates.
+- [x] Measure Vitest's performance.
+- [x] Report the performance change and the code changes required.
+- [x] Human decides whether to proceed: kept.
+- [x] Merge the migration (#48).
 
 ## P12: Switch to one of the mono repo systems so we can lock down cross "package" dependencies
+
 ### Goal
-Right now the code in the repo is interconnected without necessarily clear boundaries between modules.  It is easy for one file to import from another file anywhere in the repo.  
 
-We would like to get a system where each separate module is clearly distinct from the others, and where it becomes impossible for one file to import from another module without going through its own entrypoint.  For exampl: each module is its own npm package with a package.json file, and that file has an exports statement that lists exactly what may be imported by other modules.  The end result of this is that the dependency graph will be enforced and easy for both human and machines to discover and understand.
+Right now the code in the repo is interconnected without necessarily clear boundaries between modules. It is easy for one file to import from another file anywhere in the repo.
 
-Some of these monorepo systems also provide build/test/etc optimizations.  This is merely a "nice to have".
+We would like to get a system where each separate module is clearly distinct from the others, and where it becomes impossible for one file to import from another module without going through its own entrypoint. For exampl: each module is its own npm package with a package.json file, and that file has an exports statement that lists exactly what may be imported by other modules. The end result of this is that the dependency graph will be enforced and easy for both human and machines to discover and understand.
+
+Some of these monorepo systems also provide build/test/etc optimizations. This is merely a "nice to have".
 
 ### Done when
 
@@ -341,90 +344,90 @@ We have the basic system in place and xToken is set up as an example module (tha
 Decided (2026-12-02): **pnpm workspaces are the base.** dependency-cruiser and Nx are
 optional add-ons, to be considered only once pnpm is in place.
 
--  **The enforcement comes from the package manager plus `exports`, not from a monorepo
-   tool.** pnpm links into a package's `node_modules` only what that package's
-   `package.json` declares, so an undeclared cross-module import fails to resolve in both
-   `tsc` and at runtime. The `dependencies` lists then *are* the enforced graph. npm
-   workspaces do not give this: they hoist every workspace package into the root
-   `node_modules`, so any module can import any other without declaring it.
--  **`exports` blocks deep imports** into a declared dependency. TypeScript only honours
-   `exports` under `moduleResolution: "bundler"` (or `nodenext`); the root tsconfig sets
-   neither today. With `bundler`, a `customConditions` entry lets `exports` point straight
-   at the `.ts` sources, so no build step is needed.
--  **tsconfig `paths` defeat both.** `paths` is resolved before `node_modules`, so each
-   module's alias (in `tsconfig.json` and `vitest.config.mts`) must be removed when the
-   module becomes a package.
--  **dependency-cruiser (optional):** rules checked against the real import graph, plus
-   Graphviz/Mermaid output. Useful while most of the code is still unpackaged, which pnpm
-   cannot police; could replace an oxlint `no-restricted-imports` rule for deep paths.
--  **Nx (optional):** `nx graph`, `affected`, and caching — the "nice to have" part. Its
-   fine-grained boundary rules (`@nx/enforce-module-boundaries`, tags) are ESLint rules,
-   and the repo now uses oxlint (P9), so on its own Nx would add little enforcement. It
-   layers onto pnpm workspaces without changing them, so adding it later is cheap.
--  Turborepo's `boundaries` check was experimental when last looked at; moon enforces
-   layering from declared dependencies only, not actual imports.
+- **The enforcement comes from the package manager plus `exports`, not from a monorepo
+  tool.** pnpm links into a package's `node_modules` only what that package's
+  `package.json` declares, so an undeclared cross-module import fails to resolve in both
+  `tsc` and at runtime. The `dependencies` lists then _are_ the enforced graph. npm
+  workspaces do not give this: they hoist every workspace package into the root
+  `node_modules`, so any module can import any other without declaring it.
+- **`exports` blocks deep imports** into a declared dependency. TypeScript only honours
+  `exports` under `moduleResolution: "bundler"` (or `nodenext`); the root tsconfig sets
+  neither today. With `bundler`, a `customConditions` entry lets `exports` point straight
+  at the `.ts` sources, so no build step is needed.
+- **tsconfig `paths` defeat both.** `paths` is resolved before `node_modules`, so each
+  module's alias (in `tsconfig.json` and `vitest.config.mts`) must be removed when the
+  module becomes a package.
+- **dependency-cruiser (optional):** rules checked against the real import graph, plus
+  Graphviz/Mermaid output. Useful while most of the code is still unpackaged, which pnpm
+  cannot police; could replace an oxlint `no-restricted-imports` rule for deep paths.
+- **Nx (optional):** `nx graph`, `affected`, and caching — the "nice to have" part. Its
+  fine-grained boundary rules (`@nx/enforce-module-boundaries`, tags) are ESLint rules,
+  and the repo now uses oxlint (P9), so on its own Nx would add little enforcement. It
+  layers onto pnpm workspaces without changing them, so adding it later is cheap.
+- Turborepo's `boundaries` check was experimental when last looked at; moon enforces
+  layering from declared dependencies only, not actual imports.
 
 ### Notes for the xToken extraction
 
--  Inbound: only `node/pToXTokenStream.ts`, `simpleobj/so.ts`, and one `node` test import
-   xToken, all through the `xToken` alias.
--  Outbound: about 63 non-test imports, all through the `basic`, `token`, and `pToken`
-   entry points.
--  There is no real cycle. `basic`, `token`, and `pToken` never import xToken, so the
-   module graph is `basic` ← `pToken` ⇄ `token` ← `xToken` ← `node` / `simpleobj`. A
-   cycle appears only if "everything else" is lumped into one package. Plan: the rest of
-   the repo stays as the root (not a package) and depends on `@yaxt/xtoken`; xToken keeps
-   reaching `basic` / `token` / `pToken` through the existing aliases until they are
-   packaged, so its outbound edges are undeclared (not enforced) until then. (`basic`
-   imports no other module and is the natural next leaf. `pToken` and `token` import each
-   other and will be the hardest split.)
--  Done (2026-12-02): `elementDeclarationXToken.test.ts` deep-imported
-   `ElementDeclarationPToken` from `pToken/token/elementDeclaration`; it now imports it
-   from `pToken`, which already re-exported it.
--  Elsewhere, `expand/@test/EntityExpander.test.ts` imports pToken internals as module
-   namespaces (for spying). That pattern will need a decision when `pToken` is packaged.
--  xToken tests use the `token-test` helper (4 imports): keep it alias-only for tests, or
-   expose a test-helper subpath.
--  npm package names must be lowercase, so the specifier changes (e.g. `@yaxt/xtoken`) and
-   the three importers need updating.
--  Every consumer must resolve the package the same way: `tsc`, Vitest, and the `build:*`
-   scripts (Babel register + `tsconfig-paths`; check they follow pnpm's symlinks).
+- Inbound: only `node/pToXTokenStream.ts`, `simpleobj/so.ts`, and one `node` test import
+  xToken, all through the `xToken` alias.
+- Outbound: about 63 non-test imports, all through the `basic`, `token`, and `pToken`
+  entry points.
+- There is no real cycle. `basic`, `token`, and `pToken` never import xToken, so the
+  module graph is `basic` ← `pToken` ⇄ `token` ← `xToken` ← `node` / `simpleobj`. A
+  cycle appears only if "everything else" is lumped into one package. Plan: the rest of
+  the repo stays as the root (not a package) and depends on `@yaxt/xtoken`; xToken keeps
+  reaching `basic` / `token` / `pToken` through the existing aliases until they are
+  packaged, so its outbound edges are undeclared (not enforced) until then. (`basic`
+  imports no other module and is the natural next leaf. `pToken` and `token` import each
+  other and will be the hardest split.)
+- Done (2026-12-02): `elementDeclarationXToken.test.ts` deep-imported
+  `ElementDeclarationPToken` from `pToken/token/elementDeclaration`; it now imports it
+  from `pToken`, which already re-exported it.
+- Elsewhere, `expand/@test/EntityExpander.test.ts` imports pToken internals as module
+  namespaces (for spying). That pattern will need a decision when `pToken` is packaged.
+- xToken tests use the `token-test` helper (4 imports): keep it alias-only for tests, or
+  expose a test-helper subpath.
+- npm package names must be lowercase, so the specifier changes (e.g. `@yaxt/xtoken`) and
+  the three importers need updating.
+- Every consumer must resolve the package the same way: `tsc`, Vitest, and the `build:*`
+  scripts (Babel register + `tsconfig-paths`; check they follow pnpm's symlinks).
 
 ### Current state
 
 xToken is the first workspace package (2026-12-02), which meets "Done when". The rest of
 the repo is unchanged and is the root package.
 
--  `pnpm-workspace.yaml` lists `source/xToken` (the files did not move).
-   `source/xToken/package.json` names it `@yaxt/xtoken`, with `exports: { ".": "./index.ts" }`.
-   The root `package.json` depends on it as `workspace:*`; pnpm links
-   `node_modules/@yaxt/xtoken` to the directory.
--  The `xToken` and `xToken-test` aliases are gone from `tsconfig.json`, and `xToken` from
-   `vitest.config.mts` (`xToken-test` pointed at a directory that does not exist).
-   `node/pToXTokenStream.ts`, its test (including `vi.mock`) and `simpleobj/so.ts` import
-   `@yaxt/xtoken`.
--  No `moduleResolution` change was needed: TypeScript 7 already resolves with `bundler`,
-   so `tsc` honours `exports`. Checked with a throwaway import of `@yaxt/xtoken/types`: it
-   fails in `tsc`, in Vitest and in Node, and the root import works in all three.
--  `.babelrc` became `babel.config.json` (same contents). A `.babelrc` only applies up to
-   the nearest `package.json`, so under the Babel hook the files in `source/xToken` were no
-   longer compiled and Node's own loader failed on their extensionless imports. A root
-   `babel.config.json` applies project-wide.
--  Verified: 323 spec files / 10104 tests pass, coverage unchanged (98.09 / 98.31 / 98.46 /
-   98.08); `check:types` and `lint:ci` clean; `build:flat`, `build:xmlconf`, `build:locale`
-   run (only the known stale `xmlconf.json` differences).
--  The recipe for splitting out the next module is in `AGENTS.md` ("Workspace packages").
--  Not enforced yet: xToken's outbound imports (`basic`, `token`, `pToken`, `token-test`)
-   still go through aliases, since those are not packages. The packages sit under the
-   root, so Node's upward search also finds the root's dependencies from inside them.
+- `pnpm-workspace.yaml` lists `source/xToken` (the files did not move).
+  `source/xToken/package.json` names it `@yaxt/xtoken`, with `exports: { ".": "./index.ts" }`.
+  The root `package.json` depends on it as `workspace:*`; pnpm links
+  `node_modules/@yaxt/xtoken` to the directory.
+- The `xToken` and `xToken-test` aliases are gone from `tsconfig.json`, and `xToken` from
+  `vitest.config.mts` (`xToken-test` pointed at a directory that does not exist).
+  `node/pToXTokenStream.ts`, its test (including `vi.mock`) and `simpleobj/so.ts` import
+  `@yaxt/xtoken`.
+- No `moduleResolution` change was needed: TypeScript 7 already resolves with `bundler`,
+  so `tsc` honours `exports`. Checked with a throwaway import of `@yaxt/xtoken/types`: it
+  fails in `tsc`, in Vitest and in Node, and the root import works in all three.
+- `.babelrc` became `babel.config.json` (same contents). A `.babelrc` only applies up to
+  the nearest `package.json`, so under the Babel hook the files in `source/xToken` were no
+  longer compiled and Node's own loader failed on their extensionless imports. A root
+  `babel.config.json` applies project-wide.
+- Verified: 323 spec files / 10104 tests pass, coverage unchanged (98.09 / 98.31 / 98.46 /
+  98.08); `check:types` and `lint:ci` clean; `build:flat`, `build:xmlconf`, `build:locale`
+  run (only the known stale `xmlconf.json` differences).
+- The recipe for splitting out the next module is in `AGENTS.md` ("Workspace packages").
+- Not enforced yet: xToken's outbound imports (`basic`, `token`, `pToken`, `token-test`)
+  still go through aliases, since those are not packages. The packages sit under the
+  root, so Node's upward search also finds the root's dependencies from inside them.
 
 ### Next actions
 
--  Package `basic` next (it imports no other module), then declare it in
-   `source/xToken/package.json`.
--  Decide how test helpers (`token-test` and friends) are shared once their module is a
-   package: alias-only for tests, or a test-helper subpath in `exports`.
--  Then decide on the optional add-ons: dependency-cruiser and/or Nx.
+- Package `basic` next (it imports no other module), then declare it in
+  `source/xToken/package.json`.
+- Decide how test helpers (`token-test` and friends) are shared once their module is a
+  package: alias-only for tests, or a test-helper subpath in `exports`.
+- Then decide on the optional add-ons: dependency-cruiser and/or Nx.
 
 ## P14: Make `xToken` lint-perfect on close-to-stock oxlint settings
 
@@ -462,31 +465,31 @@ measurements below predate this.
 
 Measured 2026-11-10 on the P9 branches, over `xToken`'s 76 files:
 
--  **Formatting is already perfect.** `oxfmt --check` is clean, as it now is for the whole tree.
--  **247 findings** under the committed config: 236 `sort-keys`, plus 9
-   `no-unsafe-enum-comparison`, 1 `no-duplicate-type-constituents`, 1
-   `switch-exhaustiveness-check`.
--  **255** on oxlint's actual defaults, i.e. adding the `unicorn` and `oxc` plugins and switching
-   the `correctness` category on. The 8 new ones are all `no-misused-spread`, which the old ESLint
-   config switched off deliberately: this code spreads token class instances into modified props
-   objects (`{ ...pToken, externalId }`) and losing the prototype is the intent. At `correctness`
-   only, `unicorn` contributes 0 and `oxc` 1 repo-wide.
--  **1376** with every non-nursery category on (49 distinct rules): eslint 672, typescript 306,
-   import 215, unicorn 169, oxc 14.
+- **Formatting is already perfect.** `oxfmt --check` is clean, as it now is for the whole tree.
+- **247 findings** under the committed config: 236 `sort-keys`, plus 9
+  `no-unsafe-enum-comparison`, 1 `no-duplicate-type-constituents`, 1
+  `switch-exhaustiveness-check`.
+- **255** on oxlint's actual defaults, i.e. adding the `unicorn` and `oxc` plugins and switching
+  the `correctness` category on. The 8 new ones are all `no-misused-spread`, which the old ESLint
+  config switched off deliberately: this code spreads token class instances into modified props
+  objects (`{ ...pToken, externalId }`) and losing the prototype is the intent. At `correctness`
+  only, `unicorn` contributes 0 and `oxc` 1 repo-wide.
+- **1376** with every non-nursery category on (49 distinct rules): eslint 672, typescript 306,
+  import 215, unicorn 169, oxc 14.
 
 So the gap is small on stock defaults and large only if every category is switched on. Most of
 that 1376 comes from rules that contradict conventions this repo has already chosen, and those
 are the easy "no" decisions:
 
-| rule | n | why not |
-| --- | --- | --- |
-| `import/no-relative-parent-imports` | 140 | the codebase imports by relative path by design |
-| `eslint/sort-imports` | 139 | sorts by binding name; oxfmt's `sortImports` owns ordering (P9) |
-| `eslint/no-undefined` | 96 | `undefined` is used deliberately throughout the token model |
-| `typescript/prefer-readonly-parameter-types` | 78 | known to be very noisy |
-| `unicorn/filename-case` | 74 | wants kebab-case; `AGENTS.md` mandates camelCase |
-| `import/no-named-export` | 70 | the whole public surface is named exports |
-| `eslint/one-var`, `no-ternary`, `no-magic-numbers`, `max-lines-per-function`, `max-statements` | 139 | style opinions, not defects |
+| rule                                                                                           | n   | why not                                                         |
+| ---------------------------------------------------------------------------------------------- | --- | --------------------------------------------------------------- |
+| `import/no-relative-parent-imports`                                                            | 140 | the codebase imports by relative path by design                 |
+| `eslint/sort-imports`                                                                          | 139 | sorts by binding name; oxfmt's `sortImports` owns ordering (P9) |
+| `eslint/no-undefined`                                                                          | 96  | `undefined` is used deliberately throughout the token model     |
+| `typescript/prefer-readonly-parameter-types`                                                   | 78  | known to be very noisy                                          |
+| `unicorn/filename-case`                                                                        | 74  | wants kebab-case; `AGENTS.md` mandates camelCase                |
+| `import/no-named-export`                                                                       | 70  | the whole public surface is named exports                       |
+| `eslint/one-var`, `no-ternary`, `no-magic-numbers`, `max-lines-per-function`, `max-statements` | 139 | style opinions, not defects                                     |
 
 The candidates actually worth a decision are a much shorter list: `consistent-type-imports` (101,
 auto-fixable), `explicit-member-accessibility` (59), `unicorn/switch-case-braces` (50,
@@ -498,15 +501,15 @@ auto-fixable), `no-unsafe-type-assertion` (35), `unicorn/no-zero-fractions` (18)
 and apply the fixer.** That was checked rather than assumed, on a scratch copy of the tree with
 every other rule switched off (measured 2026-11-10):
 
--  Iterating `oxlint --fix` takes the repo from **1285 findings to 7**, rewriting 134 files. One
-   pass is not enough: the fixer handles one object per pass, so a single run only reaches 257.
-   It converges after four passes.
--  Afterwards `tsc` is clean, Jest passes 265 suites / 9768 tests including all **68 snapshots**,
-   and Jasmine passes 336 specs.
--  **Object spreads are never reordered.** The only `...` lines the fixer touched were array
-   spreads inside a property value that moved as a unit, so the deliberate
-   `{ ...pToken, externalId }` pattern is untouched. That was the main semantic risk and it is
-   not real.
+- Iterating `oxlint --fix` takes the repo from **1285 findings to 7**, rewriting 134 files. One
+  pass is not enough: the fixer handles one object per pass, so a single run only reaches 257.
+  It converges after four passes.
+- Afterwards `tsc` is clean, Jest passes 265 suites / 9768 tests including all **68 snapshots**,
+  and Jasmine passes 336 specs.
+- **Object spreads are never reordered.** The only `...` lines the fixer touched were array
+  spreads inside a property value that moved as a unit, so the deliberate
+  `{ ...pToken, externalId }` pattern is untouched. That was the main semantic risk and it is
+  not real.
 
 The 7 that survive are all **computed-key tables**, in four files: `wellformedness/ContentChecker.ts`
 (3), `wellformedness/checkMap.ts` (1), `conformance/@test/data/expectedCodes.ts` (2) and
@@ -524,17 +527,17 @@ Also still open: `sort-keys` is currently scoped to the strict file set only, so
 
 ### Next actions
 
--  [ ] Apply the `sort-keys` fixer to the rest of the repo (done for `xToken`), in its own commit: run `oxlint --fix` to
-       convergence (four passes), then `oxfmt`, then add the 7 `oxlint-disable-next-line`
-       comments with a one-line reason each. Verified safe; see above.
--  [ ] Decide whether `sort-keys` should also cover `basic` and `valid`, which it exempts today.
--  [ ] Triage the shortlist above rule by rule; widen `.oxlintrc.jsonc` to match, recording the
-       deliberate exclusions and their reasons the way the current config already does.
--  [ ] Fix the residue in `xToken` so it reports zero, including the 9 `no-unsafe-enum-comparison`
-       and the 1 `switch-exhaustiveness-check` it reports today.
--  [ ] Decide whether `no-misused-spread` stays off, or whether the token-spreading pattern should
-       be expressed in a way that does not need the rule off.
--  [ ] Only then consider holding other modules to the same bar.
+- [ ] Apply the `sort-keys` fixer to the rest of the repo (done for `xToken`), in its own commit: run `oxlint --fix` to
+      convergence (four passes), then `oxfmt`, then add the 7 `oxlint-disable-next-line`
+      comments with a one-line reason each. Verified safe; see above.
+- [ ] Decide whether `sort-keys` should also cover `basic` and `valid`, which it exempts today.
+- [ ] Triage the shortlist above rule by rule; widen `.oxlintrc.jsonc` to match, recording the
+      deliberate exclusions and their reasons the way the current config already does.
+- [ ] Fix the residue in `xToken` so it reports zero, including the 9 `no-unsafe-enum-comparison`
+      and the 1 `switch-exhaustiveness-check` it reports today.
+- [ ] Decide whether `no-misused-spread` stays off, or whether the token-spreading pattern should
+      be expressed in a way that does not need the rule off.
+- [ ] Only then consider holding other modules to the same bar.
 
 ## P15: Make the suite safe for shared-worker (`isolate: false`) runs
 
@@ -551,14 +554,14 @@ whatever runner replaces Jest.
 
 ### Done when
 
--  `npx vitest run --no-isolate` passes every suite, with and without coverage.
--  The same run passes with shuffled file/test order.
--  Any deliberately process-wide module state is identified and reset or owned;
-   there are no order-dependent tests left.
--  The result, including whether `isolate: false` is then adopted in the Vitest
-   config, is recorded in the P10 migration report (`doc/vitestMigration.md`). If
-   the speed gain is not worth it, the leaks are still fixed and the choice is
-   written down.
+- `npx vitest run --no-isolate` passes every suite, with and without coverage.
+- The same run passes with shuffled file/test order.
+- Any deliberately process-wide module state is identified and reset or owned;
+  there are no order-dependent tests left.
+- The result, including whether `isolate: false` is then adopted in the Vitest
+  config, is recorded in the P10 migration report (`doc/vitestMigration.md`). If
+  the speed gain is not worth it, the leaks are still fixed and the choice is
+  written down.
 
 ### Current state
 
@@ -570,13 +573,13 @@ that cache per-file data.
 
 ### Next actions
 
--  [ ] Capture the 46 failing files and group them by cause.
--  [ ] Fix shared helpers first (anything under `@test/helper`) if they are
-       implicated, then the individual specs.
--  [ ] Re-run `--no-isolate` after each group and track the failing-file count.
--  [ ] Add a shuffled-order run (`--sequence.shuffle`) to verification.
--  [ ] Decide whether to set `isolate: false` in the Vitest config, and record the
-       result in `doc/vitestMigration.md`.
+- [ ] Capture the 46 failing files and group them by cause.
+- [ ] Fix shared helpers first (anything under `@test/helper`) if they are
+      implicated, then the individual specs.
+- [ ] Re-run `--no-isolate` after each group and track the failing-file count.
+- [ ] Add a shuffled-order run (`--sequence.shuffle`) to verification.
+- [ ] Decide whether to set `isolate: false` in the Vitest config, and record the
+      result in `doc/vitestMigration.md`.
 
 ## P1: Finish the `basic` extractor rewrite
 
@@ -592,10 +595,10 @@ used by the rest of the module.
 
 **Next actions:**
 
--  [ ] Finish `ExtractorNew` and `SpaceExtractorNew` and add their Jest specs.
--  [ ] Port the remaining extractors (All, Char, Digit, Match, MultiMatch, Peek, Word).
--  [ ] Switch `defaultExtractors.ts` to the new classes.
--  [ ] Delete the legacy files and run `npm run vitest:all`.
+- [ ] Finish `ExtractorNew` and `SpaceExtractorNew` and add their Jest specs.
+- [ ] Port the remaining extractors (All, Char, Digit, Match, MultiMatch, Peek, Word).
+- [ ] Switch `defaultExtractors.ts` to the new classes.
+- [ ] Delete the legacy files and run `npm run vitest:all`.
 
 **Notes:** `source/basic/RANGES.md` records the open questions about ranges in
 segments, and `source/basic/README.md` documents the token model.
@@ -613,9 +616,9 @@ the parsing/expansion path may retain the full document text.
 
 **Next actions:**
 
--  [ ] Identify every place that buffers the full document.
--  [ ] Define the memory and back-pressure contract for the stream entry point.
--  [ ] Add a repeatable large-input benchmark.
+- [ ] Identify every place that buffers the full document.
+- [ ] Define the memory and back-pressure contract for the stream entry point.
+- [ ] Add a repeatable large-input benchmark.
 
 ## P3: Browser build
 
@@ -630,9 +633,9 @@ with no Node-only APIs on the core path.
 
 **Next actions:**
 
--  [ ] Define supported environments and the intended browser entry point.
--  [ ] Inventory Node-only dependencies and decide replacements or adapters.
--  [ ] Add a minimal browser smoke test and a bundling step.
+- [ ] Define supported environments and the intended browser entry point.
+- [ ] Inventory Node-only dependencies and decide replacements or adapters.
+- [ ] Add a minimal browser smoke test and a bundling step.
 
 ## P4: Consolidate the test suites on Vitest
 
@@ -664,11 +667,11 @@ The ported specs exercise them, but adding them to that list is a separate decis
 
 **Next actions:**
 
--  [x] Inventory the remaining Jasmine files and their helpers.
--  [x] Port them to `@test/*.jest.ts`, keeping the existing coverage.
--  [x] Rename every `*.jest.ts` spec to `*.test.ts` now that `.test.ts` is free (open from P10).
--  [x] Remove the Jasmine config, nodemon script, and the `--no-experimental-strip-types` workaround.
--  [x] Update `AGENTS.md` and the README once the switch is complete.
+- [x] Inventory the remaining Jasmine files and their helpers.
+- [x] Port them to `@test/*.jest.ts`, keeping the existing coverage.
+- [x] Rename every `*.jest.ts` spec to `*.test.ts` now that `.test.ts` is free (open from P10).
+- [x] Remove the Jasmine config, nodemon script, and the `--no-experimental-strip-types` workaround.
+- [x] Update `AGENTS.md` and the README once the switch is complete.
 
 **Notes:** Coverage scope is left open and does not block `done`.
 
@@ -687,10 +690,10 @@ pre-existing error baseline.
 
 **Next actions:**
 
--  [ ] Decide and document the supported Node version(s).
--  [ ] Fix or exclude the `flatDocs.json` type-check failure.
--  [ ] Repair or remove the stale scripts (`check`, `lint:all`, `build:locale`).
--  [ ] Reduce the lint baseline, starting with `source/basic` and `source/valid`.
+- [ ] Decide and document the supported Node version(s).
+- [ ] Fix or exclude the `flatDocs.json` type-check failure.
+- [ ] Repair or remove the stale scripts (`check`, `lint:all`, `build:locale`).
+- [ ] Reduce the lint baseline, starting with `source/basic` and `source/valid`.
 
 ## P6: Documentation and public API
 
@@ -706,6 +709,6 @@ still describes a Jasmine `.test.ts` file.
 
 **Next actions:**
 
--  [ ] Write the root architecture overview: modules, data flow, and entry points.
--  [ ] Update the conformance and node READMEs to match the current Jest layout.
--  [ ] Document the public API surface and what is internal.
+- [ ] Write the root architecture overview: modules, data flow, and entry points.
+- [ ] Update the conformance and node READMEs to match the current Jest layout.
+- [ ] Document the public API surface and what is internal.
