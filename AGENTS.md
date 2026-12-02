@@ -31,6 +31,7 @@ pipeline: `basic` → `pToken` → `token` / `xToken` / `flat` → `wellformedne
 | Type-check         | `pnpm run check:types` (TypeScript 7; should report no errors) |
 | Lint touched files | `pnpm exec oxlint <files>`                                     |
 | Format check       | `pnpm exec oxfmt --check <files>`                              |
+| Format files       | `pnpm run check:format:fix <files>`                            |
 | Dependency rules   | `pnpm run check:deps`                                          |
 | Module graph       | `pnpm run graph:deps` (Mermaid, one box per module)            |
 
