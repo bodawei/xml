@@ -1,6 +1,6 @@
 # Agent notes
 
-This repository is **YAXT / XXUT / Something**, a TypeScript XML toolkit. It is organized as a
+This repository is **tiramisu-xml**, a TypeScript XML toolkit. It is organized as a
 pipeline: `basic` → `pToken` → `token` / `xToken` / `flat` → `wellformedness` /
 `valid`, with `node` and `demo` on top.
 

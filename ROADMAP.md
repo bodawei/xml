@@ -1,6 +1,6 @@
 # Roadmap
 
-Long-term, multi-session projects for YAXT / XXUT. One-session tasks belong in
+Long-term, multi-session projects for tiramisu-xml. One-session tasks belong in
 `.context/todos.md` or the PR description.
 
 Status: `idea` → `onhold` → `next` → `active` → `blocked` → `done`
@@ -373,11 +373,11 @@ optional add-ons, to be considered only once pnpm is in place.
 -  There is no real cycle. `basic`, `token`, and `pToken` never import xToken, so the
    module graph is `basic` ← `pToken` ⇄ `token` ← `xToken` ← `node` / `simpleobj`. A
    cycle appears only if "everything else" is lumped into one package. Plan: the rest of
-   the repo stays as the root (not a package) and depends on `@yaxt/xtoken`; xToken keeps
-   reaching `basic` / `token` / `pToken` through the existing aliases until they are
-   packaged, so its outbound edges are undeclared (not enforced) until then. (`basic`
-   imports no other module and is the natural next leaf. `pToken` and `token` import each
-   other and will be the hardest split.)
+   the repo stays as the root (not a package) and depends on `@tiramisu-xml/xtoken`;
+   xToken keeps reaching `basic` / `token` / `pToken` through the existing aliases until
+   they are packaged, so its outbound edges are undeclared (not enforced) until then.
+   (`basic` imports no other module and is the natural next leaf. `pToken` and `token`
+   import each other and will be the hardest split.)
 -  Done (2026-12-02): `elementDeclarationXToken.test.ts` deep-imported
    `ElementDeclarationPToken` from `pToken/token/elementDeclaration`; it now imports it
    from `pToken`, which already re-exported it.
@@ -385,8 +385,8 @@ optional add-ons, to be considered only once pnpm is in place.
    namespaces (for spying). That pattern will need a decision when `pToken` is packaged.
 -  xToken tests use the `token-test` helper (4 imports): keep it alias-only for tests, or
    expose a test-helper subpath.
--  npm package names must be lowercase, so the specifier changes (e.g. `@yaxt/xtoken`) and
-   the three importers need updating.
+-  npm package names must be lowercase, so the specifier changes (e.g.
+   `@tiramisu-xml/xtoken`) and the three importers need updating.
 -  Every consumer must resolve the package the same way: `tsc`, Vitest, and the `build:*`
    scripts (Babel register + `tsconfig-paths`; check they follow pnpm's symlinks).
 
