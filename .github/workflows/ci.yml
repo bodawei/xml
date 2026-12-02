@@ -10,7 +10,7 @@ concurrency:
    group: ci-${{ github.ref }}
    cancel-in-progress: true
 
-# Four independent jobs, run in parallel, so each shows up as its own check on the PR
+# Three independent jobs, run in parallel, so each shows up as its own check on the PR
 # and a failure points straight at the command that failed.
 jobs:
    lint:
@@ -18,36 +18,41 @@ jobs:
       runs-on: ubuntu-latest
       steps:
          - uses: actions/checkout@v4
+         # Installs the pnpm version pinned by `packageManager` in package.json. It must
+         # come before setup-node, whose `cache: pnpm` needs pnpm on the PATH.
+         - uses: pnpm/action-setup@v6
          - uses: actions/setup-node@v4
            with:
               node-version: 26
-              cache: npm
-         - run: npm ci
+              cache: pnpm
+         - run: pnpm install --frozen-lockfile
          # Non-fixing lint of the modules that are lint-clean today (see ROADMAP P5).
-         # `npm run lint` is not used: it passes --fix and the rest of the tree has a
+         # `pnpm run lint` is not used: it covers the whole tree, which has a
          # large pre-existing error baseline.
-         - run: npm run lint:ci
+         - run: pnpm run lint:ci
 
    types:
       name: Type check
       runs-on: ubuntu-latest
       steps:
          - uses: actions/checkout@v4
+         - uses: pnpm/action-setup@v6
          - uses: actions/setup-node@v4
            with:
               node-version: 26
-              cache: npm
-         - run: npm ci
-         - run: npm run check:types
+              cache: pnpm
+         - run: pnpm install --frozen-lockfile
+         - run: pnpm run check:types
 
    vitest:
       name: Vitest
       runs-on: ubuntu-latest
       steps:
          - uses: actions/checkout@v4
+         - uses: pnpm/action-setup@v6
          - uses: actions/setup-node@v4
            with:
               node-version: 26
-              cache: npm
-         - run: npm ci
-         - run: npm run vitest:all
+              cache: pnpm
+         - run: pnpm install --frozen-lockfile
+         - run: pnpm run vitest:all
