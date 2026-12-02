@@ -35,7 +35,9 @@ pipeline: `basic` → `pToken` → `token` / `xToken` / `flat` → `wellformedne
 The package manager is pnpm, pinned by `packageManager` in `package.json`; do not use
 npm (there is no `package-lock.json`). pnpm does not hoist transitive dependencies, so
 anything the code, tests, build scripts, or tsconfig `types` import must be listed in
-`package.json` itself. A pnpm 10 install cannot switch itself to the pinned 12.x
+`package.json` itself. CI's `pnpm install --frozen-lockfile` rejects any package published
+less than a day ago (pnpm's `minimumReleaseAge`), even when a local install accepts it, so
+do not pin a release from the last day. A pnpm 10 install cannot switch itself to the pinned 12.x
 (`ENOEXEC`); install pnpm 12 globally or run `npx pnpm@<pinned version> <command>`.
 
 ## Known pre-existing failures
