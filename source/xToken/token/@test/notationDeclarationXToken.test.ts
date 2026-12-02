@@ -13,52 +13,52 @@ import {
 describe('NotationDeclarationXToken', () => {
    it('returns notation declaration token built from a PToken', () => {
       const notationPToken = new NotationDeclarationPToken({
-         open: toSToken('<!'),
-         openSpace: undefined,
+         close: toSToken('>'),
          declType: toSToken('NOTATION'),
          declTypeSpace: toSToken(' '),
-         name: toSToken('notationName'),
-         nameSpace: toSToken(' '),
          externalId: {
-            system: {
-               value: [new TextPToken({ text: toSToken('system.xml') })],
-            },
             public: {
                value: [new TextPToken({ text: toSToken('- // public') })],
             },
+            system: {
+               value: [new TextPToken({ text: toSToken('system.xml') })],
+            },
          },
          externalIdSpace: toSToken(' '),
-         close: toSToken('>'),
+         name: toSToken('notationName'),
+         nameSpace: toSToken(' '),
+         open: toSToken('<!'),
+         openSpace: undefined,
       });
       const result = new NotationDeclarationXToken(notationPToken);
 
       expect(result).toEqual({
-         type: NOTATION_DECLARATION_XTOKEN,
-         name: 'notationName',
          externalId: new ExternalIdX('system.xml', '- // public'),
+         name: 'notationName',
          pToken: notationPToken,
+         type: NOTATION_DECLARATION_XTOKEN,
       });
    });
 
    it('returns a notation declaration with a blank name if there is no name', () => {
       const notationPToken = new NotationDeclarationPToken({
-         open: toSToken('<!'),
-         openSpace: undefined,
+         close: toSToken('>'),
          declType: toSToken('NOTATION'),
          declTypeSpace: toSToken(' '),
-         name: undefined,
-         nameSpace: toSToken(' '),
          externalId: undefined,
          externalIdSpace: toSToken(' '),
-         close: toSToken('>'),
+         name: undefined,
+         nameSpace: toSToken(' '),
+         open: toSToken('<!'),
+         openSpace: undefined,
       });
       const result = new NotationDeclarationXToken(notationPToken);
 
       expect(result).toEqual({
-         type: NOTATION_DECLARATION_XTOKEN,
-         name: '',
          externalId: undefined,
+         name: '',
          pToken: notationPToken,
+         type: NOTATION_DECLARATION_XTOKEN,
       });
    });
 
@@ -67,9 +67,9 @@ describe('NotationDeclarationXToken', () => {
       const result = new NotationDeclarationXToken('one', externalId);
 
       expect(result).toEqual({
-         type: NOTATION_DECLARATION_XTOKEN,
-         name: 'one',
          externalId,
+         name: 'one',
+         type: NOTATION_DECLARATION_XTOKEN,
       });
    });
 });

@@ -11,8 +11,8 @@ describe('charDataXToken (unit)', () => {
       const result = new CharDataXToken('foo');
 
       expect(result).toEqual({
-         type: CHARDATA_XTOKEN,
          text: 'foo',
+         type: CHARDATA_XTOKEN,
       });
    });
 
@@ -24,11 +24,11 @@ describe('charDataXToken (unit)', () => {
       );
 
       expect(result).toEqual({
-         type: CHARDATA_XTOKEN,
-         text: 'test text',
          pToken: new CharDataPToken({
             text: toSToken('test text'),
          }),
+         text: 'test text',
+         type: CHARDATA_XTOKEN,
       });
    });
 });

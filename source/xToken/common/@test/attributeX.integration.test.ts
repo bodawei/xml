@@ -10,14 +10,14 @@ import { AttributeX } from '../attributeX';
 describe('attributeX (integration)', () => {
    it('returns name value pairs', () => {
       const attributeP: AttributePToken = {
-         name: toSToken('one'),
-         postNameSpace: undefined,
-         equal: toSToken('='),
-         postEqualSpace: undefined,
-         openQuote: toSToken('"'),
-         value: [new TextPToken({ text: toSToken('1') })],
          closeQuote: toSToken('"'),
+         equal: toSToken('='),
+         name: toSToken('one'),
+         openQuote: toSToken('"'),
+         postEqualSpace: undefined,
+         postNameSpace: undefined,
          trailingSpace: toSToken('  '),
+         value: [new TextPToken({ text: toSToken('1') })],
       };
 
       const attrX = new AttributeX(attributeP);

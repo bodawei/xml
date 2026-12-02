@@ -18,12 +18,12 @@ describe('attListDeclarationXToken', () => {
 
    beforeEach(() => {
       aldPToken = new AttListDeclarationPToken({
-         open: toSToken('<!'),
+         attDefs: [],
+         close: toSToken('>'),
          declType: toSToken('ATTLIST'),
          elementName: toSToken('elementName'),
          elementNameSpace: toSToken(' '),
-         attDefs: [],
-         close: toSToken('>'),
+         open: toSToken('<!'),
       });
    });
 
@@ -31,49 +31,49 @@ describe('attListDeclarationXToken', () => {
       const xToken = new AttListDeclarationXToken(aldPToken);
 
       expect(xToken).toEqual({
-         type: ATTLIST_DECLARATION_XTOKEN,
-         elementName: 'elementName',
          attDefs: [],
+         elementName: 'elementName',
          pToken: aldPToken,
+         type: ATTLIST_DECLARATION_XTOKEN,
       });
    });
 
    it('creates an XToken from a string and attribute definitions', () => {
       const xToken = new AttListDeclarationXToken('theName', [
          {
-            name: 'att1',
-            type: AttDefinitionType.CDATA,
             defaultType: AttDefaultType.FIXED,
             enumeration: undefined,
+            name: 'att1',
+            type: AttDefinitionType.CDATA,
             value: [],
          },
          {
-            name: 'att2',
-            type: AttDefinitionType.CDATA,
             defaultType: AttDefaultType.FIXED,
             enumeration: ['foo', 'bar'],
+            name: 'att2',
+            type: AttDefinitionType.CDATA,
             value: [],
          },
       ]);
 
       expect(xToken).toEqual({
-         type: ATTLIST_DECLARATION_XTOKEN,
-         elementName: 'theName',
          attDefs: [
             {
+               defaultType: AttDefaultType.FIXED,
                name: 'att1',
                type: 'CDATA',
-               defaultType: AttDefaultType.FIXED,
                value: [],
             },
             {
-               name: 'att2',
-               type: AttDefinitionType.CDATA,
                defaultType: AttDefaultType.FIXED,
                enumeration: ['foo', 'bar'],
+               name: 'att2',
+               type: AttDefinitionType.CDATA,
                value: [],
             },
          ],
+         elementName: 'theName',
+         type: ATTLIST_DECLARATION_XTOKEN,
       });
    });
 
@@ -85,10 +85,10 @@ describe('attListDeclarationXToken', () => {
       const xToken = new AttListDeclarationXToken(testToken);
 
       expect(xToken).toEqual({
-         type: ATTLIST_DECLARATION_XTOKEN,
-         elementName: '',
          attDefs: [],
+         elementName: '',
          pToken: testToken,
+         type: ATTLIST_DECLARATION_XTOKEN,
       });
    });
 
@@ -96,46 +96,46 @@ describe('attListDeclarationXToken', () => {
       const testToken = new AttListDeclarationPToken(aldPToken, {
          attDefs: [
             {
+               defaultType: toSToken('#REQUIRED'),
+               defaultTypeSpace: toSToken(' '),
                name: toSToken('att1'),
                nameSpace: toSToken(' '),
                type: toSToken('CDATA'),
                typeSpace: toSToken(' '),
-               defaultType: toSToken('#REQUIRED'),
-               defaultTypeSpace: toSToken(' '),
                value: [],
             },
             {
-               name: toSToken('attr2'),
-               type: toSToken('bogus'),
-               defaultType: toSToken('#FIXED'),
-               openQuote: toSToken('"'),
-               value: [new TextPToken({ text: toSToken('x') })],
                closeQuote: toSToken('"'),
+               defaultType: toSToken('#FIXED'),
+               name: toSToken('attr2'),
+               openQuote: toSToken('"'),
+               type: toSToken('bogus'),
+               value: [new TextPToken({ text: toSToken('x') })],
             },
          ],
       });
       const xToken = new AttListDeclarationXToken(testToken);
 
       expect(xToken).toEqual({
-         type: ATTLIST_DECLARATION_XTOKEN,
-         elementName: 'elementName',
          attDefs: [
             {
+               defaultType: 'REQUIRED',
+               enumeration: undefined,
                name: 'att1',
                type: 'CDATA',
-               enumeration: undefined,
-               defaultType: 'REQUIRED',
                value: [],
             },
             {
-               name: 'attr2',
-               type: 'CDATA',
                defaultType: 'FIXED',
                enumeration: undefined,
+               name: 'attr2',
+               type: 'CDATA',
                value: [new TextXToken(new TextPToken({ text: toSToken('x') }))],
             },
          ],
+         elementName: 'elementName',
          pToken: testToken,
+         type: ATTLIST_DECLARATION_XTOKEN,
       });
    });
 
@@ -144,13 +144,13 @@ describe('attListDeclarationXToken', () => {
       const testToken = new AttListDeclarationPToken(aldPToken, {
          attDefs: [
             {
+               defaultType: toSToken('#IMPLIED'),
+               defaultTypeSpace: toSToken(' '),
+               enumeration,
                name: toSToken('att1'),
                nameSpace: toSToken(' '),
                type: toSToken('CDATA'),
                typeSpace: toSToken(' '),
-               enumeration,
-               defaultType: toSToken('#IMPLIED'),
-               defaultTypeSpace: toSToken(' '),
                value: [],
             },
          ],
@@ -159,18 +159,18 @@ describe('attListDeclarationXToken', () => {
       const xToken = new AttListDeclarationXToken(testToken);
 
       expect(xToken).toEqual({
-         type: ATTLIST_DECLARATION_XTOKEN,
-         elementName: 'elementName',
          attDefs: [
             {
+               defaultType: 'IMPLIED',
+               enumeration: [],
                name: 'att1',
                type: 'CDATA',
-               enumeration: [],
-               defaultType: 'IMPLIED',
                value: [],
             },
          ],
+         elementName: 'elementName',
          pToken: testToken,
+         type: ATTLIST_DECLARATION_XTOKEN,
       });
    });
 
@@ -179,13 +179,13 @@ describe('attListDeclarationXToken', () => {
       const testToken = new AttListDeclarationPToken(aldPToken, {
          attDefs: [
             {
+               defaultType: toSToken('#REQUIRED'),
+               defaultTypeSpace: toSToken(' '),
+               enumeration,
                name: toSToken('att1'),
                nameSpace: toSToken(' '),
                type: undefined,
                typeSpace: toSToken(' '),
-               enumeration,
-               defaultType: toSToken('#REQUIRED'),
-               defaultTypeSpace: toSToken(' '),
                value: [],
             },
          ],
@@ -194,18 +194,18 @@ describe('attListDeclarationXToken', () => {
       const xToken = new AttListDeclarationXToken(testToken);
 
       expect(xToken).toEqual({
-         type: ATTLIST_DECLARATION_XTOKEN,
-         elementName: 'elementName',
          attDefs: [
             {
+               defaultType: 'REQUIRED',
+               enumeration: [],
                name: 'att1',
                type: 'ENUMERATION',
-               enumeration: [],
-               defaultType: 'REQUIRED',
                value: [],
             },
          ],
+         elementName: 'elementName',
          pToken: testToken,
+         type: ATTLIST_DECLARATION_XTOKEN,
       });
    });
 
@@ -213,10 +213,10 @@ describe('attListDeclarationXToken', () => {
       const testToken = new AttListDeclarationPToken(aldPToken, {
          attDefs: [
             {
-               name: toSToken('att1'),
-               nameSpace: toSToken(' '),
                defaultType: toSToken('#REQUIRED'),
                defaultTypeSpace: toSToken(' '),
+               name: toSToken('att1'),
+               nameSpace: toSToken(' '),
                value: [],
             },
          ],
@@ -225,18 +225,18 @@ describe('attListDeclarationXToken', () => {
       const xToken = new AttListDeclarationXToken(testToken);
 
       expect(xToken).toEqual({
-         type: ATTLIST_DECLARATION_XTOKEN,
-         elementName: 'elementName',
          attDefs: [
             {
+               defaultType: 'REQUIRED',
+               enumeration: undefined,
                name: 'att1',
                type: 'CDATA',
-               enumeration: undefined,
-               defaultType: 'REQUIRED',
                value: [],
             },
          ],
+         elementName: 'elementName',
          pToken: testToken,
+         type: ATTLIST_DECLARATION_XTOKEN,
       });
    });
 
@@ -244,11 +244,11 @@ describe('attListDeclarationXToken', () => {
       const testToken = new AttListDeclarationPToken(aldPToken, {
          attDefs: [
             {
+               defaultType: toSToken('#BOGUS'),
+               defaultTypeSpace: toSToken(' '),
                name: toSToken('att1'),
                nameSpace: toSToken(' '),
                type: toSToken('CDATA'),
-               defaultType: toSToken('#BOGUS'),
-               defaultTypeSpace: toSToken(' '),
                value: [],
             },
          ],
@@ -257,18 +257,18 @@ describe('attListDeclarationXToken', () => {
       const xToken = new AttListDeclarationXToken(testToken);
 
       expect(xToken).toEqual({
-         type: ATTLIST_DECLARATION_XTOKEN,
-         elementName: 'elementName',
          attDefs: [
             {
+               defaultType: undefined,
+               enumeration: undefined,
                name: 'att1',
                type: 'CDATA',
-               enumeration: undefined,
-               defaultType: undefined,
                value: [],
             },
          ],
+         elementName: 'elementName',
          pToken: testToken,
+         type: ATTLIST_DECLARATION_XTOKEN,
       });
    });
 
@@ -326,74 +326,74 @@ describe('attListDeclarationXToken', () => {
       const xToken = new AttListDeclarationXToken(testToken);
 
       expect(xToken).toEqual({
-         type: ATTLIST_DECLARATION_XTOKEN,
-         elementName: 'elementName',
          attDefs: [
             {
+               defaultType: undefined,
+               enumeration: undefined,
                name: '1',
                type: 'ID',
-               enumeration: undefined,
-               defaultType: undefined,
                value: [],
             },
             {
+               defaultType: undefined,
+               enumeration: undefined,
                name: '2',
                type: 'IDREF',
-               enumeration: undefined,
-               defaultType: undefined,
                value: [],
             },
             {
+               defaultType: undefined,
+               enumeration: undefined,
                name: '3',
                type: 'IDREFS',
-               enumeration: undefined,
-               defaultType: undefined,
                value: [],
             },
             {
+               defaultType: undefined,
+               enumeration: undefined,
                name: '4',
                type: 'ENTITY',
-               enumeration: undefined,
-               defaultType: undefined,
                value: [],
             },
             {
+               defaultType: undefined,
+               enumeration: undefined,
                name: '5',
                type: 'ENTITIES',
-               enumeration: undefined,
-               defaultType: undefined,
                value: [],
             },
             {
+               defaultType: undefined,
+               enumeration: undefined,
                name: '6',
                type: 'NMTOKEN',
-               enumeration: undefined,
-               defaultType: undefined,
                value: [],
             },
             {
+               defaultType: undefined,
+               enumeration: undefined,
                name: '7',
                type: 'NMTOKENS',
-               enumeration: undefined,
-               defaultType: undefined,
                value: [],
             },
             {
+               defaultType: undefined,
+               enumeration: undefined,
                name: '8',
                type: 'NOTATION',
-               enumeration: undefined,
-               defaultType: undefined,
                value: [],
             },
             {
+               defaultType: undefined,
+               enumeration: undefined,
                name: '9',
                type: 'CDATA',
-               enumeration: undefined,
-               defaultType: undefined,
                value: [],
             },
          ],
+         elementName: 'elementName',
          pToken: testToken,
+         type: ATTLIST_DECLARATION_XTOKEN,
       });
    });
 });

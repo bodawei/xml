@@ -26,25 +26,25 @@ describe('GeneralEntityDeclarationXToken()', () => {
 
    beforeEach(() => {
       const otherRef = new ParameterEntityReferencePToken({
-         open: toSToken('&'),
          name: toSToken('Ref0'),
+         open: toSToken('&'),
       });
       pToken = new GeneralEntityDeclarationPToken({
-         open: toSToken('&'),
+         close: toSToken('>'),
+         externalIdSpace: toSToken(' '),
          name: toSToken('entityName'),
          nameSpace: toSToken(' '),
-         externalIdSpace: toSToken(' '),
+         open: toSToken('&'),
          value: [
             new TextPToken({ text: toSToken('value') }),
             new TextPToken({ text: toSToken('two') }),
-            new CharRefPToken({ open: toSToken('&#'), digits: toSToken('65') }),
+            new CharRefPToken({ digits: toSToken('65'), open: toSToken('&#') }),
             new ParameterEntityStartPToken(otherRef),
-            new ParameterEntityReferencePToken({ open: toSToken('&'), name: toSToken('Ref1') }),
-            new ParameterEntityReferencePToken({ open: toSToken('&'), name: toSToken('Ref2') }),
+            new ParameterEntityReferencePToken({ name: toSToken('Ref1'), open: toSToken('&') }),
+            new ParameterEntityReferencePToken({ name: toSToken('Ref2'), open: toSToken('&') }),
             new TextPToken({ text: toSToken('three') }),
             new ParameterEntityEndPToken(otherRef),
          ],
-         close: toSToken('>'),
       });
    });
 
@@ -60,9 +60,11 @@ describe('GeneralEntityDeclarationXToken()', () => {
       };
 
       expect(modifiedResult).toEqual({
-         type: GENERAL_ENTITY_DECLARATION_XTOKEN,
-         name: 'entityName',
          externalId: undefined,
+         name: 'entityName',
+         notationDataName: undefined,
+         pToken,
+         type: GENERAL_ENTITY_DECLARATION_XTOKEN,
          value: [
             new TextXToken('value'),
             new TextXToken('two'),
@@ -73,8 +75,6 @@ describe('GeneralEntityDeclarationXToken()', () => {
             new TextXToken('three'),
             new ParameterEntityEndXToken('Ref0'),
          ],
-         notationDataName: undefined,
-         pToken,
       });
    });
 
@@ -87,68 +87,68 @@ describe('GeneralEntityDeclarationXToken()', () => {
             'notation',
          ),
       ).toEqual({
-         type: GENERAL_ENTITY_DECLARATION_XTOKEN,
-         name: 'eName',
          externalId: { publicId: '', systemId: '' },
-         value: [],
+         name: 'eName',
          notationDataName: 'notation',
+         type: GENERAL_ENTITY_DECLARATION_XTOKEN,
+         value: [],
       });
    });
 
    it('constructs an entity declaration token with blank values when no value is provided', () => {
       expect(new GeneralEntityDeclarationXToken('eName')).toEqual({
-         type: GENERAL_ENTITY_DECLARATION_XTOKEN,
-         name: 'eName',
          externalId: undefined,
-         value: [],
+         name: 'eName',
          notationDataName: undefined,
+         type: GENERAL_ENTITY_DECLARATION_XTOKEN,
+         value: [],
       });
    });
 
    it('returns a entity declaration with blank values when none are provided in the pToken', () => {
       pToken = new GeneralEntityDeclarationPToken({
-         open: toSToken('&'),
+         close: undefined,
+         externalIdSpace: undefined,
          name: undefined,
          nameSpace: undefined,
-         externalIdSpace: undefined,
          nDataName: undefined,
+         open: toSToken('&'),
          value: [],
-         close: undefined,
       });
 
       expect(new GeneralEntityDeclarationXToken(pToken)).toEqual({
-         type: GENERAL_ENTITY_DECLARATION_XTOKEN,
-         name: '',
          externalId: undefined,
-         value: [],
+         name: '',
          notationDataName: undefined,
          pToken,
+         type: GENERAL_ENTITY_DECLARATION_XTOKEN,
+         value: [],
       });
    });
 
    it('returns a entity declaration with an ExternalIdX', () => {
       pToken = new GeneralEntityDeclarationPToken({
-         open: toSToken('&'),
-         name: toSToken('entityName'),
-         nameSpace: toSToken(' '),
+         close: toSToken('>'),
          externalId: new ExternalIdP({
             externalType: toSToken('PUBLIC'),
             externalTypeSpace: toSToken(' '),
             public: {
+               closeQuote: toSToken('"'),
                openQuote: toSToken('"'),
                value: [new TextPToken({ text: toSToken('foo') })],
-               closeQuote: toSToken('"'),
             },
             publicSpace: toSToken(' '),
             system: {
+               closeQuote: toSToken('"'),
                openQuote: toSToken('"'),
                value: [new TextPToken({ text: toSToken('bar') })],
-               closeQuote: toSToken('"'),
             },
          }),
          externalIdSpace: toSToken(' '),
+         name: toSToken('entityName'),
+         nameSpace: toSToken(' '),
+         open: toSToken('&'),
          value: [new TextPToken({ text: toSToken('value') })],
-         close: toSToken('>'),
       });
 
       expect(new GeneralEntityDeclarationXToken(pToken).externalId).toEqual({
@@ -159,21 +159,21 @@ describe('GeneralEntityDeclarationXToken()', () => {
 
    it('returns a entity declaration with a notation declaration', () => {
       pToken = new GeneralEntityDeclarationPToken({
-         open: toSToken('&'),
+         close: toSToken('>'),
          name: toSToken('entityName'),
          nameSpace: toSToken(' '),
-         value: [new TextPToken({ text: toSToken('value') })],
          nDataName: toSToken('foo'),
-         close: toSToken('>'),
+         open: toSToken('&'),
+         value: [new TextPToken({ text: toSToken('value') })],
       });
 
       expect(new GeneralEntityDeclarationXToken(pToken)).toEqual({
-         type: GENERAL_ENTITY_DECLARATION_XTOKEN,
-         name: 'entityName',
          externalId: undefined,
-         value: [new TextXToken(new TextPToken({ text: toSToken('value') }))],
+         name: 'entityName',
          notationDataName: 'foo',
          pToken,
+         type: GENERAL_ENTITY_DECLARATION_XTOKEN,
+         value: [new TextXToken(new TextPToken({ text: toSToken('value') }))],
       });
    });
 });

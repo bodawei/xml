@@ -11,7 +11,7 @@
       "build:locale": "node ./build/tool/doDerive.js",
       "build:xmlconf": "node --import ./build/babelRegister.mjs -r tsconfig-paths/register ./build/runTs.cjs ./source/conformance/@test/build/buildTestData.ts ./source/conformance/xmlts20130923/xmlconf/ ./source/conformance/@test/data/xmlconf.json",
       "build:flat": "node --import ./build/babelRegister.mjs -r tsconfig-paths/register ./build/runTs.cjs ./source/node/@test/build/buildFlatDocs.ts ./source/conformance/@test/data/xmlconf.json ./source/node/@test/data/flatDocs.json",
-      "check": "oxfmt 'source/attFixer/**/*.ts' 'source/conformance/**/*.ts' 'source/expand/**/*.ts' 'source/pToken/**/*.ts' 'source/wellformedness/**/*.ts' 'source/stringify/**/*.ts' 'source/xToken/**/*.ts'",
+      "check": "oxfmt 'source/attFixer/**/*.ts' 'source/conformance/**/*.ts' 'source/expand/**/*.ts' 'source/pToken/**/*.ts' 'source/wellformedness/**/*.ts' 'source/stringify/**/*.ts'",
       "check:types": "./node_modules/typescript/bin/tsc",
       "lint": "oxlint source",
       "lint:all": "oxlint source/basic source/valid",

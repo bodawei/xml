@@ -15,12 +15,12 @@ describe('elementStartXToken (unit)', () => {
 
    beforeEach(() => {
       elementStartPToken = new ElementStartPToken({
-         open: toSToken('<'),
-         openSpace: toSToken(' '),
-         name: toSToken('elemName'),
-         nameSpace: toSToken(' '),
          attributes: [{}],
          close: toSToken('>'),
+         name: toSToken('elemName'),
+         nameSpace: toSToken(' '),
+         open: toSToken('<'),
+         openSpace: toSToken(' '),
       });
 
       (cloneAttributeX as Mock).mockReturnValue({ name: 'clonedAttr' });
@@ -30,9 +30,9 @@ describe('elementStartXToken (unit)', () => {
       const token = new ElementStartXToken('MyElement');
 
       expect(token).toEqual({
-         type: ELEMENT_START_XTOKEN,
-         name: 'MyElement',
          attributes: [],
+         name: 'MyElement',
+         type: ELEMENT_START_XTOKEN,
       });
    });
 
@@ -40,14 +40,14 @@ describe('elementStartXToken (unit)', () => {
       const token = new ElementStartXToken('MyElement', [
          {
             name: 'attr1',
-            value: [{ type: TEXT_XTOKEN, text: 'whee' }],
+            value: [{ text: 'whee', type: TEXT_XTOKEN }],
          },
       ]);
 
       expect(token).toEqual({
-         type: ELEMENT_START_XTOKEN,
-         name: 'MyElement',
          attributes: [{ name: 'clonedAttr' }],
+         name: 'MyElement',
+         type: ELEMENT_START_XTOKEN,
       });
    });
 
@@ -65,18 +65,18 @@ describe('elementStartXToken (unit)', () => {
       const token = new ElementStartXToken(elementStartPToken);
 
       expect(token).toMatchObject({
-         name: 'elemName',
          attributes: [{ name: 'foo', value: [] }],
+         name: 'elemName',
          pToken: elementStartPToken,
       });
    });
 
    it('returns a token with an empty string if no name was found', () => {
       elementStartPToken = new ElementStartPToken({
+         close: toSToken('>'),
+         nameSpace: toSToken(' '),
          open: toSToken('<'),
          openSpace: toSToken(' '),
-         nameSpace: toSToken(' '),
-         close: toSToken('>'),
       });
 
       const token = new ElementStartXToken(elementStartPToken);

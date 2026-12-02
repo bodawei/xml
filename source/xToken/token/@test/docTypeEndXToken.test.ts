@@ -11,10 +11,10 @@ describe('DocTypeEndXToken (unit)', () => {
 
    beforeEach(() => {
       docTypeEndPToken = new DocTypeEndPToken({
-         docTypeStartPToken: new DocTypeStartPToken({ open: toSToken('<!') }),
+         close: toSToken('>'),
          closeSubset: toSToken(']'),
          closeSubsetSpace: undefined,
-         close: toSToken('>'),
+         docTypeStartPToken: new DocTypeStartPToken({ open: toSToken('<!') }),
       });
    });
 
@@ -22,8 +22,8 @@ describe('DocTypeEndXToken (unit)', () => {
       const token = new DocTypeEndXToken(docTypeEndPToken);
 
       expect(token).toEqual({
-         type: DOCTYPE_END_XTOKEN,
          pToken: docTypeEndPToken,
+         type: DOCTYPE_END_XTOKEN,
       });
    });
 

@@ -11,9 +11,9 @@ describe('comment (unit)', () => {
 
    beforeEach(() => {
       commentPToken = new CommentPToken({
+         close: toSToken('-->'),
          open: toSToken('<!--'),
          text: [toSToken('commentText')],
-         close: toSToken('-->'),
       });
    });
 
@@ -31,9 +31,9 @@ describe('comment (unit)', () => {
 
    it('returns the text as an empty string when no text values present', () => {
       commentPToken = new CommentPToken({
+         close: toSToken('-->'),
          open: toSToken('<!--'),
          text: [],
-         close: toSToken('-->'),
       });
 
       const token = new CommentXToken(commentPToken);
@@ -45,24 +45,24 @@ describe('comment (unit)', () => {
       const token = new CommentXToken(commentPToken);
 
       expect(token).toEqual({
-         type: COMMENT_XTOKEN,
-         text: 'commentText',
          pToken: commentPToken,
+         text: 'commentText',
+         type: COMMENT_XTOKEN,
       });
    });
 
    it('returns a comment token from a PToken with all STokens', () => {
       const pToken = new CommentPToken({
+         close: toSToken('-->'),
          open: toSToken('<!--'),
          text: [toSToken('part1'), toSToken('--')],
-         close: toSToken('-->'),
       });
       const token = new CommentXToken(pToken);
 
       expect(token).toEqual({
-         type: COMMENT_XTOKEN,
-         text: 'part1--',
          pToken: pToken,
+         text: 'part1--',
+         type: COMMENT_XTOKEN,
       });
    });
 });

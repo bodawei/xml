@@ -17,8 +17,8 @@ describe('GeneralEntityEndXToken (unit)', () => {
 
    it('is constructed from a PToken', () => {
       const ref = new GeneralEntityReferencePToken({
-         open: toSToken('&'),
          name: toSToken('refName'),
+         open: toSToken('&'),
       });
       const pToken = new GeneralEntityEndPToken(ref);
       const token = new GeneralEntityEndXToken(pToken);

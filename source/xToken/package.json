@@ -7,5 +7,15 @@
    "private": true,
    "exports": {
       ".": "./index.ts"
+   },
+   "scripts": {
+      "lint": "oxlint --type-aware",
+      "format": "oxfmt",
+      "format:check": "oxfmt --check"
+   },
+   "devDependencies": {
+      "oxfmt": "0.77.0",
+      "oxlint": "1.93.0",
+      "oxlint-tsgolint": "7.0.2006"
    }
 }

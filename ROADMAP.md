@@ -446,7 +446,21 @@ why.
 
 ### Current state
 
-Not started. Measured 2026-11-10 on the P9 branches, over `xToken`'s 76 files:
+2026-12-02: `xToken` now has its own configs, `source/xToken/.oxlintrc.json` (oxlint's stock
+settings plus `sort-keys`, with the root's options) and `source/xToken/.oxfmtrc.json`, and its own
+`lint`, `format` and `format:check` scripts. oxlint and oxfmt use the nearest config for each file,
+so root runs apply them too, and `xToken` is gone from the root `.oxlintrc.jsonc` overrides and the
+root `check` script. Type-aware linting stays switched on from the root config (oxlint rejects
+`options.typeAware` in a nested config), and the package's `lint` script passes `--type-aware`.
+
+`sort-keys` is applied in `xToken`: five `oxlint --fix` passes (with only that rule on) took its
+236 findings to 0, every change a pure reordering, with no spreads moved and no computed-key
+tables in the package; `tsc` and all 323 Vitest files pass. What remains is 8
+`no-misused-spread` and 1 `no-duplicate-type-constituents` warning. The widened configuration
+this project settles on goes in `source/xToken/.oxlintrc.json`, not `.oxlintrc.jsonc`. The
+measurements below predate this.
+
+Measured 2026-11-10 on the P9 branches, over `xToken`'s 76 files:
 
 -  **Formatting is already perfect.** `oxfmt --check` is clean, as it now is for the whole tree.
 -  **247 findings** under the committed config: 236 `sort-keys`, plus 9
@@ -510,7 +524,7 @@ Also still open: `sort-keys` is currently scoped to the strict file set only, so
 
 ### Next actions
 
--  [ ] Apply the `sort-keys` fixer repo-wide, in its own commit: run `oxlint --fix` to
+-  [ ] Apply the `sort-keys` fixer to the rest of the repo (done for `xToken`), in its own commit: run `oxlint --fix` to
        convergence (four passes), then `oxfmt`, then add the 7 `oxlint-disable-next-line`
        comments with a one-line reason each. Verified safe; see above.
 -  [ ] Decide whether `sort-keys` should also cover `basic` and `valid`, which it exempts today.

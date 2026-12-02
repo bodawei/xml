@@ -10,6 +10,9 @@ describe('ExternalIdX', () => {
    it('converts an ExternalId to an ExternalIdX', () => {
       const token = new ExternalIdX({
          externalType: toSToken('PUBLIC'),
+         public: {
+            value: [new CharRefPToken({ digits: toSToken('97'), open: toSToken('&') })],
+         },
          system: {
             value: [
                new TextPToken({ text: toSToken('sys') }),
@@ -18,9 +21,6 @@ describe('ExternalIdX', () => {
                }),
                new TextPToken({ text: toSToken('Foo') }),
             ],
-         },
-         public: {
-            value: [new CharRefPToken({ open: toSToken('&'), digits: toSToken('97') })],
          },
       });
 
@@ -46,13 +46,13 @@ describe('ExternalIdX', () => {
 
    it('cloneExternalIdX() makes a clone of the provided external ID', () => {
       const token = cloneExternalIdX({
-         systemId: 'sys',
          publicId: 'pub',
+         systemId: 'sys',
       });
 
       expect(token).toEqual({
-         systemId: 'sys',
          publicId: 'pub',
+         systemId: 'sys',
       });
    });
 });

@@ -11,11 +11,11 @@ describe('elementEnd', () => {
 
    beforeEach(() => {
       elementEndPToken = new ElementEndPToken({
-         open: toSToken('</'),
-         openSpace: undefined,
+         close: toSToken('>'),
          name: toSToken('elemName'),
          nameSpace: toSToken(' '),
-         close: toSToken('>'),
+         open: toSToken('</'),
+         openSpace: undefined,
       });
    });
 
@@ -23,17 +23,17 @@ describe('elementEnd', () => {
       const token = new ElementEndXToken('MyElement');
 
       expect(token).toEqual({
-         type: ELEMENT_END_XTOKEN,
          name: 'MyElement',
+         type: ELEMENT_END_XTOKEN,
       });
    });
 
    it('returns a token with an empty string if no name was found', () => {
       const token = new ElementEndXToken(elementEndPToken);
       expect(token).toEqual({
-         type: ELEMENT_END_XTOKEN,
          name: 'elemName',
          pToken: elementEndPToken,
+         type: ELEMENT_END_XTOKEN,
       });
    });
 
@@ -41,8 +41,8 @@ describe('elementEnd', () => {
       const token = new ElementEndXToken('foo');
 
       expect(token).toEqual({
-         type: ELEMENT_END_XTOKEN,
          name: 'foo',
+         type: ELEMENT_END_XTOKEN,
       });
    });
 });

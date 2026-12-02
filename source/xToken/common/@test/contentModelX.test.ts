@@ -17,32 +17,32 @@ describe('ContentModelX()', () => {
 
    beforeEach(() => {
       contentModelP = new ContentModelP({
-         open: toSToken('('),
-         openSpace: toSToken(' '),
+         close: toSToken(')'),
+         closeSpace: undefined,
          delimitedParticles: [
             {
+               delimiter: toSToken('|'),
+               delimiterSpace: toSToken(' '),
                particle: {
                   name: toSToken('one'),
                   nameSpace: toSToken(' '),
                   repeat: toSToken('*'),
                   repeatSpace: toSToken(' '),
                },
-               delimiter: toSToken('|'),
-               delimiterSpace: toSToken(' '),
             },
             {
-               particle: {
-                  name: toSToken('two'),
-                  repeat: undefined,
-                  repeatSpace: undefined,
-                  nameSpace: undefined,
-               },
                delimiter: undefined,
                delimiterSpace: undefined,
+               particle: {
+                  name: toSToken('two'),
+                  nameSpace: undefined,
+                  repeat: undefined,
+                  repeatSpace: undefined,
+               },
             },
          ],
-         close: toSToken(')'),
-         closeSpace: undefined,
+         open: toSToken('('),
+         openSpace: toSToken(' '),
          repeat: undefined,
          repeatSpace: undefined,
       });
@@ -50,12 +50,14 @@ describe('ContentModelX()', () => {
 
    it('cloneContentModelX clones the existing', () => {
       const contentModel = cloneContentModelX({
+         listType: CpType.CHOICE,
          particles: [
             {
                name: 'one',
                repeat: CpRepeat.ZEROPLUS,
             },
             {
+               listType: CpType.CHOICE,
                particles: [
                   {
                      name: 'one',
@@ -66,21 +68,21 @@ describe('ContentModelX()', () => {
                      repeat: CpRepeat.ONE,
                   },
                ],
-               listType: CpType.CHOICE,
                repeat: CpRepeat.ONE,
             },
          ],
-         listType: CpType.CHOICE,
          repeat: CpRepeat.ONE,
       });
 
       expect(contentModel).toEqual({
+         listType: CpType.CHOICE,
          particles: [
             {
                name: 'one',
                repeat: CpRepeat.ZEROPLUS,
             },
             {
+               listType: CpType.CHOICE,
                particles: [
                   {
                      name: 'one',
@@ -91,11 +93,9 @@ describe('ContentModelX()', () => {
                      repeat: CpRepeat.ONE,
                   },
                ],
-               listType: CpType.CHOICE,
                repeat: CpRepeat.ONE,
             },
          ],
-         listType: CpType.CHOICE,
          repeat: CpRepeat.ONE,
       });
    });
@@ -104,6 +104,7 @@ describe('ContentModelX()', () => {
       const contentModel = new ContentModelX(contentModelP);
 
       expect(contentModel).toEqual({
+         listType: CpType.CHOICE,
          particles: [
             {
                name: 'one',
@@ -114,7 +115,6 @@ describe('ContentModelX()', () => {
                repeat: CpRepeat.ONE,
             },
          ],
-         listType: CpType.CHOICE,
          repeat: CpRepeat.ONE,
       });
    });
@@ -126,8 +126,8 @@ describe('ContentModelX()', () => {
       const contentModel = new ContentModelX(contentModelP);
 
       expect(contentModel).toEqual({
-         particles: [],
          listType: CpType.CHOICE,
+         particles: [],
          repeat: CpRepeat.ONE,
       });
    });
@@ -136,14 +136,14 @@ describe('ContentModelX()', () => {
       contentModelP = new ContentModelP({
          delimitedParticles: [
             {
+               delimiter: toSToken('|'),
+               delimiterSpace: toSToken(' '),
                particle: {
                   name: toSToken('one'),
                   nameSpace: toSToken(' '),
                   repeat: toSToken('*'),
                   repeatSpace: toSToken(' '),
                },
-               delimiter: toSToken('|'),
-               delimiterSpace: toSToken(' '),
             },
             {
                particle: {
@@ -156,6 +156,7 @@ describe('ContentModelX()', () => {
       const contentModel = new ContentModelX(contentModelP);
 
       expect(contentModel).toEqual({
+         listType: CpType.CHOICE,
          particles: [
             {
                name: 'one',
@@ -166,7 +167,6 @@ describe('ContentModelX()', () => {
                repeat: CpRepeat.ONE,
             },
          ],
-         listType: CpType.CHOICE,
          repeat: CpRepeat.ONE,
       });
    });
@@ -175,14 +175,14 @@ describe('ContentModelX()', () => {
       contentModelP = new ContentModelP({
          delimitedParticles: [
             {
+               delimiter: toSToken('|'),
+               delimiterSpace: toSToken(' '),
                particle: {
                   name: toSToken('one'),
                   nameSpace: toSToken(' '),
                   repeat: toSToken('*'),
                   repeatSpace: undefined,
                },
-               delimiter: toSToken('|'),
-               delimiterSpace: toSToken(' '),
             },
             {
                particle: undefined,
@@ -193,13 +193,13 @@ describe('ContentModelX()', () => {
       const contentModel = new ContentModelX(contentModelP);
 
       expect(contentModel).toEqual({
+         listType: CpType.CHOICE,
          particles: [
             {
                name: 'one',
                repeat: CpRepeat.ZEROPLUS,
             },
          ],
-         listType: CpType.CHOICE,
          repeat: CpRepeat.ONE,
       });
    });
@@ -208,6 +208,7 @@ describe('ContentModelX()', () => {
       const contentModel = new ContentModelX(contentModelP);
 
       expect(contentModel).toEqual({
+         listType: CpType.CHOICE,
          particles: [
             {
                name: 'one',
@@ -218,7 +219,6 @@ describe('ContentModelX()', () => {
                repeat: CpRepeat.ONE,
             },
          ],
-         listType: CpType.CHOICE,
          repeat: CpRepeat.ONE,
       });
    });
@@ -228,14 +228,14 @@ describe('ContentModelX()', () => {
          contentModelP = new ContentModelP({
             delimitedParticles: [
                {
+                  delimiter: toSToken(','),
+                  delimiterSpace: toSToken(' '),
                   particle: {
                      name: toSToken('one'),
                      nameSpace: toSToken(' '),
                      repeat: toSToken('*'),
                      repeatSpace: undefined,
                   },
-                  delimiter: toSToken(','),
-                  delimiterSpace: toSToken(' '),
                },
                {
                   particle: {
@@ -248,6 +248,7 @@ describe('ContentModelX()', () => {
          const contentModel = new ContentModelX(contentModelP);
 
          expect(contentModel).toEqual({
+            listType: CpType.SEQUENCE,
             particles: [
                {
                   name: 'one',
@@ -258,7 +259,6 @@ describe('ContentModelX()', () => {
                   repeat: CpRepeat.ONE,
                },
             ],
-            listType: CpType.SEQUENCE,
             repeat: CpRepeat.ONE,
          });
       });
@@ -267,14 +267,14 @@ describe('ContentModelX()', () => {
          contentModelP = new ContentModelP({
             delimitedParticles: [
                {
+                  delimiter: toSToken('|'),
+                  delimiterSpace: toSToken(' '),
                   particle: {
                      name: toSToken('one'),
                      nameSpace: toSToken(' '),
                      repeat: toSToken('*'),
                      repeatSpace: undefined,
                   },
-                  delimiter: toSToken('|'),
-                  delimiterSpace: toSToken(' '),
                },
                {
                   particle: {
@@ -287,6 +287,7 @@ describe('ContentModelX()', () => {
          const contentModel = new ContentModelX(contentModelP);
 
          expect(contentModel).toEqual({
+            listType: CpType.CHOICE,
             particles: [
                {
                   name: 'one',
@@ -297,7 +298,6 @@ describe('ContentModelX()', () => {
                   repeat: CpRepeat.ONE,
                },
             ],
-            listType: CpType.CHOICE,
             repeat: CpRepeat.ONE,
          });
       });
@@ -308,6 +308,7 @@ describe('ContentModelX()', () => {
          const contentModel = new ContentModelX(contentModelP);
 
          expect(contentModel).toEqual({
+            listType: CpType.CHOICE,
             particles: [
                {
                   name: 'one',
@@ -318,7 +319,6 @@ describe('ContentModelX()', () => {
                   repeat: CpRepeat.ONE,
                },
             ],
-            listType: CpType.CHOICE,
             repeat: CpRepeat.ONE,
          });
       });
@@ -331,6 +331,7 @@ describe('ContentModelX()', () => {
          const contentModel = new ContentModelX(contentModelP);
 
          expect(contentModel).toEqual({
+            listType: CpType.CHOICE,
             particles: [
                {
                   name: 'one',
@@ -341,7 +342,6 @@ describe('ContentModelX()', () => {
                   repeat: CpRepeat.ONE,
                },
             ],
-            listType: CpType.CHOICE,
             repeat: CpRepeat.ONE,
          });
       });
@@ -354,6 +354,7 @@ describe('ContentModelX()', () => {
          const contentModel = new ContentModelX(contentModelP);
 
          expect(contentModel).toEqual({
+            listType: CpType.CHOICE,
             particles: [
                {
                   name: 'one',
@@ -364,7 +365,6 @@ describe('ContentModelX()', () => {
                   repeat: CpRepeat.ONE,
                },
             ],
-            listType: CpType.CHOICE,
             repeat: CpRepeat.ZEROPLUS,
          });
       });
@@ -377,6 +377,7 @@ describe('ContentModelX()', () => {
          const contentModel = new ContentModelX(contentModelP);
 
          expect(contentModel).toEqual({
+            listType: CpType.CHOICE,
             particles: [
                {
                   name: 'one',
@@ -387,7 +388,6 @@ describe('ContentModelX()', () => {
                   repeat: CpRepeat.ONE,
                },
             ],
-            listType: CpType.CHOICE,
             repeat: CpRepeat.ONEPLUS,
          });
       });
@@ -400,6 +400,7 @@ describe('ContentModelX()', () => {
          const contentModel = new ContentModelX(contentModelP);
 
          expect(contentModel).toEqual({
+            listType: CpType.CHOICE,
             particles: [
                {
                   name: 'one',
@@ -410,7 +411,6 @@ describe('ContentModelX()', () => {
                   repeat: CpRepeat.ONE,
                },
             ],
-            listType: CpType.CHOICE,
             repeat: CpRepeat.ZEROONE,
          });
       });
@@ -419,29 +419,31 @@ describe('ContentModelX()', () => {
    describe('sublists', () => {
       it('converts embedded lists to embedded particles', () => {
          contentModelP = new ContentModelP({
-            open: toSToken('('),
-            openSpace: toSToken(' '),
+            close: toSToken(')'),
+            closeSpace: undefined,
             delimitedParticles: [
                {
+                  delimiter: toSToken('|'),
+                  delimiterSpace: toSToken(' '),
                   particle: new ContentModelP({
-                     open: toSToken('('),
+                     close: toSToken(')'),
                      delimitedParticles: [
                         {
+                           delimiter: toSToken('|'),
                            particle: {
                               name: toSToken('one'),
                               repeat: toSToken('*'),
                            },
-                           delimiter: toSToken('|'),
                         },
                         {
                            particle: new ContentModelP({
-                              open: toSToken('('),
+                              close: toSToken(')'),
                               delimitedParticles: [
                                  {
+                                    delimiter: toSToken(','),
                                     particle: {
                                        name: toSToken('three'),
                                     },
-                                    delimiter: toSToken(','),
                                  },
                                  {
                                     particle: {
@@ -450,29 +452,27 @@ describe('ContentModelX()', () => {
                                     },
                                  },
                               ],
-                              close: toSToken(')'),
+                              open: toSToken('('),
                               repeat: toSToken('+'),
                            }),
                         },
                      ],
-                     close: toSToken(')'),
+                     open: toSToken('('),
                   }),
-                  delimiter: toSToken('|'),
-                  delimiterSpace: toSToken(' '),
                },
                {
-                  particle: {
-                     name: toSToken('two'),
-                     repeat: undefined,
-                     repeatSpace: undefined,
-                     nameSpace: undefined,
-                  },
                   delimiter: undefined,
                   delimiterSpace: undefined,
+                  particle: {
+                     name: toSToken('two'),
+                     nameSpace: undefined,
+                     repeat: undefined,
+                     repeatSpace: undefined,
+                  },
                },
             ],
-            close: toSToken(')'),
-            closeSpace: undefined,
+            open: toSToken('('),
+            openSpace: toSToken(' '),
             repeat: undefined,
             repeatSpace: undefined,
          });
@@ -480,14 +480,17 @@ describe('ContentModelX()', () => {
          const contentModel = new ContentModelX(contentModelP);
 
          expect(contentModel).toEqual({
+            listType: CpType.CHOICE,
             particles: [
                {
+                  listType: CpType.CHOICE,
                   particles: [
                      {
                         name: 'one',
                         repeat: CpRepeat.ZEROPLUS,
                      },
                      {
+                        listType: CpType.SEQUENCE,
                         particles: [
                            {
                               name: 'three',
@@ -498,11 +501,9 @@ describe('ContentModelX()', () => {
                               repeat: CpRepeat.ZEROONE,
                            },
                         ],
-                        listType: CpType.SEQUENCE,
                         repeat: CpRepeat.ONEPLUS,
                      },
                   ],
-                  listType: CpType.CHOICE,
                   repeat: CpRepeat.ONE,
                },
                {
@@ -510,7 +511,6 @@ describe('ContentModelX()', () => {
                   repeat: CpRepeat.ONE,
                },
             ],
-            listType: CpType.CHOICE,
             repeat: CpRepeat.ONE,
          });
       });
@@ -535,9 +535,9 @@ describe('ContentModelX()', () => {
       it('returns false if given soemthing without a name, but with a particles', () => {
          expect(
             isContentNameX({
-               repeat: CpRepeat.ONE,
-               particles: [],
                listType: CpType.CHOICE,
+               particles: [],
+               repeat: CpRepeat.ONE,
             }),
          ).toEqual(false);
       });
@@ -545,9 +545,9 @@ describe('ContentModelX()', () => {
       it('returns false if given soemthing a name, but with a listType', () => {
          expect(
             isContentNameX({
+               listType: CpType.CHOICE,
                name: 'fred',
                repeat: CpRepeat.ONE,
-               listType: CpType.CHOICE,
             }),
          ).toEqual(false);
       });

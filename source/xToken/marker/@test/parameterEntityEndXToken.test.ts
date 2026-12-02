@@ -11,16 +11,16 @@ describe('ParameterEntityEndXToken (unit)', () => {
    it('will create an xToken from a PToken', () => {
       const pToken = new ParameterEntityEndPToken(
          new ParameterEntityReferencePToken({
-            open: toSToken('%'),
             name: toSToken('foo'),
+            open: toSToken('%'),
          }),
       );
       const token = new ParameterEntityEndXToken(pToken);
 
       expect(token).toEqual({
-         type: PARAMETER_ENTITY_END_XTOKEN,
          name: 'foo',
          pToken,
+         type: PARAMETER_ENTITY_END_XTOKEN,
       });
    });
 

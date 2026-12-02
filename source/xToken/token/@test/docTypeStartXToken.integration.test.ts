@@ -12,8 +12,8 @@ describe('docTypeStart (integration)', () => {
 
    beforeEach(() => {
       declaration = new DeclarationPToken('FOO', {
-         open: toSToken('<!'),
          declType: toSToken('DOCTYPE'),
+         open: toSToken('<!'),
       });
    });
 
