@@ -185,7 +185,7 @@ importers:
 
   .:
     dependencies:
-      '@yaxt/xtoken':
+      '@tiramisu-xml/xtoken':
         specifier: workspace:*
         version: link:source/xToken
       bcp47-validate:

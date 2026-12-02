@@ -396,16 +396,18 @@ xToken is the first workspace package (2026-12-02), which meets "Done when". The
 the repo is unchanged and is the root package.
 
 -  `pnpm-workspace.yaml` lists `source/xToken` (the files did not move).
-   `source/xToken/package.json` names it `@yaxt/xtoken`, with `exports: { ".": "./index.ts" }`.
+   `source/xToken/package.json` names it `@tiramisu-xml/xtoken`, with
+   `exports: { ".": "./index.ts" }`.
    The root `package.json` depends on it as `workspace:*`; pnpm links
-   `node_modules/@yaxt/xtoken` to the directory.
+   `node_modules/@tiramisu-xml/xtoken` to the directory.
 -  The `xToken` and `xToken-test` aliases are gone from `tsconfig.json`, and `xToken` from
    `vitest.config.mts` (`xToken-test` pointed at a directory that does not exist).
    `node/pToXTokenStream.ts`, its test (including `vi.mock`) and `simpleobj/so.ts` import
-   `@yaxt/xtoken`.
+   `@tiramisu-xml/xtoken`.
 -  No `moduleResolution` change was needed: TypeScript 7 already resolves with `bundler`,
-   so `tsc` honours `exports`. Checked with a throwaway import of `@yaxt/xtoken/types`: it
-   fails in `tsc`, in Vitest and in Node, and the root import works in all three.
+   so `tsc` honours `exports`. Checked with a throwaway import of
+   `@tiramisu-xml/xtoken/types`: it fails in `tsc`, in Vitest and in Node, and the root
+   import works in all three.
 -  `.babelrc` became `babel.config.json` (same contents). A `.babelrc` only applies up to
    the nearest `package.json`, so under the Babel hook the files in `source/xToken` were no
    longer compiled and Node's own loader failed on their extensionless imports. A root
