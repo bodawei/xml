@@ -23,6 +23,7 @@ README goals and the current code; edit, reorder, or replace them as priorities 
 | P13 | idea   | Clarify/fix the impossible to "fix" core of the parsing loop                            |
 | P14 | idea   | Make `xToken` lint-perfect on as near to the stock oxlint settings as possible          |
 | P15 | idea   | Make the suite safe for shared-worker (`isolate: false`) runs                           |
+| P16 | idea   | Evaluate Nx on top of the pnpm workspace (`affected`, caching)                          |
 | P1  | onhold | Finish the `basic` extractor rewrite                                                    |
 | P2  | idea   | Support documents larger than memory                                                    |
 | P3  | idea   | Browser build                                                                           |
@@ -341,8 +342,8 @@ We have the basic system in place and xToken is set up as an example module (tha
 
 ### Tool choice
 
-Decided (2026-12-02): **pnpm workspaces are the base.** dependency-cruiser and Nx are
-optional add-ons, to be considered only once pnpm is in place.
+Decided (2026-12-02): **pnpm workspaces are the base.** dependency-cruiser is an optional
+add-on (now in; see Current state). Nx is split out of this project into P16.
 
 - **The enforcement comes from the package manager plus `exports`, not from a monorepo
   tool.** pnpm links into a package's `node_modules` only what that package's
@@ -360,10 +361,9 @@ optional add-ons, to be considered only once pnpm is in place.
 - **dependency-cruiser (optional):** rules checked against the real import graph, plus
   Graphviz/Mermaid output. Useful while most of the code is still unpackaged, which pnpm
   cannot police; could replace an oxlint `no-restricted-imports` rule for deep paths.
-- **Nx (optional):** `nx graph`, `affected`, and caching — the "nice to have" part. Its
-  fine-grained boundary rules (`@nx/enforce-module-boundaries`, tags) are ESLint rules,
-  and the repo now uses oxlint (P9), so on its own Nx would add little enforcement. It
-  layers onto pnpm workspaces without changing them, so adding it later is cheap.
+- **Nx:** not part of P12 (see P16). Its boundary rules (`@nx/enforce-module-boundaries`,
+  tags) are ESLint rules, and the repo uses oxlint (P9), so it would add little
+  enforcement here.
 - Turborepo's `boundaries` check was experimental when last looked at; moon enforces
   layering from declared dependencies only, not actual imports.
 
@@ -444,7 +444,6 @@ the repo is unchanged and is the root package.
 - Work down the dependency-cruiser baseline (see Current state), starting with the 10
   `not-to-own-entry-point` files, which cause most of the 106 cycles; then
   `pnpm run check:deps:baseline`.
-- Decide on Nx (dependency-cruiser is in; see Current state).
 
 ## P14: Make `xToken` lint-perfect on close-to-stock oxlint settings
 
@@ -597,6 +596,42 @@ that cache per-file data.
 - [ ] Add a shuffled-order run (`--sequence.shuffle`) to verification.
 - [ ] Decide whether to set `isolate: false` in the Vitest config, and record the
       result in `doc/vitestMigration.md`.
+
+## P16: Evaluate Nx on top of the pnpm workspace
+
+### Goal
+
+Get the build/test optimizations P12 called a "nice to have": `nx affected` in CI and local
+caching of lint, format and test runs. Nx layers onto the pnpm workspace without changing it
+(projects are inferred from `pnpm-workspace.yaml` and each `package.json`), so it adds no
+boundary enforcement; that stays with pnpm, `exports` and dependency-cruiser (P12).
+
+Split out of P12 on 2026-12-02. Not worth doing while only xToken is a package: Nx would see
+two projects (the root and `@tiramisu-xml/xtoken`), and the root's Vitest run covers
+`source/**`, xToken's tests included, so any xToken change would rerun the whole suite.
+Revisit once `basic` (and ideally `pToken` / `token`) are packages with their own test scripts.
+
+### Done when
+
+- Nx is installed at an exact version, with an `nx.json` whose `targetDefaults` mark the
+  cacheable targets with their `inputs` / `outputs`, and `.nx/cache` and
+  `.nx/workspace-data` are git-ignored; or the decision not to adopt it is recorded here.
+- If adopted: CI runs `nx affected` (checkout `fetch-depth: 0`, `nrwl/nx-set-shas`), and
+  `AGENTS.md` documents the commands.
+
+### Current state
+
+Not started.
+
+### Next actions
+
+- On a throwaway branch, run `pnpm dlx nx init` and `nx graph` to check that Nx builds its
+  project graph under TypeScript 7.0, which has no JavaScript API (the same problem
+  dependency-cruiser hit in P12). Decline Nx Cloud, the `@nx/js` plugin and TS
+  project-references sync.
+- Give each package its own test target (scoped `vitest run` or Vitest `projects`), so
+  `affected` and caching have per-project work to skip.
+- Measure CI time with and without `affected` before deciding.
 
 ## P1: Finish the `basic` extractor rewrite
 
