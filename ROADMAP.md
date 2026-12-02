@@ -417,6 +417,18 @@ the repo is unchanged and is the root package.
 -  Not enforced yet: xToken's outbound imports (`basic`, `token`, `pToken`, `token-test`)
    still go through aliases, since those are not packages. The packages sit under the
    root, so Node's upward search also finds the root's dependencies from inside them.
+-  dependency-cruiser added (2026-12-02): `pnpm run check:deps` checks the real import graph
+   of `source/`, also in CI (rules listed in `AGENTS.md`, "Dependency rules"). It parses with
+   `@swc/core`, because TypeScript 7.0 has no JavaScript API (dependency-cruiser supports
+   `typescript` 7.1+, not released yet; Babel would need its own config). The layering rules
+   (`basic-is-a-leaf`, `core-not-to-higher`) already hold. Existing violations are baselined in
+   `.dependency-cruiser-known-violations.json` (168): `no-circular` 106 (mostly through a
+   module's own `index.ts`, plus the `pToken` ⇄ `token` cycle), `only-through-entry-point`
+   52 (relative paths into another module, mostly between `pToken` and `token`
+   and from their tests), and `not-to-own-entry-point` 10. `no-undeclared-package` found
+   xToken's tests importing `vitest` undeclared (33); `source/xToken/package.json` now lists
+   it in `devDependencies`, at the root's version, so both resolve to one instance.
+   `pnpm run graph:deps` prints the module graph as Mermaid.
 
 ### Next actions
 
@@ -424,7 +436,10 @@ the repo is unchanged and is the root package.
    `source/xToken/package.json`.
 -  Decide how test helpers (`token-test` and friends) are shared once their module is a
    package: alias-only for tests, or a test-helper subpath in `exports`.
--  Then decide on the optional add-ons: dependency-cruiser and/or Nx.
+-  Work down the dependency-cruiser baseline (see Current state), starting with the 10
+   `not-to-own-entry-point` files, which cause most of the 106 cycles; then
+   `pnpm run check:deps:baseline`.
+-  Decide on Nx (dependency-cruiser is in; see Current state).
 
 ## P14: Make `xToken` lint-perfect on close-to-stock oxlint settings
 
