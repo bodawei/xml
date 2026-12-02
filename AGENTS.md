@@ -20,6 +20,14 @@ pipeline: `basic` → `pToken` → `token` / `xToken` / `flat` → `wellformedne
 - One-session tasks belong in `.context/todos.md` or the PR description, never in
   `ROADMAP.md`. `.context/` is local to a workspace and is not committed.
 
+## Reporting back
+
+- When you finish a piece of work, report only questions, concerns, surprises, and
+  anything that went wrong or was left undone (failed checks, skipped steps, open
+  decisions).
+- Do not recap work that went as planned. If you did what you said you would and
+  nothing came up, say so in one line or not at all.
+
 ## Commands
 
 | Purpose            | Command                                                        |
