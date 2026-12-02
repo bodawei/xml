@@ -324,6 +324,28 @@ versus istanbul coverage; keep `threads`.
 -  [x] Merge the migration (#48).
 
 
+## P12: Switch to one of the mono repo systems so we can lock down cross "package" dependencies
+### Goal
+Right now the code in the repo is interconnected without necessarily clear boundaries between modules.  It is easy for one file to import from another file anywhere in the repo.  
+
+We would like to get a system where each separate module is clearly distinct from the others, and where it becomes impossible for one file to import from another module without going through its own entrypoint.  For exampl: each module is its own npm package with a package.json file, and that file has an exports statement that lists exactly what may be imported by other modules.  The end result of this is that the dependency graph will be enforced and easy for both human and machines to discover and understand.
+
+Some of these monorepo systems also provide build/test/etc optimizations.  This is merely a "nice to have".
+
+### Done when
+
+We have the basic system in place and xToken is set up as an example module (that is, for example, the whole of the code in the repo remains as it is except xtoken which is set up as a separate module.
+
+### Current state
+
+One undifferentiated set of code.
+
+### Next actions
+
+- evaluate nx (consider other tools if they are better)
+- if it is good, set xtoken up as a new module
+- Have all the tooling in place so that as other sets of files are disentangled, they can be set up as new modules.
+
 ## P14: Make `xToken` lint-perfect on close-to-stock oxlint settings
 
 ### Goal
