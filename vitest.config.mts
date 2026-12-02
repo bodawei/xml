@@ -35,7 +35,7 @@ export default defineConfig({
       globals: true,
       pool: 'threads',
       testTimeout: 10_000,
-      include: ['source/**/@test/**/*.jest.ts'],
+      include: ['source/**/@test/**/*.test.ts'],
       setupFiles: [
          './build/vitestSetup.ts',
          './source/basic/@test/helper/vitestSetup.ts',

@@ -311,8 +311,8 @@ JSON loader rejects its lone surrogate escape, and the config, dependency, tscon
 and CI swap. Full detail, including the six tests that needed behavioural changes,
 is in `doc/vitestMigration.md`.
 
-Decided: keep Vitest. Still open: whether to rename `*.jest.ts` (tracked in P4, which
-removed Jasmine); v8 versus istanbul coverage; keep `threads`.
+Decided: keep Vitest, and (in P4) rename `*.jest.ts` to `*.test.ts`. Still open: v8
+versus istanbul coverage; keep `threads`.
 
 ### Next actions
 
@@ -528,7 +528,7 @@ with no Node-only APIs on the core path.
 **Current state:** Done on 2026-12-02. This item absorbed P11 ("Kill jasmine, move those
 to vitest"), which duplicated it.
 
-All 58 Jasmine specs are now Vitest `*.jest.ts` files in place (`source/simpleobj`'s one
+All 58 Jasmine specs are now Vitest specs in place (`source/simpleobj`'s one
 moved into a new `@test/`), and all 336 tests pass. `npm run vitest:all` runs 323 files /
 10104 tests (265 / 9768 before, plus the 336). Jasmine, `@types/jasmine`, nodemon,
 `build/jasmine.json`, the `test:jasmine` script and its CI job are gone, and `npm test` is
@@ -550,11 +550,11 @@ The ported specs exercise them, but adding them to that list is a separate decis
 
 -  [x] Inventory the remaining Jasmine files and their helpers.
 -  [x] Port them to `@test/*.jest.ts`, keeping the existing coverage.
--  [ ] Decide whether to rename `*.jest.ts` now that `.test.ts` is free (open from P10).
+-  [x] Rename every `*.jest.ts` spec to `*.test.ts` now that `.test.ts` is free (open from P10).
 -  [x] Remove the Jasmine config, nodemon script, and the `--no-experimental-strip-types` workaround.
 -  [x] Update `AGENTS.md` and the README once the switch is complete.
 
-**Notes:** Rename and coverage scope are left open and do not block `done`.
+**Notes:** Coverage scope is left open and does not block `done`.
 
 ## P5: Toolchain modernization
 

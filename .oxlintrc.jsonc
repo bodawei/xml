@@ -128,9 +128,9 @@
       },
       {
          "files": [
-            "source/basic/**/*.jest.ts",
+            "source/basic/**/*.test.ts",
             "source/basic/**/beforeJest.ts",
-            "source/valid/**/*.jest.ts",
+            "source/valid/**/*.test.ts",
             "source/valid/**/beforeJest.ts",
          ],
          "rules": {
@@ -292,18 +292,18 @@
       },
       {
          "files": [
-            "source/flat/**/*.jest.ts",
-            "source/xToken/**/*.jest.ts",
-            "source/attFixer/**/*.jest.ts",
-            "source/conformance/**/*.jest.ts",
-            "source/demo/**/*.jest.ts",
-            "source/expand/**/*.jest.ts",
-            "source/pToken/**/*.jest.ts",
-            "source/sToken/**/*.jest.ts",
-            "source/wellformedness/**/*.jest.ts",
-            "source/node/**/PToXTokenStream*.jest.ts",
-            "source/**/charRef*.jest.ts",
-            "source/**/parameterEntityReference*.jest.ts",
+            "source/flat/**/*.test.ts",
+            "source/xToken/**/*.test.ts",
+            "source/attFixer/**/*.test.ts",
+            "source/conformance/**/*.test.ts",
+            "source/demo/**/*.test.ts",
+            "source/expand/**/*.test.ts",
+            "source/pToken/**/*.test.ts",
+            "source/sToken/**/*.test.ts",
+            "source/wellformedness/**/*.test.ts",
+            "source/node/**/PToXTokenStream*.test.ts",
+            "source/**/charRef*.test.ts",
+            "source/**/parameterEntityReference*.test.ts",
          ],
          "env": {
             "jest": true,
