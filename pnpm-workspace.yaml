@@ -1,0 +1,4 @@
+# Workspace packages (ROADMAP P12). The repo root is itself the main package and holds
+# everything not yet split out; each entry here is a module that has its own package.json.
+packages:
+   - source/xToken

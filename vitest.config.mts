@@ -25,7 +25,6 @@ export default defineConfig({
          { find: /^token-test$/, replacement: source('token/@test/helper') },
          { find: /^valid$/, replacement: source('valid') },
          { find: /^wellformedness$/, replacement: source('wellformedness') },
-         { find: /^xToken$/, replacement: source('xToken') },
          { find: /^xTokenStream$/, replacement: source('xTokenStream') },
       ],
    },
