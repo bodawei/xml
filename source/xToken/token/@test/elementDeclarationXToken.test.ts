@@ -1,10 +1,9 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
 import { toSToken } from 'basic';
-import { ContentModelP } from 'pToken';
+import { ContentModelP, ElementDeclarationPToken } from 'pToken';
 import { describe, expect, it } from 'vitest';
 
-import { ElementDeclarationPToken } from '../../../pToken/token/elementDeclaration';
 import { CpRepeat, CpType } from '../../common/contentModelX';
 import {
    ELEMENT_DECLARATION_XTOKEN,

@@ -324,6 +324,100 @@ versus istanbul coverage; keep `threads`.
 -  [x] Merge the migration (#48).
 
 
+## P12: Switch to one of the mono repo systems so we can lock down cross "package" dependencies
+### Goal
+Right now the code in the repo is interconnected without necessarily clear boundaries between modules.  It is easy for one file to import from another file anywhere in the repo.  
+
+We would like to get a system where each separate module is clearly distinct from the others, and where it becomes impossible for one file to import from another module without going through its own entrypoint.  For exampl: each module is its own npm package with a package.json file, and that file has an exports statement that lists exactly what may be imported by other modules.  The end result of this is that the dependency graph will be enforced and easy for both human and machines to discover and understand.
+
+Some of these monorepo systems also provide build/test/etc optimizations.  This is merely a "nice to have".
+
+### Done when
+
+We have the basic system in place and xToken is set up as an example module (that is, for example, the whole of the code in the repo remains as it is except xtoken which is set up as a separate module.
+
+### Tool choice
+
+Decided (2026-12-02): **pnpm workspaces are the base.** dependency-cruiser and Nx are
+optional add-ons, to be considered only once pnpm is in place.
+
+-  **The enforcement comes from the package manager plus `exports`, not from a monorepo
+   tool.** pnpm links into a package's `node_modules` only what that package's
+   `package.json` declares, so an undeclared cross-module import fails to resolve in both
+   `tsc` and at runtime. The `dependencies` lists then *are* the enforced graph. npm
+   workspaces do not give this: they hoist every workspace package into the root
+   `node_modules`, so any module can import any other without declaring it.
+-  **`exports` blocks deep imports** into a declared dependency. TypeScript only honours
+   `exports` under `moduleResolution: "bundler"` (or `nodenext`); the root tsconfig sets
+   neither today. With `bundler`, a `customConditions` entry lets `exports` point straight
+   at the `.ts` sources, so no build step is needed.
+-  **tsconfig `paths` defeat both.** `paths` is resolved before `node_modules`, so each
+   module's alias (in `tsconfig.json` and `vitest.config.mts`) must be removed when the
+   module becomes a package.
+-  **dependency-cruiser (optional):** rules checked against the real import graph, plus
+   Graphviz/Mermaid output. Useful while most of the code is still unpackaged, which pnpm
+   cannot police; could replace an oxlint `no-restricted-imports` rule for deep paths.
+-  **Nx (optional):** `nx graph`, `affected`, and caching — the "nice to have" part. Its
+   fine-grained boundary rules (`@nx/enforce-module-boundaries`, tags) are ESLint rules,
+   and the repo now uses oxlint (P9), so on its own Nx would add little enforcement. It
+   layers onto pnpm workspaces without changing them, so adding it later is cheap.
+-  Turborepo's `boundaries` check was experimental when last looked at; moon enforces
+   layering from declared dependencies only, not actual imports.
+
+### Notes for the xToken extraction
+
+-  Inbound: only `node/pToXTokenStream.ts`, `simpleobj/so.ts`, and one `node` test import
+   xToken, all through the `xToken` alias.
+-  Outbound: about 63 non-test imports, all through the `basic`, `token`, and `pToken`
+   entry points.
+-  There is no real cycle. `basic`, `token`, and `pToken` never import xToken, so the
+   module graph is `basic` ← `pToken` ⇄ `token` ← `xToken` ← `node` / `simpleobj`. A
+   cycle appears only if "everything else" is lumped into one package. Plan: the rest of
+   the repo stays as the root (not a package) and depends on `@yaxt/xtoken`; xToken keeps
+   reaching `basic` / `token` / `pToken` through the existing aliases until they are
+   packaged, so its outbound edges are undeclared (not enforced) until then. (`basic`
+   imports no other module and is the natural next leaf. `pToken` and `token` import each
+   other and will be the hardest split.)
+-  Done (2026-12-02): `elementDeclarationXToken.test.ts` deep-imported
+   `ElementDeclarationPToken` from `pToken/token/elementDeclaration`; it now imports it
+   from `pToken`, which already re-exported it.
+-  Elsewhere, `expand/@test/EntityExpander.test.ts` imports pToken internals as module
+   namespaces (for spying). That pattern will need a decision when `pToken` is packaged.
+-  xToken tests use the `token-test` helper (4 imports): keep it alias-only for tests, or
+   expose a test-helper subpath.
+-  npm package names must be lowercase, so the specifier changes (e.g. `@yaxt/xtoken`) and
+   the three importers need updating.
+-  Every consumer must resolve the package the same way: `tsc`, Vitest, and the `build:*`
+   scripts (Babel register + `tsconfig-paths`; check they follow pnpm's symlinks).
+
+### Current state
+
+Code is still one undifferentiated set; no workspace packages yet. The repo now uses
+pnpm (2026-12-02):
+
+-  `packageManager: pnpm@12.25.1`; `pnpm-lock.yaml` was produced by `pnpm import` from the
+   old `package-lock.json`, which is deleted. CI installs with `pnpm/action-setup@v6` and
+   `pnpm install --frozen-lockfile`. `AGENTS.md` and `README.md` use `pnpm`.
+-  The two phantom dependencies are declared in `devDependencies`: `vite` (tsconfig
+   `types` names `vite/client`; it was only a peer of `vitest`) and `semver` (used by
+   `build/githooks/update-package-version.js`). No others turned up.
+-  Verified under pnpm: all 323 spec files / 10104 tests pass, coverage unchanged
+   (98.09 / 98.31 / 98.46 / 98.08), `check:types` and `lint:ci` clean, and `build:xmlconf`,
+   `build:flat`, `build:locale` run. Transitive packages (e.g. `picocolors`) no longer
+   resolve from the root, so isolation is in effect.
+-  Local gotcha: pnpm 10 (e.g. Homebrew's) cannot self-switch to 12.x (`ENOEXEC`); use a
+   global pnpm 12 or `npx pnpm@12.25.1`. Noted in `AGENTS.md`.
+-  Unrelated finding: `build:xmlconf` regenerates `conformance/@test/data/xmlconf.json`
+   with two differences from the committed copy (a typo fix in test 113's description,
+   and a stray `ibm04n21-copy.xml` dropped). The committed file is stale; not changed here.
+
+### Next actions
+
+-  Set xToken up as the first pnpm workspace package (see Notes for the xToken extraction).
+-  Have all the tooling in place so that as other sets of files are disentangled, they can
+   be set up as new modules.
+-  Then decide on the optional add-ons: dependency-cruiser and/or Nx.
+
 ## P14: Make `xToken` lint-perfect on close-to-stock oxlint settings
 
 ### Goal
