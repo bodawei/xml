@@ -36,6 +36,8 @@ pipeline: `basic` → `pToken` → `token` / `xToken` / `flat` → `wellformedne
 | Vitest, watch mode | `pnpm test`                                                    |
 | All Vitest specs   | `pnpm run vitest:all`                                          |
 | One Vitest spec    | `pnpm exec vitest run <path> --coverage=false`                 |
+| xToken specs only  | `pnpm -F @tiramisu-xml/xtoken test` (`test:watch` to watch)    |
+| xToken coverage    | `pnpm -F @tiramisu-xml/xtoken test:cover`                      |
 | Type-check         | `pnpm run check:types` (TypeScript 7; should report no errors) |
 | Lint touched files | `pnpm exec oxlint <files>`                                     |
 | Format check       | `pnpm exec oxfmt --check <files>`                              |
