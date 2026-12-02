@@ -7,5 +7,8 @@
    "private": true,
    "exports": {
       ".": "./index.ts"
+   },
+   "devDependencies": {
+      "vitest": "5.1.0"
    }
 }

@@ -39,6 +39,8 @@ pipeline: `basic` → `pToken` → `token` / `xToken` / `flat` → `wellformedne
 | Type-check         | `pnpm run check:types` (TypeScript 7; should report no errors) |
 | Lint touched files | `pnpm exec oxlint <files>`                                     |
 | Format check       | `pnpm exec oxfmt --check <files>`                              |
+| Dependency rules   | `pnpm run check:deps`                                          |
+| Module graph       | `pnpm run graph:deps` (Mermaid, one box per module)            |
 
 The package manager is pnpm, pinned by `packageManager` in `package.json`; do not use
 npm (there is no `package-lock.json`). pnpm does not hoist transitive dependencies, so
@@ -140,9 +142,29 @@ Everything else is still part of the root package and reached through path alias
   `tsconfig.json` and from `resolve.alias` in `vitest.config.mts` (an alias is resolved
   before `node_modules`, so it would bypass `exports`); rewrite the importers to the package
   name; `pnpm install`.
+- A package declares the external packages its own files use, tests included (xToken lists
+  `vitest`), at the root's exact version so pnpm links a single instance.
+  `pnpm run check:deps` (`no-undeclared-package`) reports any it misses.
 - Not enforced yet: xToken still reaches `basic`, `token`, `pToken` and the `token-test`
   helper through aliases, since those are not packages. And because the packages live under
   the root, Node's upward search still finds the root's own dependencies from inside them.
+
+## Dependency rules
+
+`pnpm run check:deps` runs dependency-cruiser over `source/` with the rules in
+`.dependency-cruiser.cjs`: no cycles, nothing unresolvable, no package a file's own
+`package.json` does not declare, `basic` imports no other module, `basic` / `pToken` /
+`token` import only each other, other modules are reached only through their `index.ts`,
+a module's own code does not import its own `index.ts`, and only tests import test helpers.
+
+- Violations that predate a rule are listed in `.dependency-cruiser-known-violations.json`
+  and do not fail the check; new ones do. When you fix some, run
+  `pnpm run check:deps:baseline` so they cannot come back unnoticed. Do not regenerate it to
+  hide a violation you introduced.
+- It parses with `@swc/core` (`parser: 'swc'`): TypeScript 7.0 has no JavaScript API, so
+  dependency-cruiser prints a `missing-tsc-transpiler` warning on every run. Ignore it; the
+  swc parse is complete. pnpm is told not to run swc's postinstall (`allowBuilds` in
+  `pnpm-workspace.yaml`), which only checks for the native binding.
 
 ## Definition of done
 
@@ -150,6 +172,7 @@ Everything else is still part of the root package and reached through path alias
 - `pnpm exec oxlint` passes for the files you touched (no new errors or warnings).
 - `pnpm exec oxfmt --check` passes for the files you touched.
 - Type-check your changes: `pnpm run check:types` should report no errors.
+- `pnpm run check:deps` reports no new dependency violations.
 - `ROADMAP.md` is updated if the work changed a project's state.
 - Commit messages follow the existing `fix(Area): ...` / `feat(Area): ...` pattern.
 - PRs target `main`.
