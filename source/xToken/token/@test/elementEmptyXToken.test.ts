@@ -14,11 +14,11 @@ describe('ElementEmptyXToken (unit)', () => {
 
    beforeEach(() => {
       elementEmptyPToken = new ElementEmptyPToken({
-         open: toSToken('<'),
-         name: toSToken('elemName'),
-         nameSpace: toSToken(' '),
          attributes: [{}],
          close: toSToken('>'),
+         name: toSToken('elemName'),
+         nameSpace: toSToken(' '),
+         open: toSToken('<'),
       });
 
       (cloneAttributeX as Mock).mockReturnValue({ name: 'clonedAttr' });
@@ -33,9 +33,9 @@ describe('ElementEmptyXToken (unit)', () => {
       ]);
 
       expect(result).toEqual({
-         type: ELEMENT_EMPTY_XTOKEN,
-         name: 'foo',
          attributes: [{ name: 'clonedAttr' }],
+         name: 'foo',
+         type: ELEMENT_EMPTY_XTOKEN,
       });
    });
 
@@ -43,9 +43,9 @@ describe('ElementEmptyXToken (unit)', () => {
       const result = new ElementEmptyXToken('foo');
 
       expect(result).toEqual({
-         type: ELEMENT_EMPTY_XTOKEN,
-         name: 'foo',
          attributes: [],
+         name: 'foo',
+         type: ELEMENT_EMPTY_XTOKEN,
       });
    });
 
@@ -63,18 +63,18 @@ describe('ElementEmptyXToken (unit)', () => {
       const token = new ElementEmptyXToken(elementEmptyPToken);
 
       expect(token).toMatchObject({
-         name: 'elemName',
          attributes: [{ name: 'foo', value: [] }],
+         name: 'elemName',
          pToken: elementEmptyPToken,
       });
    });
 
    it('returns a token with an empty string if no name was found', () => {
       elementEmptyPToken = new ElementEmptyPToken({
+         close: toSToken('>'),
+         nameSpace: toSToken(' '),
          open: toSToken('<'),
          openSpace: toSToken(' '),
-         nameSpace: toSToken(' '),
-         close: toSToken('>'),
       });
 
       const token = new ElementEmptyXToken(elementEmptyPToken);

@@ -15,8 +15,8 @@ describe('UnknownDeclarationXToken (unit)', () => {
       const result = new UnknownDeclarationXToken(declaration);
 
       expect(result).toEqual({
-         type: UNKNOWN_DECLARATION_XTOKEN,
          pToken: declaration,
+         type: UNKNOWN_DECLARATION_XTOKEN,
       });
    });
 });

@@ -19,8 +19,8 @@ describe('ConditionalClose', () => {
       const xToken = new ConditionalEndXToken(new ConditionalEndPToken({ open: toSToken('<![') }));
 
       expect(xToken).toEqual({
-         type: 'CONDITIONAL_SECTION_END_XTOKEN',
          pToken: new ConditionalEndPToken({ open: toSToken('<![') }),
+         type: 'CONDITIONAL_SECTION_END_XTOKEN',
       });
    });
 });

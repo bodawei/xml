@@ -12,10 +12,10 @@ describe('attListDeclarationXToken (integration)', () => {
 
    beforeEach(() => {
       declarationStart = {
-         open: toSToken('<!'),
-         openSpace: undefined,
          declType: toSToken('ATTLIST'),
          declTypeSpace: toSToken(' '),
+         open: toSToken('<!'),
+         openSpace: undefined,
       };
    });
 
@@ -29,10 +29,10 @@ describe('attListDeclarationXToken (integration)', () => {
             const token = new AttListDeclarationXToken(pToken);
 
             expect(token).toEqual({
-               type: ATTLIST_DECLARATION_XTOKEN,
-               elementName: 'foo',
                attDefs: [],
+               elementName: 'foo',
                pToken,
+               type: ATTLIST_DECLARATION_XTOKEN,
             });
             done();
          });
@@ -48,18 +48,18 @@ describe('attListDeclarationXToken (integration)', () => {
             const token = new AttListDeclarationXToken(pToken);
 
             expect(token).toEqual({
-               type: ATTLIST_DECLARATION_XTOKEN,
-               elementName: 'elName',
                attDefs: [
                   {
+                     defaultType: 'REQUIRED',
+                     enumeration: ['one', 'two'],
                      name: 'attrName',
                      type: 'ENUMERATION',
-                     enumeration: ['one', 'two'],
-                     defaultType: 'REQUIRED',
                      value: [],
                   },
                ],
+               elementName: 'elName',
                pToken,
+               type: ATTLIST_DECLARATION_XTOKEN,
             });
 
             done();
@@ -76,18 +76,18 @@ describe('attListDeclarationXToken (integration)', () => {
             const token = new AttListDeclarationXToken(pToken);
 
             expect(token).toEqual({
-               type: ATTLIST_DECLARATION_XTOKEN,
-               elementName: 'elName',
                attDefs: [
                   {
+                     defaultType: 'REQUIRED',
+                     enumeration: ['one', 'two'],
                      name: 'attrName',
                      type: 'NOTATION',
-                     enumeration: ['one', 'two'],
-                     defaultType: 'REQUIRED',
                      value: [],
                   },
                ],
+               elementName: 'elName',
                pToken,
+               type: ATTLIST_DECLARATION_XTOKEN,
             });
 
             done();

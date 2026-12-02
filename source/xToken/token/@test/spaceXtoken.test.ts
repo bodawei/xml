@@ -19,8 +19,8 @@ describe('space (unit)', () => {
       const token = new SpaceXToken(spacePToken);
 
       expect(token).toMatchObject({
-         text: ' ',
          pToken: spacePToken,
+         text: ' ',
       });
    });
 

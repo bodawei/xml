@@ -15,21 +15,21 @@ describe('docTypeStart (unit)', () => {
       const token = new DocTypeStartXToken('foo', new ExternalIdX('system', 'public'));
 
       expect(token).toEqual({
-         type: DOCTYPE_START_XTOKEN,
-         name: 'foo',
          externalId: {
             publicId: 'public',
             systemId: 'system',
          },
+         name: 'foo',
+         type: DOCTYPE_START_XTOKEN,
       });
    });
 
    it('returns a token with an empty string if no name was found', () => {
       docTypeStartPToken = new DocTypeStartPToken({
-         open: toSToken('<!'),
-         nameSpace: toSToken(' '),
          externalId: {},
          externalIdSpace: toSToken(' '),
+         nameSpace: toSToken(' '),
+         open: toSToken('<!'),
          openSubset: toSToken('['),
       });
 
@@ -40,18 +40,18 @@ describe('docTypeStart (unit)', () => {
 
    it('returns a token with an external Id', () => {
       docTypeStartPToken = new DocTypeStartPToken({
-         open: toSToken('<!'),
-         name: toSToken('rootElement'),
-         nameSpace: toSToken(' '),
          externalId: {
-            system: {
-               value: [new TextPToken({ text: toSToken('system.xml') })],
-            },
             public: {
                value: [new TextPToken({ text: toSToken('- // public') })],
             },
+            system: {
+               value: [new TextPToken({ text: toSToken('system.xml') })],
+            },
          },
          externalIdSpace: toSToken(' '),
+         name: toSToken('rootElement'),
+         nameSpace: toSToken(' '),
+         open: toSToken('<!'),
          openSubset: toSToken('['),
       });
 

@@ -26,25 +26,25 @@ describe('ParameterEntityDeclarationXToken()', () => {
 
    beforeEach(() => {
       const otherRef = new ParameterEntityReferencePToken({
-         open: toSToken('&'),
          name: toSToken('Ref0'),
+         open: toSToken('&'),
       });
       pToken = new ParameterEntityDeclarationPToken({
-         open: toSToken('&'),
+         close: toSToken('>'),
+         externalIdSpace: toSToken(' '),
          name: toSToken('entityName'),
          nameSpace: toSToken(' '),
-         externalIdSpace: toSToken(' '),
+         open: toSToken('&'),
          value: [
             new TextPToken({ text: toSToken('value') }),
             new TextPToken({ text: toSToken('two') }),
-            new CharRefPToken({ open: toSToken('&#'), digits: toSToken('65') }),
+            new CharRefPToken({ digits: toSToken('65'), open: toSToken('&#') }),
             new ParameterEntityStartPToken(otherRef),
-            new ParameterEntityReferencePToken({ open: toSToken('&'), name: toSToken('Ref1') }),
-            new ParameterEntityReferencePToken({ open: toSToken('&'), name: toSToken('Ref2') }),
+            new ParameterEntityReferencePToken({ name: toSToken('Ref1'), open: toSToken('&') }),
+            new ParameterEntityReferencePToken({ name: toSToken('Ref2'), open: toSToken('&') }),
             new TextPToken({ text: toSToken('three') }),
             new ParameterEntityEndPToken(otherRef),
          ],
-         close: toSToken('>'),
       });
    });
 
@@ -60,9 +60,10 @@ describe('ParameterEntityDeclarationXToken()', () => {
       };
 
       expect(modifiedResult).toEqual({
-         type: PARAMETER_ENTITY_DECLARATION_XTOKEN,
-         name: 'entityName',
          externalId: undefined,
+         name: 'entityName',
+         pToken,
+         type: PARAMETER_ENTITY_DECLARATION_XTOKEN,
          value: [
             new TextXToken('value'),
             new TextXToken('two'),
@@ -73,7 +74,6 @@ describe('ParameterEntityDeclarationXToken()', () => {
             new TextXToken('three'),
             new ParameterEntityEndXToken('Ref0'),
          ],
-         pToken,
       });
    });
 
@@ -86,64 +86,64 @@ describe('ParameterEntityDeclarationXToken()', () => {
             'notation',
          ),
       ).toEqual({
-         type: PARAMETER_ENTITY_DECLARATION_XTOKEN,
-         name: 'eName',
          externalId: { publicId: '', systemId: '' },
+         name: 'eName',
+         type: PARAMETER_ENTITY_DECLARATION_XTOKEN,
          value: [],
       });
    });
 
    it('constructs an entity declaration token with blank values when no value is provided', () => {
       expect(new ParameterEntityDeclarationXToken('eName')).toEqual({
-         type: PARAMETER_ENTITY_DECLARATION_XTOKEN,
-         name: 'eName',
          externalId: undefined,
+         name: 'eName',
+         type: PARAMETER_ENTITY_DECLARATION_XTOKEN,
          value: [],
       });
    });
 
    it('returns a entity declaration with blank values when none are provided in the pToken', () => {
       pToken = new ParameterEntityDeclarationPToken({
-         open: toSToken('&'),
+         close: undefined,
+         externalIdSpace: undefined,
          name: undefined,
          nameSpace: undefined,
-         externalIdSpace: undefined,
+         open: toSToken('&'),
          value: [],
-         close: undefined,
       });
 
       expect(new ParameterEntityDeclarationXToken(pToken)).toEqual({
-         type: PARAMETER_ENTITY_DECLARATION_XTOKEN,
-         name: '',
          externalId: undefined,
-         value: [],
+         name: '',
          pToken,
+         type: PARAMETER_ENTITY_DECLARATION_XTOKEN,
+         value: [],
       });
    });
 
    it('returns a entity declaration with an ExternalIdX', () => {
       pToken = new ParameterEntityDeclarationPToken({
-         open: toSToken('&'),
-         name: toSToken('entityName'),
-         nameSpace: toSToken(' '),
+         close: toSToken('>'),
          externalId: new ExternalIdP({
             externalType: toSToken('PUBLIC'),
             externalTypeSpace: toSToken(' '),
             public: {
+               closeQuote: toSToken('"'),
                openQuote: toSToken('"'),
                value: [new TextPToken({ text: toSToken('foo') })],
-               closeQuote: toSToken('"'),
             },
             publicSpace: toSToken(' '),
             system: {
+               closeQuote: toSToken('"'),
                openQuote: toSToken('"'),
                value: [new TextPToken({ text: toSToken('bar') })],
-               closeQuote: toSToken('"'),
             },
          }),
          externalIdSpace: toSToken(' '),
+         name: toSToken('entityName'),
+         nameSpace: toSToken(' '),
+         open: toSToken('&'),
          value: [new TextPToken({ text: toSToken('value') })],
-         close: toSToken('>'),
       });
 
       expect(new ParameterEntityDeclarationXToken(pToken).externalId).toEqual({

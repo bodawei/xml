@@ -11,32 +11,32 @@ describe('cdataXToken (unit)', () => {
       const result = new CdataXToken('foo');
 
       expect(result).toEqual({
-         type: CDATA_SECTION_XTOKEN,
          text: 'foo',
+         type: CDATA_SECTION_XTOKEN,
       });
    });
 
    it('constructs from a CDataPToken value', () => {
       const result = new CdataXToken(
          new CdataPToken({
+            bracket: toSToken('['),
+            close: toSToken(']]>'),
             open: toSToken('<!['),
             sectionType: toSToken('CDATA'),
-            bracket: toSToken('['),
             text: toSToken('test text'),
-            close: toSToken(']]>'),
          }),
       );
 
       expect(result).toEqual({
-         type: CDATA_SECTION_XTOKEN,
-         text: 'test text',
          pToken: new CdataPToken({
+            bracket: toSToken('['),
+            close: toSToken(']]>'),
             open: toSToken('<!['),
             sectionType: toSToken('CDATA'),
-            bracket: toSToken('['),
             text: toSToken('test text'),
-            close: toSToken(']]>'),
          }),
+         text: 'test text',
+         type: CDATA_SECTION_XTOKEN,
       });
    });
 });

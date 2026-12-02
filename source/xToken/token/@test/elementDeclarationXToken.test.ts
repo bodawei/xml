@@ -14,45 +14,45 @@ import {
 describe('ElementDeclarationXToken', () => {
    it('returns an element declaration token built from a PToken', () => {
       const elementDeclaration = new ElementDeclarationPToken({
-         open: toSToken('<!'),
-         openSpace: undefined,
+         close: toSToken('>'),
+         contentSpec: toSToken('ANY'),
          declType: toSToken('ELEMENT'),
          declTypeSpace: toSToken(' '),
          name: toSToken('elementName'),
          nameSpace: toSToken(' '),
-         contentSpec: toSToken('ANY'),
-         close: toSToken('>'),
+         open: toSToken('<!'),
+         openSpace: undefined,
       });
       const result = new ElementDeclarationXToken(elementDeclaration);
 
       expect(result).toEqual({
-         type: ELEMENT_DECLARATION_XTOKEN,
-         name: 'elementName',
-         contentSpec: 'ANY',
          contentModel: undefined,
+         contentSpec: 'ANY',
+         name: 'elementName',
          pToken: elementDeclaration,
+         type: ELEMENT_DECLARATION_XTOKEN,
       });
    });
 
    it('returns an element declaration token built from a PToken that is EMPTY', () => {
       const elementDeclaration = new ElementDeclarationPToken({
-         open: toSToken('<!'),
-         openSpace: undefined,
+         close: toSToken('>'),
+         contentSpec: toSToken('EMPTY'),
          declType: toSToken('ELEMENT'),
          declTypeSpace: toSToken(' '),
          name: toSToken('elementName'),
          nameSpace: toSToken(' '),
-         contentSpec: toSToken('EMPTY'),
-         close: toSToken('>'),
+         open: toSToken('<!'),
+         openSpace: undefined,
       });
       const result = new ElementDeclarationXToken(elementDeclaration);
 
       expect(result).toEqual({
-         type: ELEMENT_DECLARATION_XTOKEN,
-         name: 'elementName',
-         contentSpec: 'EMPTY',
          contentModel: undefined,
+         contentSpec: 'EMPTY',
+         name: 'elementName',
          pToken: elementDeclaration,
+         type: ELEMENT_DECLARATION_XTOKEN,
       });
    });
 
@@ -64,50 +64,44 @@ describe('ElementDeclarationXToken', () => {
       const result = new ElementDeclarationXToken(elementDeclaration);
 
       expect(result).toEqual({
-         type: ELEMENT_DECLARATION_XTOKEN,
-         name: '',
-         contentSpec: 'ANY',
          contentModel: undefined,
+         contentSpec: 'ANY',
+         name: '',
          pToken: elementDeclaration,
+         type: ELEMENT_DECLARATION_XTOKEN,
       });
    });
 
    it('returns an element declaration token with contentModel if there is a namelist', () => {
       const elementDeclaration = new ElementDeclarationPToken({
-         open: toSToken('<!'),
-         openSpace: undefined,
+         close: toSToken('>'),
+         contentModel: new ContentModelP({ open: toSToken('('), repeat: toSToken('+') }),
          declType: toSToken('ELEMENT'),
          declTypeSpace: toSToken(' '),
          name: toSToken('elementName'),
          nameSpace: toSToken(' '),
-         contentModel: new ContentModelP({ open: toSToken('('), repeat: toSToken('+') }),
-         close: toSToken('>'),
+         open: toSToken('<!'),
+         openSpace: undefined,
       });
       const result = new ElementDeclarationXToken(elementDeclaration);
 
       expect(result).toEqual({
-         type: ELEMENT_DECLARATION_XTOKEN,
-         name: 'elementName',
-         contentSpec: 'ELEMENT',
          contentModel: {
             listType: CpType.CHOICE,
             particles: [],
             repeat: CpRepeat.ONEPLUS,
          },
+         contentSpec: 'ELEMENT',
+         name: 'elementName',
          pToken: elementDeclaration,
+         type: ELEMENT_DECLARATION_XTOKEN,
       });
    });
 
    it('returns an element declaration token with mixed type with an adjusted #PCDATA entry', () => {
       const elementDeclaration = new ElementDeclarationPToken({
-         open: toSToken('<!'),
-         openSpace: undefined,
-         declType: toSToken('ELEMENT'),
-         declTypeSpace: toSToken(' '),
-         name: toSToken('elementName'),
-         nameSpace: toSToken(' '),
+         close: toSToken('>'),
          contentModel: new ContentModelP({
-            open: toSToken('('),
             delimitedParticles: [
                {
                   particle: { name: toSToken('#pcdata') },
@@ -116,16 +110,19 @@ describe('ElementDeclarationXToken', () => {
                   particle: { name: toSToken('foo') },
                },
             ],
+            open: toSToken('('),
             repeat: toSToken('+'),
          }),
-         close: toSToken('>'),
+         declType: toSToken('ELEMENT'),
+         declTypeSpace: toSToken(' '),
+         name: toSToken('elementName'),
+         nameSpace: toSToken(' '),
+         open: toSToken('<!'),
+         openSpace: undefined,
       });
       const result = new ElementDeclarationXToken(elementDeclaration);
 
       expect(result).toEqual({
-         type: ELEMENT_DECLARATION_XTOKEN,
-         name: 'elementName',
-         contentSpec: 'MIXED',
          contentModel: {
             listType: CpType.CHOICE,
             particles: [
@@ -134,7 +131,10 @@ describe('ElementDeclarationXToken', () => {
             ],
             repeat: CpRepeat.ONEPLUS,
          },
+         contentSpec: 'MIXED',
+         name: 'elementName',
          pToken: elementDeclaration,
+         type: ELEMENT_DECLARATION_XTOKEN,
       });
    });
 
@@ -146,14 +146,14 @@ describe('ElementDeclarationXToken', () => {
       });
 
       expect(result).toEqual({
-         type: ELEMENT_DECLARATION_XTOKEN,
-         name: 'one',
-         contentSpec: 'ELEMENT',
          contentModel: {
             listType: CpType.CHOICE,
             particles: [],
             repeat: CpRepeat.ZEROPLUS,
          },
+         contentSpec: 'ELEMENT',
+         name: 'one',
+         type: ELEMENT_DECLARATION_XTOKEN,
       });
    });
 
@@ -161,10 +161,10 @@ describe('ElementDeclarationXToken', () => {
       const result = new ElementDeclarationXToken('one');
 
       expect(result).toEqual({
-         type: ELEMENT_DECLARATION_XTOKEN,
-         name: 'one',
-         contentSpec: 'ANY',
          contentModel: undefined,
+         contentSpec: 'ANY',
+         name: 'one',
+         type: ELEMENT_DECLARATION_XTOKEN,
       });
    });
 
@@ -176,14 +176,14 @@ describe('ElementDeclarationXToken', () => {
       });
 
       expect(result).toEqual({
-         type: ELEMENT_DECLARATION_XTOKEN,
-         name: 'one',
-         contentSpec: ContentSpecType.ELEMENT,
          contentModel: {
             listType: CpType.CHOICE,
             particles: [],
             repeat: CpRepeat.ZEROPLUS,
          },
+         contentSpec: ContentSpecType.ELEMENT,
+         name: 'one',
+         type: ELEMENT_DECLARATION_XTOKEN,
       });
    });
 
@@ -200,9 +200,6 @@ describe('ElementDeclarationXToken', () => {
       });
 
       expect(result).toEqual({
-         type: ELEMENT_DECLARATION_XTOKEN,
-         name: 'one',
-         contentSpec: ContentSpecType.MIXED,
          contentModel: {
             listType: CpType.CHOICE,
             particles: [
@@ -213,19 +210,16 @@ describe('ElementDeclarationXToken', () => {
             ],
             repeat: CpRepeat.ZEROPLUS,
          },
+         contentSpec: ContentSpecType.MIXED,
+         name: 'one',
+         type: ELEMENT_DECLARATION_XTOKEN,
       });
    });
 
    it('returns an element declaration token with mixed type with duplicate #PCDATA entries removed', () => {
       const elementDeclaration = new ElementDeclarationPToken({
-         open: toSToken('<!'),
-         openSpace: undefined,
-         declType: toSToken('ELEMENT'),
-         declTypeSpace: toSToken(' '),
-         name: toSToken('elementName'),
-         nameSpace: toSToken(' '),
+         close: toSToken('>'),
          contentModel: new ContentModelP({
-            open: toSToken('('),
             delimitedParticles: [
                {
                   particle: { name: toSToken('foo') },
@@ -237,16 +231,19 @@ describe('ElementDeclarationXToken', () => {
                   particle: { name: toSToken('#PCData') },
                },
             ],
+            open: toSToken('('),
             repeat: toSToken('+'),
          }),
-         close: toSToken('>'),
+         declType: toSToken('ELEMENT'),
+         declTypeSpace: toSToken(' '),
+         name: toSToken('elementName'),
+         nameSpace: toSToken(' '),
+         open: toSToken('<!'),
+         openSpace: undefined,
       });
       const result = new ElementDeclarationXToken(elementDeclaration);
 
       expect(result).toEqual({
-         type: ELEMENT_DECLARATION_XTOKEN,
-         name: 'elementName',
-         contentSpec: 'MIXED',
          contentModel: {
             listType: CpType.CHOICE,
             particles: [
@@ -255,7 +252,10 @@ describe('ElementDeclarationXToken', () => {
             ],
             repeat: CpRepeat.ONEPLUS,
          },
+         contentSpec: 'MIXED',
+         name: 'elementName',
          pToken: elementDeclaration,
+         type: ELEMENT_DECLARATION_XTOKEN,
       });
    });
 });

@@ -53,6 +53,9 @@
       "source/basic/extractor/*New.ts",
    ],
 
+   // source/xToken is not configured here: it has its own .oxlintrc.json, which oxlint uses for
+   // those files instead of this one (nested configs do not merge). Only 'typeAware' still comes
+   // from here, since oxlint accepts it in the root config alone.
    "overrides": [
       // basic and valid: the import rules and typescript-eslint's recommended-type-checked set.
       {
@@ -145,7 +148,6 @@
       {
          "files": [
             "source/flat/**/*.ts",
-            "source/xToken/**/*.ts",
             "source/attFixer/**/*.ts",
             "source/conformance/**/*.ts",
             "source/demo/**/*.ts",
@@ -293,7 +295,6 @@
       {
          "files": [
             "source/flat/**/*.test.ts",
-            "source/xToken/**/*.test.ts",
             "source/attFixer/**/*.test.ts",
             "source/conformance/**/*.test.ts",
             "source/demo/**/*.test.ts",

@@ -15,12 +15,12 @@ describe('attribute (unit)', () => {
 
    beforeEach(() => {
       attribute = {
-         name: toSToken('version'),
-         postNameSpace: toSToken(' '),
          equal: toSToken('='),
+         name: toSToken('version'),
          postEqualSpace: toSToken(' '),
-         value: [],
+         postNameSpace: toSToken(' '),
          trailingSpace: toSToken(' '),
+         value: [],
       };
    });
 

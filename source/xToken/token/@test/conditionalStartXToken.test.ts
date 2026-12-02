@@ -21,8 +21,8 @@ describe('ConditionalSection', () => {
       );
 
       expect(xToken).toEqual({
-         type: 'CONDITIONAL_SECTION_START_XTOKEN',
          pToken: new ConditionalStartPToken({ open: toSToken('<![') }),
+         type: 'CONDITIONAL_SECTION_START_XTOKEN',
       });
    });
 });

@@ -14,16 +14,16 @@ describe('ParameterEntityStartXToken (unit)', () => {
    it('will create an xToken', () => {
       const pToken = new ParameterEntityStartPToken(
          new ParameterEntityReferencePToken({
-            open: toSToken('%'),
             name: toSToken('foo'),
+            open: toSToken('%'),
          }),
       );
       const token = new ParameterEntityStartXToken(pToken);
 
       expect(token).toEqual({
-         type: PARAMETER_ENTITY_START_XTOKEN,
          name: 'foo',
          pToken,
+         type: PARAMETER_ENTITY_START_XTOKEN,
       });
    });
 

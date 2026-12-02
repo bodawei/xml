@@ -12,24 +12,24 @@ import {
 describe('ParameterEntityReferenceXToken()', () => {
    it('accepts a pToken as a constructor parameter', () => {
       const pePToken = new GeneralEntityReferencePToken({
-         open: toSToken('&'),
-         openSpace: toSToken(' '),
+         close: toSToken(';'),
          name: toSToken('entityName'),
          nameSpace: toSToken(' '),
-         close: toSToken(';'),
+         open: toSToken('&'),
+         openSpace: toSToken(' '),
       });
 
       expect(new GeneralEntityReferenceXToken(pePToken)).toEqual({
-         type: GENERAL_ENTITY_REFERENCE_XTOKEN,
          name: 'entityName',
          pToken: pePToken,
+         type: GENERAL_ENTITY_REFERENCE_XTOKEN,
       });
    });
 
    it('can pass just a name to the constructor function', () => {
       expect(new GeneralEntityReferenceXToken('foo')).toEqual({
-         type: GENERAL_ENTITY_REFERENCE_XTOKEN,
          name: 'foo',
+         type: GENERAL_ENTITY_REFERENCE_XTOKEN,
       });
    });
 });

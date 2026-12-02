@@ -18,8 +18,8 @@ describe('GeneralEntityStartXToken (unit)', () => {
    it('will create an xToken from a PToken', () => {
       const token = new GeneralEntityStartPToken(
          new GeneralEntityReferencePToken({
-            open: toSToken('&'),
             name: toSToken('foo'),
+            open: toSToken('&'),
          }),
       );
 
