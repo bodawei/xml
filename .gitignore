@@ -1,3 +1,4 @@
+.build
 .nyc_output
 .context
 .DS_Store
@@ -6,3 +7,5 @@ temp
 node_modules
 derive
 dist
+.claude/settings.local.json
+.claude/worktrees/

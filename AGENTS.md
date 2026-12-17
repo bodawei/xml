@@ -6,19 +6,25 @@ pipeline: `basic` → `pToken` → `token` / `xToken` / `flat` → `wellformedne
 
 ## Read first
 
-- `ROADMAP.md` — long-term projects and their current state.
-- `doc/codingStyle.md` and `doc/BEST-PRACTICES.md` — written conventions.
+- `docs/ROADMAP.md` — long-term projects and their current state.
+- `docs/codingStyle.md` and `docs/BEST-PRACTICES.md` — written conventions.
 - The `README.md` of the subsystem you are changing (`source/*/README.md`).
 
 ## Project tracking
 
-- `ROADMAP.md` is the source of truth for multi-session projects.
+- `docs/ROADMAP.md` is the source of truth for multi-session projects.
 - Read it before starting work. If a request does not fit an existing item, add an
   item or ask; do not silently expand scope.
 - At the end of a session, update only what actually changed: status, current state,
   and next action. Mark an item `done` only after its verification steps pass.
 - One-session tasks belong in `.context/todos.md` or the PR description, never in
-  `ROADMAP.md`. `.context/` is local to a workspace and is not committed.
+  `docs/ROADMAP.md`. `.context/` is local to a workspace and is not committed.
+
+## Shared skills
+
+The skills linked into `.claude/skills` and `.opencode/skills` come from
+[repo-template](https://github.com/bodawei/repo-template), and git ignores them. If they
+are missing, run `scripts/setup-skills.sh`. It also lists the ones this repo skips.
 
 ## Reporting back
 
@@ -108,7 +114,7 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
 - oxfmt (config in `.oxfmtrc.json`, Prettier-compatible) is authoritative for formatting,
   and oxlint (config in `.oxlintrc.jsonc`) for everything else. Run both on the files you
   touch before finishing.
-- If the exemplar and `doc/codingStyle.md` disagree, the written doc wins.
+- If the exemplar and `docs/codingStyle.md` disagree, the written doc wins.
 - Error and problem tokens must cite spec sections at the end of the message in the
   form `(§1.2.3)`.
 
@@ -178,6 +184,6 @@ a module's own code does not import its own `index.ts`, and only tests import te
 - `pnpm exec oxfmt --check` passes for the files you touched.
 - Type-check your changes: `pnpm run check:types` should report no errors.
 - `pnpm run check:deps` reports no new dependency violations.
-- `ROADMAP.md` is updated if the work changed a project's state.
+- `docs/ROADMAP.md` is updated if the work changed a project's state.
 - Commit messages follow the existing `fix(Area): ...` / `feat(Area): ...` pattern.
 - PRs target `main`.
