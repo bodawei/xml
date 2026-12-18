@@ -19,11 +19,23 @@ README goals and the current code; edit, reorder, or replace them as priorities 
 | P9  | done   | Bring oxlint into the picture.                                                          |
 | P10 | done   | Replace jest with vitest.                                                               |
 | P4  | done   | Kill Jasmine; move its specs to Vitest.                                                 |
-| P12 | active | Switch to one of the mono repo systems so we can lock down cross "package" dependencies |
+| P14 | done   | Make `xToken` lint-perfect on as near to the stock oxlint settings as possible          |
+| P12 | done   | Switch to one of the mono repo systems so we can lock down cross "package" dependencies |
+| P17 | next   | Make `basic` a workspace package                                                        |
 | P13 | idea   | Clarify/fix the impossible to "fix" core of the parsing loop                            |
-| P14 | idea   | Make `xToken` lint-perfect on as near to the stock oxlint settings as possible          |
 | P15 | idea   | Make the suite safe for shared-worker (`isolate: false`) runs                           |
 | P16 | idea   | Evaluate Nx on top of the pnpm workspace (`affected`, caching)                          |
+| P18 | idea   | Make `token` a workspace package                                                        |
+| P19 | idea   | Make `pToken` a workspace package                                                       |
+| P20 | idea   | Make `attFixer` a workspace package                                                     |
+| P21 | idea   | Make `flat` a workspace package                                                         |
+| P22 | idea   | Make `wellformedness` a workspace package                                               |
+| P23 | idea   | Make `expand` a workspace package                                                       |
+| P24 | idea   | Make `valid` a workspace package                                                        |
+| P25 | idea   | Make `node` a workspace package                                                         |
+| P26 | idea   | Make `simpleobj` a workspace package                                                    |
+| P27 | idea   | Make `demo` a workspace package                                                         |
+| P28 | idea   | Make `conformance` a workspace package                                                  |
 | P1  | onhold | Finish the `basic` extractor rewrite                                                    |
 | P2  | idea   | Support documents larger than memory                                                    |
 | P3  | idea   | Browser build                                                                           |
@@ -437,13 +449,7 @@ the repo is unchanged and is the root package.
 
 ### Next actions
 
-- Package `basic` next (it imports no other module), then declare it in
-  `source/xToken/package.json`.
-- Decide how test helpers (`token-test` and friends) are shared once their module is a
-  package: alias-only for tests, or a test-helper subpath in `exports`.
-- Work down the dependency-cruiser baseline (see Current state), starting with the 10
-  `not-to-own-entry-point` files, which cause most of the 106 cycles; then
-  `pnpm run check:deps:baseline`.
+None. Each remaining module is its own project: P17 to P28.
 
 ## P14: Make `xToken` lint-perfect on close-to-stock oxlint settings
 
@@ -460,8 +466,7 @@ single linter with a single config to widen.
 ### Done when
 
 `xToken` reports zero findings under whatever widened configuration this project settles on, and
-that configuration is recorded in `.oxlintrc.jsonc` with the rules it deliberately leaves off and
-why.
+that configuration is recorded in `source/xToken/.oxlintrc.json`.
 
 ### Current state
 
@@ -771,3 +776,77 @@ still describes a Jasmine `.test.ts` file.
 - [ ] Write the root architecture overview: modules, data flow, and entry points.
 - [ ] Update the conformance and node READMEs to match the current Jest layout.
 - [ ] Document the public API surface and what is internal.
+
+## P17 to P28: One module per workspace package
+
+Each project makes one module a package, following "Workspace packages" in `AGENTS.md`.
+P12 has the reasoning behind the approach.
+
+**Done when** (each project): the module is a package with `exports`, every module that
+imports it declares it, its aliases are gone, its entries in
+`.dependency-cruiser-known-violations.json` are fixed and the baseline regenerated, and the
+checks under "Definition of done" in `AGENTS.md` pass.
+
+The order below follows the imports: a module's dependencies mostly come before it. Imports
+of a module that is not yet a package stay on aliases, unenforced, until it becomes one.
+Baseline violations are counted by the importing file, out of 168.
+
+## P17: Make `basic` a workspace package
+
+Imports no other module, so it goes first. Declare it in `source/xToken/package.json`. It
+is also the first module with a test helper (`basic-test`), so decide here how helpers are
+shared: alias-only for tests, or a test-helper subpath in `exports`. Baseline violations: 13.
+
+## P18: Make `token` a workspace package
+
+Imports `basic` and `pToken`; `pToken` imports it back, so plan this together with P19. Its
+test helper (`token-test`) is used by `xToken` and `valid` tests, so it needs the helper
+decision from P17. Baseline violations: 47.
+
+## P19: Make `pToken` a workspace package
+
+Imports `basic` and `token` (see P18). `expand/@test/EntityExpander.test.ts` imports its
+internals as module namespaces for spying, which needs a decision. Baseline violations: 87.
+
+## P20: Make `attFixer` a workspace package
+
+Imports `basic`, `pToken` and `token`. Baseline violations: 3.
+
+## P21: Make `flat` a workspace package
+
+Imports `basic`, `pToken` and `token`; its tests also import `wellformedness`. Baseline
+violations: none.
+
+## P22: Make `wellformedness` a workspace package
+
+Imports `basic`, `pToken` and `token`; its tests also import `node`, which imports it
+back. Baseline violations: 9.
+
+## P23: Make `expand` a workspace package
+
+Imports `basic`, `pToken` and `token`; its tests also import `node` and `wellformedness`.
+Baseline violations: 6.
+
+## P24: Make `valid` a workspace package
+
+Imports `attFixer`, `basic`, `pToken` and `token`; its tests also import `node`. Baseline
+violations: none.
+
+## P25: Make `node` a workspace package
+
+Imports most other modules, so it goes after them. Baseline violations: 1.
+
+## P26: Make `simpleobj` a workspace package
+
+Imports `xToken`; its tests also import `basic` and `node`. It has no `index.ts` to export
+yet. Baseline violations: none.
+
+## P27: Make `demo` a workspace package
+
+Imports `basic`, `pToken` and `token`; its tests also import `node`. It has no `index.ts`,
+so decide what, if anything, it exports. Baseline violations: none.
+
+## P28: Make `conformance` a workspace package
+
+Only tests import other modules, and it has no `index.ts`. Decide first whether it should
+be a package at all. Baseline violations: 2.
