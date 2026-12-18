@@ -51,7 +51,6 @@ describe('GeneralEntityDeclarationXToken()', () => {
 
    it('constructs an entity declaration token with the name and value found in the PToken', () => {
       const result = new GeneralEntityDeclarationXToken(pToken);
-
       const modifiedResult = cloneInstance(result, {
          value: result.value.map((x) => {
             delete x.pToken;
@@ -80,14 +79,14 @@ describe('GeneralEntityDeclarationXToken()', () => {
    });
 
    it('constructs an entity declaration token with provided parameters', () => {
-      expect(
-         new GeneralEntityDeclarationXToken(
-            'eName',
-            [],
-            { publicId: '', systemId: '' },
-            'notation',
-         ),
-      ).toEqual({
+      const result = new GeneralEntityDeclarationXToken(
+         'eName',
+         [],
+         { publicId: '', systemId: '' },
+         'notation',
+      );
+
+      expect(result).toEqual({
          externalId: { publicId: '', systemId: '' },
          name: 'eName',
          notationDataName: 'notation',
@@ -97,7 +96,9 @@ describe('GeneralEntityDeclarationXToken()', () => {
    });
 
    it('constructs an entity declaration token with blank values when no value is provided', () => {
-      expect(new GeneralEntityDeclarationXToken('eName')).toEqual({
+      const result = new GeneralEntityDeclarationXToken('eName');
+
+      expect(result).toEqual({
          externalId: undefined,
          name: 'eName',
          notationDataName: undefined,
@@ -117,7 +118,9 @@ describe('GeneralEntityDeclarationXToken()', () => {
          value: [],
       });
 
-      expect(new GeneralEntityDeclarationXToken(pToken)).toEqual({
+      const result = new GeneralEntityDeclarationXToken(pToken);
+
+      expect(result).toEqual({
          externalId: undefined,
          name: '',
          notationDataName: undefined,
@@ -152,7 +155,9 @@ describe('GeneralEntityDeclarationXToken()', () => {
          value: [new TextPToken({ text: toSToken('value') })],
       });
 
-      expect(new GeneralEntityDeclarationXToken(pToken).externalId).toEqual({
+      const result = new GeneralEntityDeclarationXToken(pToken);
+
+      expect(result.externalId).toEqual({
          publicId: 'foo',
          systemId: 'bar',
       });
@@ -168,7 +173,9 @@ describe('GeneralEntityDeclarationXToken()', () => {
          value: [new TextPToken({ text: toSToken('value') })],
       });
 
-      expect(new GeneralEntityDeclarationXToken(pToken)).toEqual({
+      const result = new GeneralEntityDeclarationXToken(pToken);
+
+      expect(result).toEqual({
          externalId: undefined,
          name: 'entityName',
          notationDataName: 'foo',

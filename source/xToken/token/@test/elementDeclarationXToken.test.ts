@@ -23,6 +23,7 @@ describe('ElementDeclarationXToken', () => {
          open: toSToken('<!'),
          openSpace: undefined,
       });
+
       const result = new ElementDeclarationXToken(elementDeclaration);
 
       expect(result).toEqual({
@@ -45,6 +46,7 @@ describe('ElementDeclarationXToken', () => {
          open: toSToken('<!'),
          openSpace: undefined,
       });
+
       const result = new ElementDeclarationXToken(elementDeclaration);
 
       expect(result).toEqual({
@@ -61,6 +63,7 @@ describe('ElementDeclarationXToken', () => {
          open: toSToken('<!'),
          openSpace: undefined,
       });
+
       const result = new ElementDeclarationXToken(elementDeclaration);
 
       expect(result).toEqual({
@@ -83,6 +86,7 @@ describe('ElementDeclarationXToken', () => {
          open: toSToken('<!'),
          openSpace: undefined,
       });
+
       const result = new ElementDeclarationXToken(elementDeclaration);
 
       expect(result).toEqual({
@@ -120,6 +124,7 @@ describe('ElementDeclarationXToken', () => {
          open: toSToken('<!'),
          openSpace: undefined,
       });
+
       const result = new ElementDeclarationXToken(elementDeclaration);
 
       expect(result).toEqual({
@@ -241,6 +246,7 @@ describe('ElementDeclarationXToken', () => {
          open: toSToken('<!'),
          openSpace: undefined,
       });
+
       const result = new ElementDeclarationXToken(elementDeclaration);
 
       expect(result).toEqual({

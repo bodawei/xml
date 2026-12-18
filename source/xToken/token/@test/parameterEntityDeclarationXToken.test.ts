@@ -51,7 +51,6 @@ describe('ParameterEntityDeclarationXToken()', () => {
 
    it('constructs an entity declaration token with the name and value found in the PToken', () => {
       const result = new ParameterEntityDeclarationXToken(pToken);
-
       const modifiedResult = cloneInstance(result, {
          value: result.value.map((x) => {
             delete x.pToken;
@@ -79,14 +78,14 @@ describe('ParameterEntityDeclarationXToken()', () => {
    });
 
    it('constructs an entity declaration token with provided parameters', () => {
-      expect(
-         new ParameterEntityDeclarationXToken(
-            'eName',
-            [],
-            { publicId: '', systemId: '' },
-            'notation',
-         ),
-      ).toEqual({
+      const result = new ParameterEntityDeclarationXToken(
+         'eName',
+         [],
+         { publicId: '', systemId: '' },
+         'notation',
+      );
+
+      expect(result).toEqual({
          externalId: { publicId: '', systemId: '' },
          name: 'eName',
          type: PARAMETER_ENTITY_DECLARATION_XTOKEN,
@@ -95,7 +94,9 @@ describe('ParameterEntityDeclarationXToken()', () => {
    });
 
    it('constructs an entity declaration token with blank values when no value is provided', () => {
-      expect(new ParameterEntityDeclarationXToken('eName')).toEqual({
+      const result = new ParameterEntityDeclarationXToken('eName');
+
+      expect(result).toEqual({
          externalId: undefined,
          name: 'eName',
          type: PARAMETER_ENTITY_DECLARATION_XTOKEN,
@@ -113,7 +114,9 @@ describe('ParameterEntityDeclarationXToken()', () => {
          value: [],
       });
 
-      expect(new ParameterEntityDeclarationXToken(pToken)).toEqual({
+      const result = new ParameterEntityDeclarationXToken(pToken);
+
+      expect(result).toEqual({
          externalId: undefined,
          name: '',
          pToken,
@@ -147,7 +150,9 @@ describe('ParameterEntityDeclarationXToken()', () => {
          value: [new TextPToken({ text: toSToken('value') })],
       });
 
-      expect(new ParameterEntityDeclarationXToken(pToken).externalId).toEqual({
+      const result = new ParameterEntityDeclarationXToken(pToken);
+
+      expect(result.externalId).toEqual({
          publicId: 'foo',
          systemId: 'bar',
       });

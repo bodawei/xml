@@ -30,6 +30,7 @@ describe('NotationDeclarationXToken', () => {
          open: toSToken('<!'),
          openSpace: undefined,
       });
+
       const result = new NotationDeclarationXToken(notationPToken);
 
       expect(result).toEqual({
@@ -52,6 +53,7 @@ describe('NotationDeclarationXToken', () => {
          open: toSToken('<!'),
          openSpace: undefined,
       });
+
       const result = new NotationDeclarationXToken(notationPToken);
 
       expect(result).toEqual({
@@ -64,6 +66,7 @@ describe('NotationDeclarationXToken', () => {
 
    it('returns a notation declaration when provided with specific parameters', () => {
       const externalId = new ExternalIdX('system.xml', '- // public');
+
       const result = new NotationDeclarationXToken('one', externalId);
 
       expect(result).toEqual({

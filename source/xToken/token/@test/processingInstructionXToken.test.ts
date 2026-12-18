@@ -19,7 +19,9 @@ describe('ProcessingInstructionXToken() (unit)', () => {
          target: toSToken('TheTarget'),
       });
 
-      expect(new ProcessingInstructionXToken(piPToken)).toEqual({
+      const result = new ProcessingInstructionXToken(piPToken);
+
+      expect(result).toEqual({
          instruction: 'blah',
          pToken: piPToken,
          target: 'TheTarget',
@@ -34,7 +36,9 @@ describe('ProcessingInstructionXToken() (unit)', () => {
          openSpace: toSToken(' '),
       });
 
-      expect(new ProcessingInstructionXToken(piPToken)).toEqual({
+      const result = new ProcessingInstructionXToken(piPToken);
+
+      expect(result).toEqual({
          instruction: '',
          pToken: piPToken,
          target: '',

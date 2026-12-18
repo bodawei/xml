@@ -1,8 +1,8 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
 import { STokenSource, toSToken } from 'basic';
-import { DeclarationPToken, parseDocTypeStart } from 'token';
-import { describe, expect, it } from 'vitest';
+import { DeclarationPToken, DocTypeStartPToken, parseDocTypeStart } from 'token';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { ExternalIdX } from '../../common/externalIdX';
 import { DocTypeStartXToken } from '../docTypeStartXToken';
@@ -17,19 +17,37 @@ describe('docTypeStart (integration)', () => {
       });
    });
 
-   it('populates the token with data from the PToken', () =>
-      new Promise<void>((done) => {
-         const source = new STokenSource();
-         source.addText('rootElement SYSTEM "sys.dtd" [');
-         source.endText();
+   function parse(text: string): Promise<DocTypeStartPToken> {
+      const source = new STokenSource();
+      source.addText(text);
+      source.endText();
 
-         parseDocTypeStart(source, declaration, (pToken) => {
-            const token = new DocTypeStartXToken(pToken);
+      return new Promise((resolve) => {
+         parseDocTypeStart(source, declaration, resolve);
+      });
+   }
 
-            expect(token.name).toEqual('rootElement');
-            expect(token.externalId).toEqual(new ExternalIdX('sys.dtd'));
-            expect(token.pToken!.declType).toEqual(declaration.declType);
-            done();
-         });
-      }));
+   it('takes its name from the PToken', async () => {
+      const pToken = await parse('rootElement SYSTEM "sys.dtd" [');
+
+      const token = new DocTypeStartXToken(pToken);
+
+      expect(token.name).toEqual('rootElement');
+   });
+
+   it('takes its external ID from the PToken', async () => {
+      const pToken = await parse('rootElement SYSTEM "sys.dtd" [');
+
+      const token = new DocTypeStartXToken(pToken);
+
+      expect(token.externalId).toEqual(new ExternalIdX('sys.dtd'));
+   });
+
+   it('keeps the declaration type of the PToken', async () => {
+      const pToken = await parse('rootElement SYSTEM "sys.dtd" [');
+
+      const token = new DocTypeStartXToken(pToken);
+
+      expect(token.pToken!.declType).toEqual(declaration.declType);
+   });
 });

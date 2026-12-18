@@ -123,6 +123,7 @@ describe('ContentModelX()', () => {
       contentModelP = new ContentModelP({
          delimitedParticles: [],
       });
+
       const contentModel = new ContentModelX(contentModelP);
 
       expect(contentModel).toEqual({
@@ -520,36 +521,38 @@ describe('ContentModelX()', () => {
       it('returns false if given a content model', () => {
          const contentModel = new ContentModelX(contentModelP);
 
-         expect(isContentNameX(contentModel)).toEqual(false);
+         const result = isContentNameX(contentModel);
+
+         expect(result).toEqual(false);
       });
 
       it('returns true if given a contentName', () => {
-         expect(
-            isContentNameX({
-               name: 'foo',
-               repeat: CpRepeat.ONE,
-            }),
-         ).toEqual(true);
+         const result = isContentNameX({
+            name: 'foo',
+            repeat: CpRepeat.ONE,
+         });
+
+         expect(result).toEqual(true);
       });
 
       it('returns false if given soemthing without a name, but with a particles', () => {
-         expect(
-            isContentNameX({
-               listType: CpType.CHOICE,
-               particles: [],
-               repeat: CpRepeat.ONE,
-            }),
-         ).toEqual(false);
+         const result = isContentNameX({
+            listType: CpType.CHOICE,
+            particles: [],
+            repeat: CpRepeat.ONE,
+         });
+
+         expect(result).toEqual(false);
       });
 
       it('returns false if given soemthing a name, but with a listType', () => {
-         expect(
-            isContentNameX({
-               listType: CpType.CHOICE,
-               name: 'fred',
-               repeat: CpRepeat.ONE,
-            }),
-         ).toEqual(false);
+         const result = isContentNameX({
+            listType: CpType.CHOICE,
+            name: 'fred',
+            repeat: CpRepeat.ONE,
+         });
+
+         expect(result).toEqual(false);
       });
    });
 });

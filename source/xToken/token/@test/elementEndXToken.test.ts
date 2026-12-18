@@ -30,6 +30,7 @@ describe('elementEnd', () => {
 
    it('returns a token with an empty string if no name was found', () => {
       const token = new ElementEndXToken(elementEndPToken);
+
       expect(token).toEqual({
          name: 'elemName',
          pToken: elementEndPToken,

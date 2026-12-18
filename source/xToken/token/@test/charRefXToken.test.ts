@@ -10,6 +10,7 @@ import { CharRefXToken } from '../charRefXToken';
 describe('CharRefXToken', () => {
    it('creates an XToken from a string', () => {
       const charRefPToken = makeCharRef();
+
       const xToken = new CharRefXToken(charRefPToken);
 
       expect(xToken).toEqual({

@@ -5,6 +5,8 @@
 * Comment at the top of each file in the form: `/* Copyright ® 2020 by 柏大衛. All rights reserved. */`
    * If a file updated on multiple years, the name should include a range from first to last (e.g. `2020-2021`)
 
+## Asynchrony
+* No promises in non-test code: no `Promise`, `async` or `await`. Tests may use them.
 
 ## Test files
 * Should import vitest globals via
