@@ -1,8 +1,9 @@
-/* Copyright ® 2018-2021 by 柏大衛. All rights reserved. */
+/* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
 import { SToken, strOrBlank } from 'basic';
 import { ElementDeclarationPToken } from 'pToken';
 
+import { cloneInstance } from '../common/cloneInstance';
 import { ContentModelX, isContentNameX, cloneContentModelX } from '../common/contentModelX';
 
 enum ContentSpecType {
@@ -76,10 +77,7 @@ function adjustMixed(
       }
    }
 
-   return {
-      ...contentModel,
-      particles: newParticles,
-   };
+   return cloneInstance(contentModel, { particles: newParticles });
 }
 
 class ElementDeclarationXToken {

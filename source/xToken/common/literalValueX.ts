@@ -21,6 +21,7 @@ import { CharRefXToken } from '../token/charRefXToken';
 import { GeneralEntityReferenceXToken } from '../token/generalEntityReferenceXToken';
 import { ParameterEntityReferenceXToken } from '../token/parameterEntityReferenceXToken';
 import { TextXToken } from '../token/textXToken';
+import { cloneInstance } from './cloneInstance';
 
 type LiteralValueX = Array<
    | TextXToken
@@ -67,7 +68,7 @@ function cloneLiteralValueX(source: LiteralValueX | undefined): LiteralValueX {
    const newCopy: LiteralValueX = [];
 
    for (const item of source) {
-      newCopy.push({ ...item });
+      newCopy.push(cloneInstance(item));
    }
 
    return newCopy;

@@ -3,6 +3,8 @@
 import { strOrBlank } from 'basic';
 import { ContentModelP, isContentModelP } from 'pToken';
 
+import { cloneInstance } from './cloneInstance';
+
 enum CpType {
    CHOICE = 'CHOICE',
    SEQUENCE = 'SEQUENCE',
@@ -81,10 +83,9 @@ function cloneParticlesArray(
             ...particle,
          });
       } else {
-         particles.push({
-            ...particle,
-            particles: cloneParticlesArray(particle.particles),
-         });
+         particles.push(
+            cloneInstance(particle, { particles: cloneParticlesArray(particle.particles) }),
+         );
       }
    }
 
@@ -95,10 +96,7 @@ function cloneContentModelX(source: ContentModelX | undefined): ContentModelX | 
       return source;
    }
 
-   return {
-      ...source,
-      particles: cloneParticlesArray(source.particles),
-   };
+   return cloneInstance(source, { particles: cloneParticlesArray(source.particles) });
 }
 
 export { ContentModelX, ContentNameX, CpRepeat, CpType, isContentNameX, cloneContentModelX };

@@ -8,6 +8,7 @@ import { ParameterEntityStartXToken } from '../marker/parameterEntityStartXToken
 import { CharRefXToken } from '../token/charRefXToken';
 import { ParameterEntityReferenceXToken } from '../token/parameterEntityReferenceXToken';
 import { TextXToken } from '../token/textXToken';
+import { cloneInstance } from './cloneInstance';
 
 type MutableExntityValueX = Array<
    | TextXToken
@@ -53,7 +54,7 @@ function cloneEntityValueX(source: ExntityValueX | undefined): ExntityValueX {
    const newCopy: MutableExntityValueX = [];
 
    for (const item of source) {
-      newCopy.push({ ...item });
+      newCopy.push(cloneInstance(item));
    }
 
    return newCopy;

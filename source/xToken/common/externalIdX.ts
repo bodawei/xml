@@ -1,6 +1,8 @@
-/* Copyright ® 2021 by 柏大衛. All rights reserved. */
+/* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
 import { ExternalIdP, pTokenArrayToString } from 'pToken';
+
+import { cloneInstance } from './cloneInstance';
 
 class ExternalIdX {
    readonly systemId: string;
@@ -25,9 +27,7 @@ function cloneExternalIdX(source: ExternalIdX | undefined): ExternalIdX | undefi
       return undefined;
    }
 
-   return {
-      ...source,
-   };
+   return cloneInstance(source);
 }
 
 export { ExternalIdX, cloneExternalIdX };

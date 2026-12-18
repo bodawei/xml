@@ -1,4 +1,4 @@
-/* Copyright ® 2017-2021 by 柏大衛. All rights reserved. */
+/* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
 import { GeneralEntityEndXToken } from '../../marker/generalEntityEndXToken';
 import { GeneralEntityStartXToken } from '../../marker/generalEntityStartXToken';
@@ -37,7 +37,7 @@ describe('literalValueX (unit)', () => {
          new GeneralEntityStartXToken('geref3'),
       ]);
 
-      expect(result).toEqual([
+      expect(result).toStrictEqual([
          new TextXToken('foo'),
          new CharRefXToken('x'),
          new ParameterEntityReferenceXToken('peref'),

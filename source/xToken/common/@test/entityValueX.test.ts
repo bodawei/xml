@@ -1,4 +1,4 @@
-/* Copyright ® 2021 by 柏大衛. All rights reserved. */
+/* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
 import { ParameterEntityEndXToken } from '../../marker/parameterEntityEndXToken';
 import { ParameterEntityStartXToken } from '../../marker/parameterEntityStartXToken';
@@ -31,7 +31,7 @@ describe('literalValueX (unit)', () => {
          new ParameterEntityEndXToken('peref3'),
       ]);
 
-      expect(result).toEqual([
+      expect(result).toStrictEqual([
          new TextXToken('foo'),
          new CharRefXToken('x'),
          new ParameterEntityReferenceXToken('peref'),
