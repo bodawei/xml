@@ -11,9 +11,15 @@
    },
    "scripts": {
       "test": "vitest run --root ../.. --coverage=false source/basic/",
-      "test:watch": "vitest --root ../.. --coverage=false source/basic/"
+      "test:watch": "vitest --root ../.. --coverage=false source/basic/",
+      "lint": "oxlint --type-aware --max-warnings 0",
+      "format": "oxfmt",
+      "format:check": "oxfmt --check"
    },
    "devDependencies": {
+      "oxfmt": "0.77.0",
+      "oxlint": "1.93.0",
+      "oxlint-tsgolint": "7.0.2006",
       "vitest": "5.1.0"
    }
 }

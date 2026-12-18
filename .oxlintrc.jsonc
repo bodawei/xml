@@ -47,41 +47,13 @@
       "node": true,
    },
 
-   "ignorePatterns": [
-      // Unfinished rewrite (ROADMAP P1); excluded from tsconfig.json, so type-aware rules cannot
-      // see it either.
-      "source/basic/extractor/*New.ts",
-   ],
-
-   // source/xToken is not configured here: it has its own .oxlintrc.json, which oxlint uses for
-   // those files instead of this one (nested configs do not merge). Only 'typeAware' still comes
-   // from here, since oxlint accepts it in the root config alone.
+   // source/basic and source/xToken are not configured here: each has its own oxlint config,
+   // which oxlint uses for its files instead of this one (nested configs do not merge). Only
+   // 'typeAware' still comes from here, since oxlint accepts it in the root config alone.
    "overrides": [
-      // basic: test helpers (`@tiramisu-xml/<name>/test`) only from test code. check:deps
-      // enforces the same thing; this reports it in the editor. xToken has its own copy.
+      // valid: the import rules and typescript-eslint's recommended-type-checked set.
       {
-         "files": ["source/basic/**/*.ts"],
-         "rules": {
-            "no-restricted-imports": [
-               "error",
-               {
-                  "patterns": [
-                     {
-                        "group": ["@tiramisu-xml/*/test"],
-                        "message": "Only test code (under @test/) may import a test helper.",
-                     },
-                  ],
-               },
-            ],
-         },
-      },
-      {
-         "files": ["source/basic/**/@test/**"],
-         "rules": { "no-restricted-imports": "off" },
-      },
-      // basic and valid: the import rules and typescript-eslint's recommended-type-checked set.
-      {
-         "files": ["source/basic/**/*.ts", "source/valid/**/*.ts"],
+         "files": ["source/valid/**/*.ts"],
          "rules": {
             "import/no-duplicates": "error",
             "no-array-constructor": "error",
@@ -152,12 +124,7 @@
          },
       },
       {
-         "files": [
-            "source/basic/**/*.test.ts",
-            "source/basic/**/beforeJest.ts",
-            "source/valid/**/*.test.ts",
-            "source/valid/**/beforeJest.ts",
-         ],
+         "files": ["source/valid/**/*.test.ts", "source/valid/**/beforeJest.ts"],
          "rules": {
             "no-empty-function": "off",
             "typescript/no-non-null-assertion": "off",

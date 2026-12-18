@@ -1,0 +1,102 @@
+/* Copyright ® 2026 by 柏大衛. All rights reserved. */
+
+{
+   "$schema": "./node_modules/oxlint/configuration_schema.json",
+   "plugins": ["eslint", "typescript", "unicorn", "oxc", "import"],
+   "categories": {
+      "correctness": "error",
+      "suspicious": "error",
+      "pedantic": "error",
+   },
+   // Unfinished extractor rewrite (ROADMAP P1); tsconfig.json excludes it too.
+   "ignorePatterns": ["extractor/*New.ts"],
+   "rules": {
+      // From the restriction and style categories, which are not on as a whole.
+      "import/no-duplicates": "error",
+      "no-var": "error",
+      "prefer-const": "error",
+      "prefer-rest-params": "error",
+      "prefer-spread": "error",
+      "typescript/no-empty-object-type": "error",
+      "typescript/no-explicit-any": "error",
+      "typescript/no-namespace": "error",
+      "typescript/no-require-imports": "error",
+
+      // Test helpers (@tiramisu-xml/<name>/test) only from test code; check:deps also enforces
+      "no-restricted-imports": [
+         "error",
+         {
+            "patterns": [
+               {
+                  "group": ["@tiramisu-xml/*/test"],
+                  "message": "Only test code (under @test/) may import a test helper.",
+               },
+            ],
+         },
+      ],
+      "sort-keys": ["error", "asc", { "caseSensitive": false, "minKeys": 2, "natural": true }],
+   },
+   "overrides": [
+      {
+         "files": ["**/@test/**"],
+         "rules": {
+            "no-restricted-imports": "off",
+         },
+      },
+      // Files not yet polished: the rules that still report somewhere in basic are off for them.
+      // Add each file to excludeFiles as it is polished, so the full set applies to it. Drop a
+      // rule from the list once no unpolished file breaks it, and this override once the list
+      // of files is complete. Overrides cannot set categories, hence the list of rules.
+      {
+         "files": ["**/*.ts"],
+         "excludeFiles": [
+            // polished files go here
+         ],
+         "rules": {
+            "max-classes-per-file": "off",
+            "max-lines": "off",
+            "max-lines-per-function": "off",
+            "no-case-declarations": "off",
+            "no-control-regex": "off",
+            "no-else-return": "off",
+            "no-inline-comments": "off",
+            "no-misleading-character-class": "off",
+            "no-negated-condition": "off",
+            "no-new": "off",
+            "no-shadow": "off",
+            "no-underscore-dangle": "off",
+            "no-useless-escape": "off",
+            "require-unicode-regexp": "off",
+            "sort-keys": "off",
+            "typescript/consistent-return": "off",
+            "typescript/no-confusing-void-expression": "off",
+            "typescript/no-deprecated": "off",
+            "typescript/no-duplicate-type-constituents": "off",
+            "typescript/no-explicit-any": "off",
+            "typescript/no-redundant-type-constituents": "off",
+            "typescript/no-unnecessary-type-parameters": "off",
+            "typescript/no-unsafe-type-assertion": "off",
+            "typescript/prefer-includes": "off",
+            "typescript/prefer-nullish-coalescing": "off",
+            "typescript/prefer-readonly-parameter-types": "off",
+            "typescript/strict-boolean-expressions": "off",
+            "typescript/strict-void-return": "off",
+            "typescript/switch-exhaustiveness-check": "off",
+            "typescript/unbound-method": "off",
+            "unicorn/consistent-function-scoping": "off",
+            "unicorn/escape-case": "off",
+            "unicorn/explicit-length-check": "off",
+            "unicorn/no-immediate-mutation": "off",
+            "unicorn/no-lonely-if": "off",
+            "unicorn/no-negated-condition": "off",
+            "unicorn/no-typeof-undefined": "off",
+            "unicorn/no-useless-undefined": "off",
+            "unicorn/prefer-at": "off",
+            "unicorn/prefer-code-point": "off",
+            "unicorn/prefer-regexp-test": "off",
+            "unicorn/prefer-string-replace-all": "off",
+            "unicorn/prefer-string-slice": "off",
+         },
+      },
+   ],
+}

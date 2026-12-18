@@ -63,7 +63,7 @@ do not pin a release from the last day. A pnpm 10 install cannot switch itself t
 Do not treat these as regressions, and do not fix them as part of unrelated work:
 
 - `pnpm run lint` reports pre-existing errors, notably in `source/wellformedness/`,
-  and some in `source/basic/` and `source/valid/`.
+  and some in `source/valid/`.
 - Do not run repo-wide `pnpm run lint:fix` casually: it rewrites 140 files. `README.md`
   explains which three fixers are the problem and why. `pnpm run lint` fixes nothing, and
   `.vscode/settings.json` already switches those three off for fix-on-save. Note that
@@ -89,10 +89,13 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
   files instead of the root configs (run them with `pnpm -F @tiramisu-xml/xtoken lint` /
   `format:check`). It is formatting- and lint-clean under those configs, which are not the root
   rules the rest of the repo is held to.
-- `source/basic/` and `source/valid/` follow the same conventions and are the two
-  modules under the `import` rules and typescript-eslint's recommended-type-checked
-  set in `.oxlintrc.jsonc`; use them for foundational patterns that `xToken` does not
-  cover.
+- `source/basic/` and `source/valid/` follow the same conventions; use them for
+  foundational patterns that `xToken` does not cover. `valid` is the module under the
+  `import` rules and typescript-eslint's recommended-type-checked set in `.oxlintrc.jsonc`.
+- `source/basic/` is being polished to `xToken`'s standard one file at a time (ROADMAP P29).
+  Its own `.oxlintrc.jsonc` is stricter than xToken's, but an override switches off the rules
+  that still report findings, for every file but those in its `excludeFiles`. When you finish
+  polishing a file, add it there and make `pnpm -F @tiramisu-xml/basic lint` clean.
 - Match: the copyright header, camelCase filenames, 3-space indentation, declarations
   before logic with a blank line after, and a `@test/` directory containing `*.test.ts`
   files.
