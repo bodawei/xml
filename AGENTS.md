@@ -127,6 +127,9 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
   being tested, then the `expect`. Leave out setup when there is none.
 - Apply these two rules to tests you write or change. Many existing tests predate them; do not
   convert those as part of unrelated work.
+- Inline snapshots use Vitest's own layout, not the 3-space code style: content 2 spaces past
+  the line holding `toMatchInlineSnapshot`, and the closing backtick level with that line. That
+  way `pnpm exec vitest run -u <file>` changes only what changed. Use it to update them.
 - Custom matchers are registered by the `setupFiles` in `vitest.config.mts`. To add one,
   type it in a `declare module 'vitest'` block next to its implementation, as
   `source/pToken/@test/helper/matchers.ts` does, rather than suppressing the error with

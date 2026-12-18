@@ -71,46 +71,46 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as AttListDeclarationXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         AttListDeclarationXToken {
-           "attDefs": [
-             {
-               "defaultType": "REQUIRED",
-               "enumeration": undefined,
-               "name": "att1",
-               "type": "CDATA",
-               "value": [
-                 TextXToken {
-                   "pToken": TextPToken {
-                     "text": SToken {
-                       "originalStr": "x",
-                       "ranges": [
-                         Range {
-                           "endColumn": 0,
-                           "endIndex": 0,
-                           "endRow": 0,
-                           "entityId": EntityId {
-                             "publicId": undefined,
-                             "systemId": undefined,
-                             "type": "ENTITY_ID",
-                           },
-                           "startColumn": 0,
-                           "startIndex": 0,
-                           "startRow": 0,
-                         },
-                       ],
-                       "str": "x",
-                     },
-                     "type": "TEXT_PTOKEN",
-                   },
-                   "text": "x",
-                   "type": "TEXT_XTOKEN",
-                 },
-               ],
-             },
-           ],
-           "elementName": "elStart",
-           "type": "ATTLIST_DECLARATION_XTOKEN",
-         }
+        AttListDeclarationXToken {
+          "attDefs": [
+            {
+              "defaultType": "REQUIRED",
+              "enumeration": undefined,
+              "name": "att1",
+              "type": "CDATA",
+              "value": [
+                TextXToken {
+                  "pToken": TextPToken {
+                    "text": SToken {
+                      "originalStr": "x",
+                      "ranges": [
+                        Range {
+                          "endColumn": 0,
+                          "endIndex": 0,
+                          "endRow": 0,
+                          "entityId": EntityId {
+                            "publicId": undefined,
+                            "systemId": undefined,
+                            "type": "ENTITY_ID",
+                          },
+                          "startColumn": 0,
+                          "startIndex": 0,
+                          "startRow": 0,
+                        },
+                      ],
+                      "str": "x",
+                    },
+                    "type": "TEXT_PTOKEN",
+                  },
+                  "text": "x",
+                  "type": "TEXT_XTOKEN",
+                },
+              ],
+            },
+          ],
+          "elementName": "elStart",
+          "type": "ATTLIST_DECLARATION_XTOKEN",
+        }
       `);
    });
 
@@ -121,10 +121,10 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as CdataXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         CdataXToken {
-           "text": "test text",
-           "type": "CDATA_SECTION_XTOKEN",
-         }
+        CdataXToken {
+          "text": "test text",
+          "type": "CDATA_SECTION_XTOKEN",
+        }
       `);
    });
 
@@ -135,10 +135,10 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as CharDataXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         CharDataXToken {
-           "text": "test text",
-           "type": "CHARDATA_XTOKEN",
-         }
+        CharDataXToken {
+          "text": "test text",
+          "type": "CHARDATA_XTOKEN",
+        }
       `);
    });
 
@@ -149,10 +149,10 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as CharRefXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         CharRefXToken {
-           "char": "D",
-           "type": "CHARREF_XTOKEN",
-         }
+        CharRefXToken {
+          "char": "D",
+          "type": "CHARREF_XTOKEN",
+        }
       `);
    });
 
@@ -163,10 +163,10 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as CommentXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         CommentXToken {
-           "text": "commentText",
-           "type": "COMMENT_XTOKEN",
-         }
+        CommentXToken {
+          "text": "commentText",
+          "type": "COMMENT_XTOKEN",
+        }
       `);
    });
 
@@ -177,9 +177,9 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as ConditionalEndXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         ConditionalEndXToken {
-           "type": "CONDITIONAL_SECTION_END_XTOKEN",
-         }
+        ConditionalEndXToken {
+          "type": "CONDITIONAL_SECTION_END_XTOKEN",
+        }
       `);
    });
 
@@ -190,9 +190,9 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as ConditionalStartXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         ConditionalStartXToken {
-           "type": "CONDITIONAL_SECTION_START_XTOKEN",
-         }
+        ConditionalStartXToken {
+          "type": "CONDITIONAL_SECTION_START_XTOKEN",
+        }
       `);
    });
 
@@ -203,9 +203,9 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as DocTypeEndXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         DocTypeEndXToken {
-           "type": "DOCTYPE_END_XTOKEN",
-         }
+        DocTypeEndXToken {
+          "type": "DOCTYPE_END_XTOKEN",
+        }
       `);
    });
 
@@ -216,11 +216,11 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as DocTypeStartXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         DocTypeStartXToken {
-           "externalId": undefined,
-           "name": "root",
-           "type": "DOCTYPE_START_XTOKEN",
-         }
+        DocTypeStartXToken {
+          "externalId": undefined,
+          "name": "root",
+          "type": "DOCTYPE_START_XTOKEN",
+        }
       `);
    });
 
@@ -231,35 +231,35 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as ElementDeclarationXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         ElementDeclarationXToken {
-           "contentModel": ContentModelX {
-             "listType": "CHOICE",
-             "particles": [
-               {
-                 "name": "aName",
-                 "repeat": "ONEPLUS",
-               },
-               ContentModelX {
-                 "listType": "SEQUENCE",
-                 "particles": [
-                   {
-                     "name": "first",
-                     "repeat": "ONE",
-                   },
-                   {
-                     "name": "second",
-                     "repeat": "ZEROONE",
-                   },
-                 ],
-                 "repeat": "ZEROPLUS",
-               },
-             ],
-             "repeat": "ZEROPLUS",
-           },
-           "contentSpec": "ELEMENT",
-           "name": "elementName",
-           "type": "ELEMENT_DECLARATION_XTOKEN",
-         }
+        ElementDeclarationXToken {
+          "contentModel": ContentModelX {
+            "listType": "CHOICE",
+            "particles": [
+              {
+                "name": "aName",
+                "repeat": "ONEPLUS",
+              },
+              ContentModelX {
+                "listType": "SEQUENCE",
+                "particles": [
+                  {
+                    "name": "first",
+                    "repeat": "ONE",
+                  },
+                  {
+                    "name": "second",
+                    "repeat": "ZEROONE",
+                  },
+                ],
+                "repeat": "ZEROPLUS",
+              },
+            ],
+            "repeat": "ZEROPLUS",
+          },
+          "contentSpec": "ELEMENT",
+          "name": "elementName",
+          "type": "ELEMENT_DECLARATION_XTOKEN",
+        }
       `);
    });
 
@@ -270,11 +270,11 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as ElementEmptyXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         ElementEmptyXToken {
-           "attributes": [],
-           "name": "elStart",
-           "type": "ELEMENT_EMPTY_XTOKEN",
-         }
+        ElementEmptyXToken {
+          "attributes": [],
+          "name": "elStart",
+          "type": "ELEMENT_EMPTY_XTOKEN",
+        }
       `);
    });
 
@@ -285,10 +285,10 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as ElementEndXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         ElementEndXToken {
-           "name": "elStart",
-           "type": "ELEMENT_END_XTOKEN",
-         }
+        ElementEndXToken {
+          "name": "elStart",
+          "type": "ELEMENT_END_XTOKEN",
+        }
       `);
    });
 
@@ -299,29 +299,29 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as ElementStartXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         ElementStartXToken {
-           "attributes": [
-             AttributeX {
-               "name": "att1",
-               "value": [
-                 TextXToken {
-                   "pToken": TextPToken {
-                     "text": SToken {
-                       "originalStr": "attr",
-                       "ranges": [],
-                       "str": "attr",
-                     },
-                     "type": "TEXT_PTOKEN",
-                   },
-                   "text": "attr",
-                   "type": "TEXT_XTOKEN",
-                 },
-               ],
-             },
-           ],
-           "name": "elStart",
-           "type": "ELEMENT_START_XTOKEN",
-         }
+        ElementStartXToken {
+          "attributes": [
+            AttributeX {
+              "name": "att1",
+              "value": [
+                TextXToken {
+                  "pToken": TextPToken {
+                    "text": SToken {
+                      "originalStr": "attr",
+                      "ranges": [],
+                      "str": "attr",
+                    },
+                    "type": "TEXT_PTOKEN",
+                  },
+                  "text": "attr",
+                  "type": "TEXT_XTOKEN",
+                },
+              ],
+            },
+          ],
+          "name": "elStart",
+          "type": "ELEMENT_START_XTOKEN",
+        }
       `);
    });
 
@@ -332,16 +332,16 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as GeneralEntityDeclarationXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         GeneralEntityDeclarationXToken {
-           "externalId": ExternalIdX {
-             "publicId": "- foo -",
-             "systemId": "http://foo.com",
-           },
-           "name": "geDecl",
-           "notationDataName": undefined,
-           "type": "GENERAL_ENTITY_DECLARATION_XTOKEN",
-           "value": [],
-         }
+        GeneralEntityDeclarationXToken {
+          "externalId": ExternalIdX {
+            "publicId": "- foo -",
+            "systemId": "http://foo.com",
+          },
+          "name": "geDecl",
+          "notationDataName": undefined,
+          "type": "GENERAL_ENTITY_DECLARATION_XTOKEN",
+          "value": [],
+        }
       `);
    });
 
@@ -352,10 +352,10 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as GeneralEntityEndXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         GeneralEntityEndXToken {
-           "name": "testRef",
-           "type": "GENERAL_ENTITY_END_XTOKEN",
-         }
+        GeneralEntityEndXToken {
+          "name": "testRef",
+          "type": "GENERAL_ENTITY_END_XTOKEN",
+        }
       `);
    });
 
@@ -366,10 +366,10 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as GeneralEntityStartXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         GeneralEntityStartXToken {
-           "name": "testRef",
-           "type": "GENERAL_ENTITY_START_XTOKEN",
-         }
+        GeneralEntityStartXToken {
+          "name": "testRef",
+          "type": "GENERAL_ENTITY_START_XTOKEN",
+        }
       `);
    });
 
@@ -380,10 +380,10 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as ParameterEntityEndXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         ParameterEntityEndXToken {
-           "name": "entityName",
-           "type": "PARAMETER_ENTITY_END_XTOKEN",
-         }
+        ParameterEntityEndXToken {
+          "name": "entityName",
+          "type": "PARAMETER_ENTITY_END_XTOKEN",
+        }
       `);
    });
 
@@ -394,10 +394,10 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as ParameterEntityStartXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         ParameterEntityStartXToken {
-           "name": "entityName",
-           "type": "PARAMETER_ENTITY_START_XTOKEN",
-         }
+        ParameterEntityStartXToken {
+          "name": "entityName",
+          "type": "PARAMETER_ENTITY_START_XTOKEN",
+        }
       `);
    });
 
@@ -408,10 +408,10 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as GeneralEntityReferenceXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         GeneralEntityReferenceXToken {
-           "name": "testRef",
-           "type": "GENERAL_ENTITY_REFERENCE_XTOKEN",
-         }
+        GeneralEntityReferenceXToken {
+          "name": "testRef",
+          "type": "GENERAL_ENTITY_REFERENCE_XTOKEN",
+        }
       `);
    });
 
@@ -422,14 +422,14 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as NotationDeclarationXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         NotationDeclarationXToken {
-           "externalId": ExternalIdX {
-             "publicId": undefined,
-             "systemId": "",
-           },
-           "name": "notationName",
-           "type": "NOTATION_DECLARATION_XTOKEN",
-         }
+        NotationDeclarationXToken {
+          "externalId": ExternalIdX {
+            "publicId": undefined,
+            "systemId": "",
+          },
+          "name": "notationName",
+          "type": "NOTATION_DECLARATION_XTOKEN",
+        }
       `);
    });
 
@@ -440,39 +440,39 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as ParameterEntityDeclarationXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         ParameterEntityDeclarationXToken {
-           "externalId": undefined,
-           "name": "entityName",
-           "type": "PARAMETER_ENTITY_DECLARATION_XTOKEN",
-           "value": [
-             TextXToken {
-               "pToken": TextPToken {
-                 "text": SToken {
-                   "originalStr": "value",
-                   "ranges": [
-                     Range {
-                       "endColumn": 0,
-                       "endIndex": 0,
-                       "endRow": 0,
-                       "entityId": EntityId {
-                         "publicId": undefined,
-                         "systemId": undefined,
-                         "type": "ENTITY_ID",
-                       },
-                       "startColumn": 0,
-                       "startIndex": 0,
-                       "startRow": 0,
-                     },
-                   ],
-                   "str": "value",
-                 },
-                 "type": "TEXT_PTOKEN",
-               },
-               "text": "value",
-               "type": "TEXT_XTOKEN",
-             },
-           ],
-         }
+        ParameterEntityDeclarationXToken {
+          "externalId": undefined,
+          "name": "entityName",
+          "type": "PARAMETER_ENTITY_DECLARATION_XTOKEN",
+          "value": [
+            TextXToken {
+              "pToken": TextPToken {
+                "text": SToken {
+                  "originalStr": "value",
+                  "ranges": [
+                    Range {
+                      "endColumn": 0,
+                      "endIndex": 0,
+                      "endRow": 0,
+                      "entityId": EntityId {
+                        "publicId": undefined,
+                        "systemId": undefined,
+                        "type": "ENTITY_ID",
+                      },
+                      "startColumn": 0,
+                      "startIndex": 0,
+                      "startRow": 0,
+                    },
+                  ],
+                  "str": "value",
+                },
+                "type": "TEXT_PTOKEN",
+              },
+              "text": "value",
+              "type": "TEXT_XTOKEN",
+            },
+          ],
+        }
       `);
    });
 
@@ -483,10 +483,10 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as ParameterEntityReferenceXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         ParameterEntityReferenceXToken {
-           "name": "entityName",
-           "type": "PARAMETER_ENTITY_REFERENCE_XTOKEN",
-         }
+        ParameterEntityReferenceXToken {
+          "name": "entityName",
+          "type": "PARAMETER_ENTITY_REFERENCE_XTOKEN",
+        }
       `);
    });
 
@@ -497,11 +497,11 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as ProcessingInstructionXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         ProcessingInstructionXToken {
-           "instruction": "blah",
-           "target": "foo",
-           "type": "PROCESSING_INSTRUCTION_XTOKEN",
-         }
+        ProcessingInstructionXToken {
+          "instruction": "blah",
+          "target": "foo",
+          "type": "PROCESSING_INSTRUCTION_XTOKEN",
+        }
       `);
    });
 
@@ -512,10 +512,10 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as SpaceXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         SpaceXToken {
-           "text": " ",
-           "type": "SPACE_XTOKEN",
-         }
+        SpaceXToken {
+          "text": " ",
+          "type": "SPACE_XTOKEN",
+        }
       `);
    });
 
@@ -526,10 +526,10 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as TextXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         TextXToken {
-           "text": "foo",
-           "type": "TEXT_XTOKEN",
-         }
+        TextXToken {
+          "text": "foo",
+          "type": "TEXT_XTOKEN",
+        }
       `);
    });
 
@@ -540,11 +540,11 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as TextDeclarationXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         TextDeclarationXToken {
-           "encoding": "utf-8",
-           "type": "TEXTDECL_XTOKEN",
-           "version": 1.1,
-         }
+        TextDeclarationXToken {
+          "encoding": "utf-8",
+          "type": "TEXTDECL_XTOKEN",
+          "version": 1.1,
+        }
       `);
    });
 
@@ -555,9 +555,9 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as UnknownDeclarationXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         UnknownDeclarationXToken {
-           "type": "UNKNOWN_DECLARATION_XTOKEN",
-         }
+        UnknownDeclarationXToken {
+          "type": "UNKNOWN_DECLARATION_XTOKEN",
+        }
       `);
    });
 
@@ -568,12 +568,12 @@ describe('convertPTokenToXToken() (integration)', () => {
       delete (result as XmlDeclarationXToken).pToken;
 
       expect(result).toMatchInlineSnapshot(`
-         XmlDeclarationXToken {
-           "encoding": "utf-8",
-           "standalone": false,
-           "type": "XMLDECL_XTOKEN",
-           "version": 1.1,
-         }
+        XmlDeclarationXToken {
+          "encoding": "utf-8",
+          "standalone": false,
+          "type": "XMLDECL_XTOKEN",
+          "version": 1.1,
+        }
       `);
    });
 

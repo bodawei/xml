@@ -18,34 +18,34 @@ import { ElDeclType, ValidityState } from '../validityState';
 describe('ValidityState (unit)', () => {
    it('constructs an empty default state when given no parameters', () => {
       expect(new ValidityState()).toMatchInlineSnapshot(`
-         ValidityState {
-           "attributes": {},
-           "confVer": ConformanceVersion {
-             "edition": 5,
-             "type": "CONFORMANCE_VERSION",
-             "version": 1,
-           },
-           "docType": undefined,
-           "dtdContext": {
-             "enclosingStack": [],
-             "inExternalMarkupContext": false,
-             "inExternalSubset": false,
-             "lastPToken": undefined,
-           },
-           "elementContext": {
-             "contextStack": [],
-             "pastEnd": false,
-           },
-           "elements": {},
-           "generalEntities": {},
-           "hasExternalSubset": false,
-           "hasPeRefs": false,
-           "idRefs": {},
-           "ids": {},
-           "isStandalone": false,
-           "notations": {},
-           "parameterEntities": {},
-         }
+        ValidityState {
+          "attributes": {},
+          "confVer": ConformanceVersion {
+            "edition": 5,
+            "type": "CONFORMANCE_VERSION",
+            "version": 1,
+          },
+          "docType": undefined,
+          "dtdContext": {
+            "enclosingStack": [],
+            "inExternalMarkupContext": false,
+            "inExternalSubset": false,
+            "lastPToken": undefined,
+          },
+          "elementContext": {
+            "contextStack": [],
+            "pastEnd": false,
+          },
+          "elements": {},
+          "generalEntities": {},
+          "hasExternalSubset": false,
+          "hasPeRefs": false,
+          "idRefs": {},
+          "ids": {},
+          "isStandalone": false,
+          "notations": {},
+          "parameterEntities": {},
+        }
       `);
    });
 

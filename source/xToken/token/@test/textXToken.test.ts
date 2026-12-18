@@ -16,32 +16,32 @@ describe('TextXToken (unit)', () => {
          const result = new TextXToken(input);
 
          expect(result).toMatchInlineSnapshot(`
-            TextXToken {
-              "pToken": TextPToken {
-                "text": SToken {
-                  "originalStr": "foo",
-                  "ranges": [
-                    Range {
-                      "endColumn": 0,
-                      "endIndex": 0,
-                      "endRow": 0,
-                      "entityId": EntityId {
-                        "publicId": undefined,
-                        "systemId": undefined,
-                        "type": "ENTITY_ID",
-                      },
-                      "startColumn": 0,
-                      "startIndex": 0,
-                      "startRow": 0,
-                    },
-                  ],
-                  "str": "foo",
-                },
-                "type": "TEXT_PTOKEN",
-              },
-              "text": "foo",
-              "type": "TEXT_XTOKEN",
-            }
+           TextXToken {
+             "pToken": TextPToken {
+               "text": SToken {
+                 "originalStr": "foo",
+                 "ranges": [
+                   Range {
+                     "endColumn": 0,
+                     "endIndex": 0,
+                     "endRow": 0,
+                     "entityId": EntityId {
+                       "publicId": undefined,
+                       "systemId": undefined,
+                       "type": "ENTITY_ID",
+                     },
+                     "startColumn": 0,
+                     "startIndex": 0,
+                     "startRow": 0,
+                   },
+                 ],
+                 "str": "foo",
+               },
+               "type": "TEXT_PTOKEN",
+             },
+             "text": "foo",
+             "type": "TEXT_XTOKEN",
+           }
          `);
       });
 
@@ -49,10 +49,10 @@ describe('TextXToken (unit)', () => {
          const result = new TextXToken('bar');
 
          expect(result).toMatchInlineSnapshot(`
-            TextXToken {
-              "text": "bar",
-              "type": "TEXT_XTOKEN",
-            }
+           TextXToken {
+             "text": "bar",
+             "type": "TEXT_XTOKEN",
+           }
          `);
       });
    });

@@ -43,83 +43,83 @@ describe('PToXTokenStream (integration)', () => {
                });
 
                expect(noPTokens).toMatchInlineSnapshot(`
-               [
-                 ConformanceVersion {
-                   "edition": 5,
-                   "type": "CONFORMANCE_VERSION",
-                   "version": 1,
-                 },
-                 EntityId {
-                   "publicId": undefined,
-                   "systemId": "./document.xml",
-                   "type": "ENTITY_ID",
-                 },
-                 XmlDeclarationXToken {
-                   "encoding": "utf-8",
-                   "standalone": false,
-                   "type": "XMLDECL_XTOKEN",
-                   "version": 1,
-                 },
-                 SpaceXToken {
-                   "text": "
-                     ",
-                   "type": "SPACE_XTOKEN",
-                 },
-                 DocTypeStartXToken {
-                   "externalId": undefined,
-                   "name": "test",
-                   "type": "DOCTYPE_START_XTOKEN",
-                 },
-                 SpaceXToken {
-                   "text": "
-                        ",
-                   "type": "SPACE_XTOKEN",
-                 },
-                 ElementDeclarationXToken {
-                   "contentModel": undefined,
-                   "contentSpec": "ANY",
-                   "name": "test",
-                   "type": "ELEMENT_DECLARATION_XTOKEN",
-                 },
-                 SpaceXToken {
-                   "text": "
-                     ",
-                   "type": "SPACE_XTOKEN",
-                 },
-                 DocTypeEndXToken {
-                   "type": "DOCTYPE_END_XTOKEN",
-                 },
-                 SpaceXToken {
-                   "text": "
-                     ",
-                   "type": "SPACE_XTOKEN",
-                 },
-                 CommentXToken {
-                   "text": " Demonstrates basic proessing ",
-                   "type": "COMMENT_XTOKEN",
-                 },
-                 SpaceXToken {
-                   "text": "
-                     ",
-                   "type": "SPACE_XTOKEN",
-                 },
-                 ElementStartXToken {
-                   "attributes": [],
-                   "name": "doc",
-                   "type": "ELEMENT_START_XTOKEN",
-                 },
-                 CharDataXToken {
-                   "text": "
-                        This is a test.
-                     ",
-                   "type": "CHARDATA_XTOKEN",
-                 },
-                 ElementEndXToken {
-                   "name": "doc",
-                   "type": "ELEMENT_END_XTOKEN",
-                 },
-               ]
-            `);
+                 [
+                   ConformanceVersion {
+                     "edition": 5,
+                     "type": "CONFORMANCE_VERSION",
+                     "version": 1,
+                   },
+                   EntityId {
+                     "publicId": undefined,
+                     "systemId": "./document.xml",
+                     "type": "ENTITY_ID",
+                   },
+                   XmlDeclarationXToken {
+                     "encoding": "utf-8",
+                     "standalone": false,
+                     "type": "XMLDECL_XTOKEN",
+                     "version": 1,
+                   },
+                   SpaceXToken {
+                     "text": "
+                       ",
+                     "type": "SPACE_XTOKEN",
+                   },
+                   DocTypeStartXToken {
+                     "externalId": undefined,
+                     "name": "test",
+                     "type": "DOCTYPE_START_XTOKEN",
+                   },
+                   SpaceXToken {
+                     "text": "
+                          ",
+                     "type": "SPACE_XTOKEN",
+                   },
+                   ElementDeclarationXToken {
+                     "contentModel": undefined,
+                     "contentSpec": "ANY",
+                     "name": "test",
+                     "type": "ELEMENT_DECLARATION_XTOKEN",
+                   },
+                   SpaceXToken {
+                     "text": "
+                       ",
+                     "type": "SPACE_XTOKEN",
+                   },
+                   DocTypeEndXToken {
+                     "type": "DOCTYPE_END_XTOKEN",
+                   },
+                   SpaceXToken {
+                     "text": "
+                       ",
+                     "type": "SPACE_XTOKEN",
+                   },
+                   CommentXToken {
+                     "text": " Demonstrates basic proessing ",
+                     "type": "COMMENT_XTOKEN",
+                   },
+                   SpaceXToken {
+                     "text": "
+                       ",
+                     "type": "SPACE_XTOKEN",
+                   },
+                   ElementStartXToken {
+                     "attributes": [],
+                     "name": "doc",
+                     "type": "ELEMENT_START_XTOKEN",
+                   },
+                   CharDataXToken {
+                     "text": "
+                          This is a test.
+                       ",
+                     "type": "CHARDATA_XTOKEN",
+                   },
+                   ElementEndXToken {
+                     "name": "doc",
+                     "type": "ELEMENT_END_XTOKEN",
+                   },
+                 ]
+               `);
             },
             done!,
          );
