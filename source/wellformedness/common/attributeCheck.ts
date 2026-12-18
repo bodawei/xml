@@ -1,7 +1,12 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, Collector, rangeStartOffset } from '@tiramisu-xml/basic';
-import { strOrBlank, SToken } from '@tiramisu-xml/basic';
+import {
+   ConformanceVersion,
+   Collector,
+   rangeStartOffset,
+   strOrBlank,
+   SToken,
+} from '@tiramisu-xml/basic';
 import { isTextPToken, pTokenArrayToString } from 'pToken';
 import { AttributePToken, LiteralValuePToken } from 'token';
 

@@ -1,7 +1,6 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, ProblemCollector } from '@tiramisu-xml/basic';
-import { toSToken, STokenSource } from '@tiramisu-xml/basic';
+import { ConformanceVersion, ProblemCollector, toSToken, STokenSource } from '@tiramisu-xml/basic';
 import { parseAttListDeclaration } from 'pToken';
 import { DeclarationStart } from 'token';
 import { describe, expect, it } from 'vitest';

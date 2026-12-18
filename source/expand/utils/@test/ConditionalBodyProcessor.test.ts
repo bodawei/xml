@@ -1,7 +1,6 @@
 /* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
-import { EntityId, Range } from '@tiramisu-xml/basic';
-import { STokenSource, strOrBlank, toSToken } from '@tiramisu-xml/basic';
+import { EntityId, Range, STokenSource, strOrBlank, toSToken } from '@tiramisu-xml/basic';
 import { ParseToken } from 'pToken';
 import { CommentPToken, ConditionalEndPToken, ConditionalStartPToken } from 'token';
 import { makeTextPToken } from 'token-test';

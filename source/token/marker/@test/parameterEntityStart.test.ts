@@ -1,7 +1,6 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion } from '@tiramisu-xml/basic';
-import { toSToken } from '@tiramisu-xml/basic';
+import { ConformanceVersion, toSToken } from '@tiramisu-xml/basic';
 import { ParameterEntityReferencePToken } from 'pToken';
 import { beforeEach, describe, expect, it } from 'vitest';
 

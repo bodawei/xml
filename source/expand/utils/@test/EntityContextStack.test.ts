@@ -1,8 +1,7 @@
 /* Copyright ® 2026 by 柏大衛. All rights reserved. */
 
-import { EntityId } from '@tiramisu-xml/basic';
+import { EntityId, toSToken } from '@tiramisu-xml/basic';
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
-import { toSToken } from '@tiramisu-xml/basic';
 import { GeneralEntityReferencePToken, ParameterEntityReferencePToken } from 'pToken';
 import { beforeEach, describe, expect, it } from 'vitest';
 

@@ -1,7 +1,6 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion } from '@tiramisu-xml/basic';
-import { toSToken } from '@tiramisu-xml/basic';
+import { ConformanceVersion, toSToken } from '@tiramisu-xml/basic';
 import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { describe, expect, it, vi } from 'vitest';
 

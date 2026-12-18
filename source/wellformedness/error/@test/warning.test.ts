@@ -1,7 +1,6 @@
 /* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
-import { WARNING_SEVERITY, PROBLEM, EntityId, Offset } from '@tiramisu-xml/basic';
-import { toSToken } from '@tiramisu-xml/basic';
+import { WARNING_SEVERITY, PROBLEM, EntityId, Offset, toSToken } from '@tiramisu-xml/basic';
 
 import { Warning } from '../warning';
 

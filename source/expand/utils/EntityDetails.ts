@@ -1,7 +1,6 @@
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 
-import { Problem } from '@tiramisu-xml/basic';
-import { strOrBlank, toSToken } from '@tiramisu-xml/basic';
+import { Problem, strOrBlank, toSToken } from '@tiramisu-xml/basic';
 import {
    GENERAL_ENTITY_DECLARATION_PTOKEN,
    ExternalIdP,

@@ -1,7 +1,6 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, EntityId, Offset, Range } from '@tiramisu-xml/basic';
-import { toSToken, SToken } from '@tiramisu-xml/basic';
+import { ConformanceVersion, EntityId, Offset, Range, toSToken, SToken } from '@tiramisu-xml/basic';
 import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { CommentPToken } from 'token';
 import { describe, expect, it, vi } from 'vitest';

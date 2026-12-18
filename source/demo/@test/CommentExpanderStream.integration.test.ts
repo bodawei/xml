@@ -1,7 +1,6 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { CONFORMANCE_VERSION, ENTITY_ID } from '@tiramisu-xml/basic';
-import { STokenSource } from '@tiramisu-xml/basic';
+import { CONFORMANCE_VERSION, ENTITY_ID, STokenSource } from '@tiramisu-xml/basic';
 import { gatherStreamResults } from '@tiramisu-xml/basic/test';
 import { PTokenStream } from 'node';
 import { XMLDECL_PTOKEN, ParseToken } from 'pToken';

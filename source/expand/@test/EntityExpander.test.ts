@@ -1,8 +1,6 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { Problem, PROBLEM } from '@tiramisu-xml/basic';
-import { toSToken, STokenSource } from '@tiramisu-xml/basic';
-import { EntityId } from '@tiramisu-xml/basic';
+import { Problem, PROBLEM, toSToken, STokenSource, EntityId } from '@tiramisu-xml/basic';
 import {
    ParseToken,
    NOTATION_DECLARATION_PTOKEN,

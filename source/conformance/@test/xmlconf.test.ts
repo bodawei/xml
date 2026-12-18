@@ -2,8 +2,7 @@
 
 import { Transform } from 'stream';
 
-import { ConformanceVersion, XmlEdition, XmlVersion } from '@tiramisu-xml/basic';
-import { STokenSource } from '@tiramisu-xml/basic';
+import { ConformanceVersion, XmlEdition, XmlVersion, STokenSource } from '@tiramisu-xml/basic';
 import { gatherStreamResults } from '@tiramisu-xml/basic/test';
 import { AttFixerStream, CheckWellFormed, PTokenStream } from 'node';
 import { ParseType, ParseToken } from 'pToken';

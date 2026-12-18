@@ -1,7 +1,6 @@
 /* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, EntityId, Problem } from '@tiramisu-xml/basic';
-import { STokenSource, toSToken } from '@tiramisu-xml/basic';
+import { ConformanceVersion, EntityId, Problem, STokenSource, toSToken } from '@tiramisu-xml/basic';
 import { ParameterEntityReferencePToken, TextPToken } from 'pToken';
 import { ConditionalStartPToken, resumeParseConditional } from 'token';
 import { makeParameterEntityDeclaration, makeParameterEntityReference } from 'token-test';
