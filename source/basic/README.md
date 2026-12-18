@@ -16,6 +16,8 @@ All Tokens (except STokens) carry a `type` property, whose value uniquely identi
 
 This is a simple type used to capture a version and edition of the XML standard. This is used by other modules to keep track of which version of the standard applies, so that each can process any XML text appropriately.
 
+XML 1.0 has five published editions and XML 1.1 has two. Each also has one more edition here, which stands for the errata that were gathered after its last edition but never published as a new one: edition 6 for XML 1.0 and edition 3 for XML 1.1. The `XmlVersionEdition` type pairs each version with only its own editions.
+
 ### EntityId token
 
 Captures the system and public identifiers of a particular XML entity. Like ConformanceVersion, this is used to help convey through the processing pipeline what entity is being processed. It is carried by every SToken, through its ranges, as well as appearing in the stream of PTokens.

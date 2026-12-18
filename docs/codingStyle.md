@@ -1,5 +1,6 @@
 ## Filenames
 * Filenames are camelCase
+* Directory names are singular: `type/`, not `types/`
 
 ## File structure
 * Comment at the top of each file in the form: `/* Copyright ® 2020 by 柏大衛. All rights reserved. */`

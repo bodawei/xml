@@ -2,7 +2,13 @@
 
 import { Transform } from 'stream';
 
-import { ConformanceVersion, XmlEdition, XmlVersion, STokenSource } from '@tiramisu-xml/basic';
+import {
+   ConformanceVersion,
+   XmlEdition,
+   XmlVersion,
+   XmlVersionEdition,
+   STokenSource,
+} from '@tiramisu-xml/basic';
 import { gatherStreamResults } from '@tiramisu-xml/basic/test';
 import { AttFixerStream, CheckWellFormed, PTokenStream } from 'node';
 import { ParseType, ParseToken } from 'pToken';
@@ -34,7 +40,10 @@ function setupWellFormedStream(
 } {
    const sTokenSource = new STokenSource();
    const pTokenStream = new PTokenStream(sTokenSource, {
-      confVer: ver && edition ? new ConformanceVersion(ver, edition) : undefined,
+      confVer:
+         ver && edition
+            ? new ConformanceVersion({ version: ver, edition } as XmlVersionEdition)
+            : undefined,
       parseType: ParseType.DOCUMENT,
    });
    const entityExpander = new TestExpanderStream(test, true);
