@@ -934,6 +934,8 @@ its future). Apply the stricter lint rules file by file.
 - `wellformedness/error/wellFormedError.ts` uses 116 fatal codes in 3000-3999, a range the code
   table in `basic/README.md` does not cover (also from the earlier, unfinished cleanup).
   Renumber them or document the range.
+- Decide how `EntityId` says "no identifier": a missing `systemId` becomes `''`, a missing
+  `publicId` stays `undefined`. 278 places construct one.
 - When the list covers every file, drop the override.
 
 ## P30: Widen `xToken`'s lint rules to match `basic`'s
