@@ -926,6 +926,14 @@ its future). Apply the stricter lint rules file by file.
 - Review the exports of `index.ts`. Used by no other module: `getSTokenStartOffset`,
   `isSToken`, `makeOffset`, `isRestrictedChar`, `ExtractorMap`, `ProblemConstructor`,
   `ProblemParam`.
+- Problem `source` values are mid-transition; `basic/README.md` describes where they are
+  heading (upper case: `WELLFORMED`, `SYNTAX`). `wellformedness` still sets `'wellformed'`.
+- Decide the `source` value for validity problems: `valid`'s `Error` and `Warning` use
+  `'VALID'`, and its `ValidityError` (not yet used outside its test) uses
+  `'VALIDITY_CONSTRAINT'`.
+- `wellformedness/error/wellFormedError.ts` uses 116 fatal codes in 3000-3999, a range the code
+  table in `basic/README.md` does not cover (also from the earlier, unfinished cleanup).
+  Renumber them or document the range.
 - When the list covers every file, drop the override.
 
 ## P30: Widen `xToken`'s lint rules to match `basic`'s

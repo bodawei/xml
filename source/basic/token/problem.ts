@@ -6,7 +6,7 @@ import { Offset } from '../util/offset';
 import { ProblemCodes } from '../util/problemCodes';
 
 const ERROR_SEVERITY = 'ERROR_SEVERITY';
-const FATAL_ERROR_SEVERITY = 'FATAL_ERROR_SSEVERITY';
+const FATAL_ERROR_SEVERITY = 'FATAL_ERROR_SEVERITY';
 const WARNING_SEVERITY = 'WARNING_SEVERITY';
 const PROBLEM = 'PROBLEM';
 
