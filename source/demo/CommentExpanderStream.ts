@@ -2,7 +2,7 @@
 
 import { Transform } from 'stream';
 
-import { SToken } from 'basic';
+import { SToken } from '@tiramisu-xml/basic';
 import { ParseToken } from 'pToken';
 import { COMMENT_PTOKEN, CommentPToken } from 'token';
 

@@ -85,6 +85,12 @@ module.exports = {
       parser: 'swc',
       tsConfig: { fileName: 'tsconfig.json' },
       tsPreCompilationDeps: true,
+      // Resolve workspace packages through their `exports`, as Node and tsc do, so that a
+      // subpath such as `@tiramisu-xml/basic/test` resolves and a deep import does not.
+      enhancedResolveOptions: {
+         exportsFields: ['exports'],
+         conditionNames: ['import', 'require', 'node', 'default'],
+      },
       doNotFollow: { path: 'node_modules' },
       // Unfinished rewrite (ROADMAP P1); tsconfig.json excludes it too.
       exclude: { path: '^source/basic/extractor/[^/]+New\\.ts$' },

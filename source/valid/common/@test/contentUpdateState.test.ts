@@ -1,6 +1,6 @@
 /* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, toSToken } from 'basic';
+import { ConformanceVersion, toSToken } from '@tiramisu-xml/basic';
 import { ContentModelP, ElementDeclarationPToken, ParseToken } from 'pToken';
 import {
    makeAttListDeclaration,

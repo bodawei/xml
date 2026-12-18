@@ -1,6 +1,6 @@
 /* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
-import { STokenSource, strOrBlank } from 'basic';
+import { STokenSource, strOrBlank } from '@tiramisu-xml/basic';
 import { ParameterEntityReferencePToken, TextPToken } from 'pToken';
 import { ConditionalStartPToken, resumeParseConditional } from 'token';
 

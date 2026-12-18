@@ -1,6 +1,6 @@
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 
-import { strOrBlank, toSToken, SToken } from 'basic';
+import { strOrBlank, toSToken, SToken } from '@tiramisu-xml/basic';
 import {
    ATTLIST_DECLARATION_PTOKEN,
    CHARREF_PTOKEN,

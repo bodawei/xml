@@ -4,8 +4,8 @@ import fs from 'fs';
 import { resolve } from 'path';
 import { Transform } from 'stream';
 
-import { EntityId, Problem } from 'basic';
-import { STokenSource } from 'basic';
+import { EntityId, Problem } from '@tiramisu-xml/basic';
+import { STokenSource } from '@tiramisu-xml/basic';
 import { EntityExpander, resolveEntityId as defaultResolveEntityId } from 'expand';
 import { ParseType } from 'pToken';
 import { AttributeValuePToken, EntityValuePToken, PToken } from 'token';

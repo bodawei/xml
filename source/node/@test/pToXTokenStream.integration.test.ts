@@ -1,6 +1,6 @@
 /* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
-import { STokenSource } from 'basic';
+import { STokenSource } from '@tiramisu-xml/basic';
 import { describe, expect, it } from 'vitest';
 
 import { PTokenStream } from '../pTokenStream';

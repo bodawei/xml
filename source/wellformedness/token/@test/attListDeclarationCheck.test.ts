@@ -1,8 +1,8 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, Range, EntityId } from 'basic';
-import { SToken, toSToken } from 'basic';
-import { ParamCollector } from 'basic-test';
+import { ConformanceVersion, Range, EntityId } from '@tiramisu-xml/basic';
+import { SToken, toSToken } from '@tiramisu-xml/basic';
+import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { AttListDeclarationPToken } from 'pToken';
 import { WordListPToken, WordListType } from 'token';
 import { describe, expect, it, vi, type MockedFunction } from 'vitest';

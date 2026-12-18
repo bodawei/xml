@@ -2,7 +2,7 @@
 
 import { Readable } from 'stream';
 
-import { offsetsAreEqual } from 'basic';
+import { offsetsAreEqual } from '@tiramisu-xml/basic';
 import { PToken } from 'token';
 
 function gatherStream(

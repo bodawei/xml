@@ -1,6 +1,6 @@
 /* Copyright ® 2018-2020 by 柏大衛. All rights reserved. */
 
-import { SToken, strOrBlank } from 'basic';
+import { SToken, strOrBlank } from '@tiramisu-xml/basic';
 import { AttListDeclarationPToken } from 'pToken';
 
 import { LiteralValueX, makeLiteralValueX } from '../common/literalValueX';

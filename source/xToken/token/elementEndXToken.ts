@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2021 by 柏大衛. All rights reserved. */
 
-import { strOrBlank } from 'basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
 import { ElementEndPToken } from 'token';
 
 const ELEMENT_END_XTOKEN = 'ELEMENT_END_XTOKEN';

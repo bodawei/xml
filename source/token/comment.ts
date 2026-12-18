@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2019 by 柏大衛. All rights reserved. */
 
-import { SToken, STokenSource } from 'basic';
+import { SToken, STokenSource } from '@tiramisu-xml/basic';
 
 const COMMENT_PTOKEN = 'COMMENT_PTOKEN';
 

@@ -1,6 +1,6 @@
 /* Copyright ® 2016-2020 by 柏大衛. All rights reserved. */
 
-import { EntityId, ENTITY_ID } from 'basic';
+import { EntityId, ENTITY_ID } from '@tiramisu-xml/basic';
 
 import { OpaqueEntityLoc } from '../types';
 

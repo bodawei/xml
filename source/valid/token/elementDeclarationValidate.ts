@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2020 by 柏大衛. All rights reserved. */
 
-import { Collector, ConformanceVersion, isSpace, strOrBlank } from 'basic';
+import { Collector, ConformanceVersion, isSpace, strOrBlank } from '@tiramisu-xml/basic';
 import {
    PARAMETER_ENTITY_REFERENCE_PTOKEN,
    TEXT_PTOKEN,

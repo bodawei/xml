@@ -1,5 +1,5 @@
-import { strOrBlank } from 'basic';
-import { EntityId } from 'basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
+import { EntityId } from '@tiramisu-xml/basic';
 import {
    GENERAL_ENTITY_REFERENCE_PTOKEN,
    GeneralEntityReferencePToken,

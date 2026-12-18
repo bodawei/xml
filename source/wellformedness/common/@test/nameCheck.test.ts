@@ -1,15 +1,15 @@
 /* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion } from 'basic';
-import { toSToken } from 'basic';
-import { ParamCollector } from 'basic-test';
+import { ConformanceVersion } from '@tiramisu-xml/basic';
+import { toSToken } from '@tiramisu-xml/basic';
+import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { describe, expect, it, vi } from 'vitest';
 
 import { wellFormedErrorCodes } from '../../error/wellFormedError';
 import { nameCheck } from '../nameCheck';
 
-vi.mock('basic', async () => {
-   const realBasic = (await vi.importActual('basic')) as Record<string, unknown>;
+vi.mock('@tiramisu-xml/basic', async () => {
+   const realBasic = (await vi.importActual('@tiramisu-xml/basic')) as Record<string, unknown>;
    return {
       ...realBasic,
       isName: (name: string, version: number, edition: number) => {

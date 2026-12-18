@@ -1,6 +1,6 @@
 /* Copyright ® 2018-2021 by 柏大衛. All rights reserved. */
 
-import { SToken, strOrBlank } from 'basic';
+import { SToken, strOrBlank } from '@tiramisu-xml/basic';
 import { ContentModelP, ContentNameP, isContentModelP } from 'pToken';
 
 import { MutableCmState, MutableCmGraph } from './cmGraphTypes';

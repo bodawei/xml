@@ -1,6 +1,6 @@
 /* Copyright ® 2018-202 by 柏大衛. All rights reserved. */
 
-import { SToken, STokenSource } from 'basic';
+import { SToken, STokenSource } from '@tiramisu-xml/basic';
 
 const PARAMETER_ENTITY_REFERENCE_PTOKEN = 'PARAMETER_ENTITY_REFERENCE_PTOKEN';
 

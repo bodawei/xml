@@ -7,7 +7,7 @@
 // THING_NO_(whatever) = "Missing WHATEVER in a THING"
 // THING_XTRA_... = " ..."
 
-import { ProblemCodes } from 'basic';
+import { ProblemCodes } from '@tiramisu-xml/basic';
 
 const warningCodes = new ProblemCodes({
    ELEMENT_CHILD_UNDECLARED: {

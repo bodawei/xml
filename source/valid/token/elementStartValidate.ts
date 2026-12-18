@@ -1,7 +1,7 @@
 /* Copyright ® 2017-2021 by 柏大衛. All rights reserved. */
 
+import { Collector, isName, isNmToken, SToken, strOrBlank } from '@tiramisu-xml/basic';
 import { isAugmentedAttribute } from 'attFixer';
-import { Collector, isName, isNmToken, SToken, strOrBlank } from 'basic';
 import { AttDefinitionP, pTokenArrayToString } from 'pToken';
 import { ElementStartPToken, ElementEmptyPToken, GENERAL_ENTITY_START_PTOKEN } from 'token';
 

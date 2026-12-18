@@ -1,6 +1,6 @@
 /* Copyright ® 2016-2021 by 柏大衛. All rights reserved. */
 
-import { strOrBlank } from 'basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
 import { AttributePToken } from 'token';
 
 import { LiteralValueX, cloneLiteralValueX, makeLiteralValueX } from './literalValueX';

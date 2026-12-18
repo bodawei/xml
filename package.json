@@ -44,6 +44,7 @@
       "vitest": "5.1.0"
    },
    "dependencies": {
+      "@tiramisu-xml/basic": "workspace:*",
       "@tiramisu-xml/xtoken": "workspace:*",
       "bcp47-validate": "1.0.0"
    }

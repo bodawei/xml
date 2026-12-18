@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2021 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, Collector, Offset, rangeEndOffset } from 'basic';
+import { ConformanceVersion, Collector, Offset, rangeEndOffset } from '@tiramisu-xml/basic';
 import { CommentPToken } from 'token';
 
 import { charCheck } from '../common/charCheck';

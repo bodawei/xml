@@ -1,5 +1,5 @@
-import { EntityId, ConformanceVersion, Problem } from 'basic';
-import { STokenSource } from 'basic';
+import { EntityId, ConformanceVersion, Problem } from '@tiramisu-xml/basic';
+import { STokenSource } from '@tiramisu-xml/basic';
 import { ParseType, ParseToken } from 'pToken';
 import { AttributeValuePToken, EntityValuePToken } from 'token';
 

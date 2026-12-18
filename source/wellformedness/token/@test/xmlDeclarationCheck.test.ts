@@ -1,8 +1,8 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion } from 'basic';
-import { SToken, toSToken } from 'basic';
-import { ParamCollector } from 'basic-test';
+import { ConformanceVersion } from '@tiramisu-xml/basic';
+import { SToken, toSToken } from '@tiramisu-xml/basic';
+import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { XmlDeclarationPToken, InstructionStart } from 'pToken';
 import { describe, expect, it, vi } from 'vitest';
 

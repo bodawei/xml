@@ -1,6 +1,6 @@
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 
-import { PROBLEM, Problem, WARNING_SEVERITY } from 'basic';
+import { PROBLEM, Problem, WARNING_SEVERITY } from '@tiramisu-xml/basic';
 import { PToken } from 'token';
 import { expect } from 'vitest';
 

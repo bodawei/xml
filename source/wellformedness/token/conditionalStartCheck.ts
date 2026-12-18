@@ -1,5 +1,5 @@
-import { Collector } from 'basic';
-import { strOrBlank } from 'basic';
+import { Collector } from '@tiramisu-xml/basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
 import { ConditionalStartPToken } from 'token';
 
 import { wellFormedErrorCodes } from '../error/wellFormedError';

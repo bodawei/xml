@@ -1,7 +1,7 @@
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 
-import { ENTITY_ID, ConformanceVersion, EntityId, Problem } from 'basic';
-import { toSToken, STokenSource } from 'basic';
+import { ENTITY_ID, ConformanceVersion, EntityId, Problem } from '@tiramisu-xml/basic';
+import { toSToken, STokenSource } from '@tiramisu-xml/basic';
 import {
    GeneralEntityDeclarationPToken,
    GeneralEntityReferencePToken,

@@ -2,9 +2,9 @@
 
 import { Transform } from 'stream';
 
-import { ConformanceVersion, XmlEdition, XmlVersion } from 'basic';
-import { SToken, STokenSource } from 'basic';
-import { gatherStreamResults } from 'basic-test';
+import { ConformanceVersion, XmlEdition, XmlVersion } from '@tiramisu-xml/basic';
+import { SToken, STokenSource } from '@tiramisu-xml/basic';
+import { gatherStreamResults } from '@tiramisu-xml/basic/test';
 import { ParseType, ParseToken } from 'pToken';
 import { describe, expect, it } from 'vitest';
 

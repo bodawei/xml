@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2021 by 柏大衛. All rights reserved. */
 
-import { Collector, strOrBlank } from 'basic';
+import { Collector, strOrBlank } from '@tiramisu-xml/basic';
 import { ParameterEntityReferencePToken } from 'pToken';
 
 import { ValidityState } from '../common/validityState';

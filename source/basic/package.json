@@ -1,0 +1,19 @@
+{
+   "name": "@tiramisu-xml/basic",
+   "version": "0.0.0",
+   "description": "Offsets, ranges, STokens, problems and other foundations shared by every module",
+   "author": "柏大衛",
+   "license": "UNLICENCED",
+   "private": true,
+   "exports": {
+      ".": "./index.ts",
+      "./test": "./@test/helper/index.ts"
+   },
+   "scripts": {
+      "test": "vitest run --root ../.. --coverage=false source/basic/",
+      "test:watch": "vitest --root ../.. --coverage=false source/basic/"
+   },
+   "devDependencies": {
+      "vitest": "5.1.0"
+   }
+}

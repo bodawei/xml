@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2019 by 柏大衛. All rights reserved. */
 
-import { Problem } from 'basic';
+import { Problem } from '@tiramisu-xml/basic';
 
 import declaration, { DeclarationPToken } from './bridge/baseDeclaration';
 import { CdataPToken } from './cdata';

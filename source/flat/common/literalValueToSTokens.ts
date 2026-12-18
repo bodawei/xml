@@ -1,6 +1,6 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { SToken } from 'basic';
+import { SToken } from '@tiramisu-xml/basic';
 import {
    GENERAL_ENTITY_REFERENCE_PTOKEN,
    PARAMETER_ENTITY_REFERENCE_PTOKEN,

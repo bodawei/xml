@@ -1,7 +1,7 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { Range, EntityId } from 'basic';
-import { SToken } from 'basic';
+import { Range, EntityId } from '@tiramisu-xml/basic';
+import { SToken } from '@tiramisu-xml/basic';
 import { TextPToken } from 'pToken';
 import { MockSTokenSource } from 'pToken-test';
 import { describe, expect, it, vi } from 'vitest';

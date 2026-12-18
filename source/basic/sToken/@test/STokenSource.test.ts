@@ -1,6 +1,5 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { Range, EntityId, CONFORMANCE_VERSION } from 'basic';
 import { vi, type Mock } from 'vitest';
 
 import {
@@ -13,6 +12,9 @@ import {
    PSEUDO_SPACE,
    PSEUDO_SYSTEMID,
 } from '../../extractor';
+import { CONFORMANCE_VERSION } from '../../token/conformanceVersion';
+import { EntityId } from '../../token/entityId';
+import { Range } from '../../util/range';
 import { SToken } from '../sToken';
 import { STokenSource } from '../STokenSource';
 

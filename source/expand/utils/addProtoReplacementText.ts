@@ -1,6 +1,6 @@
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 
-import { Problem } from 'basic';
+import { Problem } from '@tiramisu-xml/basic';
 import { GeneralEntityReferencePToken, ParameterEntityReferencePToken } from 'pToken';
 import { PARAMETER_ENTITY_DECLARATION_PTOKEN, externalIdToEntityId } from 'pToken';
 import { ElidedEntityDeclarationPToken, EntityValuePToken } from 'token';

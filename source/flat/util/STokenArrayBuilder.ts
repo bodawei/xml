@@ -1,4 +1,4 @@
-import { SToken } from 'basic';
+import { SToken } from '@tiramisu-xml/basic';
 
 class STokenArrayBuilder {
    public sTokenArray: Array<SToken> = [];

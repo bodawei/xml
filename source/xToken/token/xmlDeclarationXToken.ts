@@ -1,6 +1,6 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { strOrBlank } from 'basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
 import { XmlDeclarationPToken } from 'pToken';
 
 const XMLDECL_XTOKEN = 'XMLDECL_XTOKEN';

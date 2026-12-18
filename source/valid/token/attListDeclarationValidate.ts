@@ -1,6 +1,6 @@
 /* Copyright ® 2021 by 柏大衛. All rights reserved. */
 
-import { SPACE_REGEX, Collector, isName, isNmToken, strOrBlank } from 'basic';
+import { SPACE_REGEX, Collector, isName, isNmToken, strOrBlank } from '@tiramisu-xml/basic';
 import { AttListDeclarationPToken, AttDefinitionP, pTokenArrayToString } from 'pToken';
 import { GENERAL_ENTITY_START_PTOKEN, getFirstSToken, WordListEntryPToken } from 'token';
 

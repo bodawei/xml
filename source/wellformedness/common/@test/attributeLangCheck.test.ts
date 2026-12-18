@@ -1,8 +1,8 @@
 /* Copyright ® 2018-2021 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion } from 'basic';
-import { toSToken } from 'basic';
-import { ParamCollector } from 'basic-test';
+import { ConformanceVersion } from '@tiramisu-xml/basic';
+import { toSToken } from '@tiramisu-xml/basic';
+import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { GeneralEntityReferencePToken, TextPToken } from 'pToken';
 import { GeneralEntityEndPToken, GeneralEntityStartPToken } from 'token';
 

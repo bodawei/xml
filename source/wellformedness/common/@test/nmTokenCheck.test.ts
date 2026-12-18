@@ -1,15 +1,15 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion } from 'basic';
-import { toSToken } from 'basic';
-import { ParamCollector } from 'basic-test';
+import { ConformanceVersion } from '@tiramisu-xml/basic';
+import { toSToken } from '@tiramisu-xml/basic';
+import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { describe, expect, it, vi } from 'vitest';
 
 import { wellFormedErrorCodes } from '../../error/wellFormedError';
 import { nmTokenCheck } from '../nmTokenCheck';
 
-vi.mock('basic', async () => {
-   const realBasic = (await vi.importActual('basic')) as Record<string, unknown>;
+vi.mock('@tiramisu-xml/basic', async () => {
+   const realBasic = (await vi.importActual('@tiramisu-xml/basic')) as Record<string, unknown>;
    return {
       ...realBasic,
       isNmToken: (nmToken: string, version: number, edition: number) => {

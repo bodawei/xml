@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2021 by 柏大衛. All rights reserved. */
 
-import { Collector } from 'basic';
+import { Collector } from '@tiramisu-xml/basic';
 import { ElementEndPToken } from 'token';
 
 import { ElDeclType, ElementContext, ValidityState } from '../common/validityState';

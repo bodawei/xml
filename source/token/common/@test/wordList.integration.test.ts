@@ -1,6 +1,6 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { toSToken, STokenSource } from 'basic';
+import { toSToken, STokenSource } from '@tiramisu-xml/basic';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { parseWordList, WordListType, WordListPToken } from '../wordList';

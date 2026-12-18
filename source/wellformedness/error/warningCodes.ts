@@ -1,6 +1,6 @@
 /* Copyright ® 2021 by 柏大衛. All rights reserved. */
 
-import { ProblemCodes } from 'basic';
+import { ProblemCodes } from '@tiramisu-xml/basic';
 
 const Warnings = {
    ELEMENT_EMPTY_WITH_NONEMPTY_DECL: {

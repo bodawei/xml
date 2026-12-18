@@ -1,5 +1,5 @@
-import { toSToken } from 'basic';
-import { ParamCollector } from 'basic-test';
+import { toSToken } from '@tiramisu-xml/basic';
+import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { ConditionalStartPToken } from 'token';
 
 import { wellFormedErrorCodes } from '../../error/wellFormedError';

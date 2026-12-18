@@ -1,6 +1,6 @@
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, ProblemCollector, toSToken } from 'basic';
+import { ConformanceVersion, ProblemCollector, toSToken } from '@tiramisu-xml/basic';
 import { ConditionalEndPToken, ConditionalStartPToken, ElidedEntityDeclarationPToken } from 'token';
 import {
    makeAttListDeclaration,

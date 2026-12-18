@@ -1,6 +1,6 @@
 /* Copyright ® 2021 by 柏大衛. All rights reserved. */
 
-import { Collector, strOrBlank } from 'basic';
+import { Collector, strOrBlank } from '@tiramisu-xml/basic';
 import { CHARREF_PTOKEN, ParseToken, PROCESSING_INSTRUCTION_PTOKEN, TEXTDECL_PTOKEN } from 'pToken';
 import {
    ELEMENT_START_PTOKEN,

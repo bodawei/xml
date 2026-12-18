@@ -1,6 +1,6 @@
 /* Copyright ® 2016-2020 by 柏大衛. All rights reserved. */
 
-import { combineSTokens, SToken, STokenSource, strOrBlank } from 'basic';
+import { combineSTokens, SToken, STokenSource, strOrBlank } from '@tiramisu-xml/basic';
 
 import { DeclarationStart } from '../../token/bridge/declaration';
 import literal from '../../token/common/literal';

@@ -1,6 +1,6 @@
 /* Copyright ® 2026 by 柏大衛. All rights reserved. */
 
-import { makeProblemMatcher } from 'basic-test';
+import { makeProblemMatcher } from '@tiramisu-xml/basic/test';
 import { expect } from 'vitest';
 
 import { errorCodes } from '../../error/errorCodes';

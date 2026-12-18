@@ -1,5 +1,5 @@
-import { Problem } from 'basic';
-import { strOrBlank } from 'basic';
+import { Problem } from '@tiramisu-xml/basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
 import { PARAMETER_ENTITY_REFERENCE_PTOKEN, ParameterEntityReferencePToken } from 'pToken';
 import {
    ElidedEntityDeclarationPToken,

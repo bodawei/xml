@@ -1,6 +1,6 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { STokenSource } from 'basic';
+import { STokenSource } from '@tiramisu-xml/basic';
 import { parseContentModel } from 'pToken';
 import { describe, expect, it } from 'vitest';
 

@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2020 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, Collector } from 'basic';
+import { ConformanceVersion, Collector } from '@tiramisu-xml/basic';
 import { ElementEmptyPToken, ElementStartPToken } from 'token';
 
 import { attributeCheck } from '../common/attributeCheck';

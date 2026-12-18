@@ -1,8 +1,9 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { EntityId, Range } from 'basic';
 import { describe, it, expect } from 'vitest';
 
+import { EntityId } from '../../token/entityId';
+import { Range } from '../../util/range';
 import { Extractor } from '../Extractor';
 import { DONE_SEGMENT, PseudoSpace, Segment } from '../Segment';
 import { SpaceExtractor } from '../SpaceExtractor';

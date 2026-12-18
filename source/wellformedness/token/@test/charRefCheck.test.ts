@@ -1,8 +1,8 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, extractSurrogatePair, isChar } from 'basic';
-import { toSToken } from 'basic';
-import { ParamCollector } from 'basic-test';
+import { ConformanceVersion, extractSurrogatePair, isChar } from '@tiramisu-xml/basic';
+import { toSToken } from '@tiramisu-xml/basic';
+import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { CharRefPToken } from 'pToken';
 import { makeCharRef } from 'token-test';
 import { vi, type Mock } from 'vitest';
@@ -10,8 +10,8 @@ import { vi, type Mock } from 'vitest';
 import { wellFormedErrorCodes } from '../../error/wellFormedError';
 import { charRefCheck } from '../charRefCheck';
 
-vi.mock('basic', async () => {
-   const basicOriginal = (await vi.importActual('basic')) as Record<string, unknown>;
+vi.mock('@tiramisu-xml/basic', async () => {
+   const basicOriginal = (await vi.importActual('@tiramisu-xml/basic')) as Record<string, unknown>;
 
    return {
       ...basicOriginal,

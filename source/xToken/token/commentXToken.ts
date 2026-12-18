@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2021 by 柏大衛. All rights reserved. */
 
-import { strOrBlank } from 'basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
 import { CommentPToken } from 'token';
 
 const COMMENT_XTOKEN = 'COMMENT_XTOKEN';

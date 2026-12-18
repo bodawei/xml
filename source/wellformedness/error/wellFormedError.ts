@@ -1,6 +1,6 @@
 /* Copyright ® 2021 by 柏大衛. All rights reserved. */
 
-import { ProblemPosition, Problem, FATAL_ERROR_SEVERITY, ProblemCodes } from 'basic';
+import { ProblemPosition, Problem, FATAL_ERROR_SEVERITY, ProblemCodes } from '@tiramisu-xml/basic';
 
 const wellFormedErrorCodes = new ProblemCodes({
    NOUN_TEXTDECL: {

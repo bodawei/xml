@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { ParamCollector } from 'basic-test';
+import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { makeParameterEntityDeclaration, makeParameterEntityReference } from 'token-test';
 import { describe, expect, it } from 'vitest';
 

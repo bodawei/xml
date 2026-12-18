@@ -21,7 +21,8 @@ README goals and the current code; edit, reorder, or replace them as priorities 
 | P4  | done   | Kill Jasmine; move its specs to Vitest.                                                 |
 | P14 | done   | Make `xToken` lint-perfect on as near to the stock oxlint settings as possible          |
 | P12 | done   | Switch to one of the mono repo systems so we can lock down cross "package" dependencies |
-| P17 | next   | Make `basic` a workspace package                                                        |
+| P17 | done   | Make `basic` a workspace package                                                        |
+| P29 | next   | Polish and reorganize `basic`                                                           |
 | P13 | idea   | Clarify/fix the impossible to "fix" core of the parsing loop                            |
 | P15 | idea   | Make the suite safe for shared-worker (`isolate: false`) runs                           |
 | P16 | idea   | Evaluate Nx on top of the pnpm workspace (`affected`, caching)                          |
@@ -797,6 +798,23 @@ Imports no other module, so it goes first. Declare it in `source/xToken/package.
 is also the first module with a test helper (`basic-test`), so decide here how helpers are
 shared: alias-only for tests, or a test-helper subpath in `exports`. Baseline violations: 13.
 
+**Current state** (2026-12-18): done. `source/basic` is `@tiramisu-xml/basic`, declared by the
+root package and by `xToken`; the `basic` and `basic-test` aliases are gone and 476 importers
+use the package name.
+
+- Test helpers: a `./test` subpath in `exports` (`@tiramisu-xml/basic/test`), so they resolve
+  the same way as the package itself; `test-helpers-only-from-tests` still keeps them out of
+  non-test code. P18 and later follow the same pattern.
+- The 13 baseline violations were `basic` files importing `basic`'s own `index.ts`; they now
+  import the defining files directly (tests too, since the alias is gone).
+- dependency-cruiser now resolves through `exports` (`enhancedResolveOptions`), so the subpath
+  resolves and a deep import such as `@tiramisu-xml/basic/util/range` is reported as
+  unresolvable. The baseline is down from 168 to 155.
+- Verified: 324 spec files / 10118 tests pass, coverage unchanged (98.09 / 98.31 / 98.46 /
+  98.08); `check:types`, `check:deps`, `lint:ci` and xToken's `lint` / `format:check` clean;
+  oxlint findings on the touched files identical to `main`; `build:flat` and `build:xmlconf`
+  run (only the known stale `xmlconf.json` difference).
+
 ## P18: Make `token` a workspace package
 
 Imports `basic` and `pToken`; `pToken` imports it back, so plan this together with P19. Its
@@ -850,3 +868,35 @@ so decide what, if anything, it exports. Baseline violations: none.
 
 Only tests import other modules, and it has no `index.ts`. Decide first whether it should
 be a package at all. Baseline violations: 2.
+
+## P29: Polish and reorganize `basic`
+
+### Goal
+
+Bring `basic` up to the standard of `xToken`: clean, consistently named and arranged code
+that could be shipped, with a public surface (its `index.ts`) that contains only what other
+modules should use.
+
+Decided (2026-12-18): polish `basic` in place, after P17 has made it a package, rather than
+building a new package (for example `foundation`) and migrating approved code into it. The
+package boundary lets the internals be rearranged without touching the importers, and
+keeps the import rewrite of P17 a mechanical change on its own. A side-by-side package is
+worth it only where the new API cannot be shared with the old callers.
+
+### Done when
+
+`basic` is formatting- and lint-clean under its own near-stock `.oxlintrc.json` and
+`.oxfmtrc.json` (as `xToken` is), its tests follow the one-`expect`, setup / work / expect
+rules, and its `README.md` describes what it holds.
+
+### Current state
+
+Not started. Depends on P17.
+
+### Next actions
+
+- Decide whether to rename the package (for example to `@tiramisu-xml/foundation`).
+- Give `basic` its own oxlint and oxfmt configs, with an override that lists the files
+  polished so far, so the stricter rules grow file by file.
+- Decide what to do with the unfinished extractor rewrite (`extractor/*New.ts`, P1).
+- Review the exports of `index.ts` and drop what only `basic` itself uses.

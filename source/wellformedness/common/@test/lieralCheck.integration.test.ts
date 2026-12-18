@@ -1,7 +1,7 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, ProblemCollector } from 'basic';
-import { toSToken, STokenSource } from 'basic';
+import { ConformanceVersion, ProblemCollector } from '@tiramisu-xml/basic';
+import { toSToken, STokenSource } from '@tiramisu-xml/basic';
 import { parseLiteral, LiteralPToken } from 'token';
 
 import { WellFormedError, wellFormedErrorCodes } from '../../error/wellFormedError';

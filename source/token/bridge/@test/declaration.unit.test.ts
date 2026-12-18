@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { SToken, toSToken } from 'basic';
+import { SToken, toSToken } from '@tiramisu-xml/basic';
 import { MockSTokenSource } from 'pToken-test';
 import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 

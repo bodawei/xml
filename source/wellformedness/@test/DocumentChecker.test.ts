@@ -1,7 +1,7 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { ProblemCollector, ConformanceVersion, EntityId } from 'basic';
-import { toSToken } from 'basic';
+import { ProblemCollector, ConformanceVersion, EntityId } from '@tiramisu-xml/basic';
+import { toSToken } from '@tiramisu-xml/basic';
 import {
    ParseToken,
    ProcessingInstructionPToken,

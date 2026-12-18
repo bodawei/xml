@@ -1,6 +1,6 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { SToken } from 'basic';
+import { SToken } from '@tiramisu-xml/basic';
 import { EntityValuePToken } from 'token';
 
 import { DeclarationStart } from '../../token/bridge/declaration';
