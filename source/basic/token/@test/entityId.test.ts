@@ -4,38 +4,26 @@ import { describe, expect, it } from 'vitest';
 
 import { ENTITY_ID, EntityId } from '../entityId';
 
-describe('EntityId', () => {
-   it('exports a ENTITY_ID constant', () => {
-      expect(ENTITY_ID).toEqual('ENTITY_ID');
+describe('entityId (unit)', () => {
+   it('exports the ENTITY_ID token type', () => {
+      expect(ENTITY_ID).toBe('ENTITY_ID');
    });
 
-   it('exports a EntityId type', () => {
-      const token: EntityId = {
-         publicId: '- foo -',
-         systemId: './index.xml',
-         type: ENTITY_ID,
-      };
+   it('takes a system and a public identifier', () => {
+      const entityId = new EntityId('foo.xml', '-//FOO//EN');
 
-      // This is a lame test.  The core of it really is that
-      // we can use the type declaration above without is causing problems.
-      expect(token).toEqual(
-         expect.objectContaining({
-            publicId: '- foo -',
-            systemId: './index.xml',
-            type: 'ENTITY_ID',
-         }),
-      );
+      expect(entityId).toEqual({ publicId: '-//FOO//EN', systemId: 'foo.xml', type: ENTITY_ID });
    });
 
-   it('provides a constructor for an EntityId', () => {
-      const token = new EntityId('foo', 'bar');
+   it('takes only a system identifier', () => {
+      const entityId = new EntityId('foo.xml');
 
-      expect(token).toEqual(
-         expect.objectContaining({
-            publicId: 'bar',
-            systemId: 'foo',
-            type: 'ENTITY_ID',
-         }),
-      );
+      expect(entityId).toEqual({ publicId: undefined, systemId: 'foo.xml', type: ENTITY_ID });
+   });
+
+   it('defaults the system identifier to an empty string', () => {
+      const entityId = new EntityId();
+
+      expect(entityId).toEqual({ publicId: undefined, systemId: '', type: ENTITY_ID });
    });
 });

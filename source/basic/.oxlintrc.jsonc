@@ -53,6 +53,8 @@
             // polished files go here
             "token/@test/conformanceVersion.test.ts",
             "token/conformanceVersion.ts",
+            "token/@test/entityId.test.ts",
+            "token/entityId.ts",
             "type/version.ts",
          ],
          "rules": {
