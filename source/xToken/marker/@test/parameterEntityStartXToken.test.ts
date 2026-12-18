@@ -18,6 +18,7 @@ describe('ParameterEntityStartXToken (unit)', () => {
             open: toSToken('%'),
          }),
       );
+
       const token = new ParameterEntityStartXToken(pToken);
 
       expect(token).toEqual({
@@ -31,6 +32,11 @@ describe('ParameterEntityStartXToken (unit)', () => {
       const token = new ParameterEntityStartXToken('foo');
 
       expect(token.name).toEqual('foo');
+   });
+
+   it('has no pToken when constructed with just a name', () => {
+      const token = new ParameterEntityStartXToken('foo');
+
       expect(token.pToken).toBeUndefined();
    });
 });

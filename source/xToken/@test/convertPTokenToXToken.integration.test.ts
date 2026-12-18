@@ -68,8 +68,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeAttListDeclaration();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as AttListDeclarationXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          AttListDeclarationXToken {
            "attDefs": [
@@ -118,8 +118,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeCdata();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as CdataXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          CdataXToken {
            "text": "test text",
@@ -132,8 +132,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeCharData();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as CharDataXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          CharDataXToken {
            "text": "test text",
@@ -146,8 +146,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeCharRef();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as CharRefXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          CharRefXToken {
            "char": "D",
@@ -160,8 +160,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeComment();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as CommentXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          CommentXToken {
            "text": "commentText",
@@ -174,8 +174,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeConditionalClose();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as ConditionalEndXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          ConditionalEndXToken {
            "type": "CONDITIONAL_SECTION_END_XTOKEN",
@@ -187,8 +187,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeConditionalStart();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as ConditionalStartXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          ConditionalStartXToken {
            "type": "CONDITIONAL_SECTION_START_XTOKEN",
@@ -200,8 +200,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeDocTypeEnd();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as DocTypeEndXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          DocTypeEndXToken {
            "type": "DOCTYPE_END_XTOKEN",
@@ -213,8 +213,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeDocTypeStart();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as DocTypeStartXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          DocTypeStartXToken {
            "externalId": undefined,
@@ -228,8 +228,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeElementDeclarationWithContentModel();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as ElementDeclarationXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          ElementDeclarationXToken {
            "contentModel": ContentModelX {
@@ -267,8 +267,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeElementEmpty();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as ElementEmptyXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          ElementEmptyXToken {
            "attributes": [],
@@ -282,8 +282,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeElementEnd();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as ElementEndXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          ElementEndXToken {
            "name": "elStart",
@@ -296,8 +296,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeElementStartWithAttrValueFromString('attr');
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as ElementStartXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          ElementStartXToken {
            "attributes": [
@@ -329,8 +329,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeGeneralEntityDeclarationWithExternalId();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as GeneralEntityDeclarationXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          GeneralEntityDeclarationXToken {
            "externalId": ExternalIdX {
@@ -349,8 +349,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeGeneralEntityEnd();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as GeneralEntityEndXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          GeneralEntityEndXToken {
            "name": "testRef",
@@ -363,8 +363,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeGeneralEntityStart();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as GeneralEntityStartXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          GeneralEntityStartXToken {
            "name": "testRef",
@@ -377,8 +377,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeParameterEntityEnd();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as ParameterEntityEndXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          ParameterEntityEndXToken {
            "name": "entityName",
@@ -391,8 +391,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeParameterEntityStart();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as ParameterEntityStartXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          ParameterEntityStartXToken {
            "name": "entityName",
@@ -405,8 +405,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeGeneralEntityReference();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as GeneralEntityReferenceXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          GeneralEntityReferenceXToken {
            "name": "testRef",
@@ -419,8 +419,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeNotationDeclaration();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as NotationDeclarationXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          NotationDeclarationXToken {
            "externalId": ExternalIdX {
@@ -437,8 +437,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeParameterEntityDeclaration();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as ParameterEntityDeclarationXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          ParameterEntityDeclarationXToken {
            "externalId": undefined,
@@ -480,8 +480,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeParameterEntityReference();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as ParameterEntityReferenceXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          ParameterEntityReferenceXToken {
            "name": "entityName",
@@ -494,8 +494,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeProcessingInstruction();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as ProcessingInstructionXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          ProcessingInstructionXToken {
            "instruction": "blah",
@@ -509,8 +509,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeSpace();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as SpaceXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          SpaceXToken {
            "text": " ",
@@ -523,8 +523,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeTextPToken('foo');
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as TextXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          TextXToken {
            "text": "foo",
@@ -537,8 +537,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeTextDecl();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as TextDeclarationXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          TextDeclarationXToken {
            "encoding": "utf-8",
@@ -552,8 +552,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeUnknownDeclaration();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as UnknownDeclarationXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          UnknownDeclarationXToken {
            "type": "UNKNOWN_DECLARATION_XTOKEN",
@@ -565,8 +565,8 @@ describe('convertPTokenToXToken() (integration)', () => {
       const pToken = makeXmlDecl();
 
       const result = convertPTokenToXToken(pToken);
-
       delete (result as XmlDeclarationXToken).pToken;
+
       expect(result).toMatchInlineSnapshot(`
          XmlDeclarationXToken {
            "encoding": "utf-8",

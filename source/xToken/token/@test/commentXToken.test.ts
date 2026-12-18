@@ -57,6 +57,7 @@ describe('comment (unit)', () => {
          open: toSToken('<!--'),
          text: [toSToken('part1'), toSToken('--')],
       });
+
       const token = new CommentXToken(pToken);
 
       expect(token).toEqual({

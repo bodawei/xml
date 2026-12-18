@@ -49,6 +49,7 @@ describe('attribute (unit)', () => {
 
    it('returns name value pairs from the parsing', () => {
       (makeLiteralValueX as Mock).mockReturnValue([new TextXToken('wow')]);
+
       const attrX = new AttributeX(attribute);
 
       expect(attrX).toEqual({

@@ -114,6 +114,7 @@ describe('attListDeclarationXToken', () => {
             },
          ],
       });
+
       const xToken = new AttListDeclarationXToken(testToken);
 
       expect(xToken).toEqual({

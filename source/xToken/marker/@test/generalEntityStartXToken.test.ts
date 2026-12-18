@@ -8,14 +8,19 @@ import { describe, expect, it } from 'vitest';
 import { GeneralEntityStartXToken } from '../generalEntityStartXToken';
 
 describe('GeneralEntityStartXToken (unit)', () => {
-   it('is constructed with the specified name', () => {
+   it('takes the name it is constructed with', () => {
       const token = new GeneralEntityStartXToken('foo');
 
       expect(token.name).toEqual('foo');
+   });
+
+   it('has no pToken when constructed with a name', () => {
+      const token = new GeneralEntityStartXToken('foo');
+
       expect(token.pToken).toBeUndefined();
    });
 
-   it('will create an xToken from a PToken', () => {
+   it('takes its name from the PToken it is created from', () => {
       const token = new GeneralEntityStartPToken(
          new GeneralEntityReferencePToken({
             name: toSToken('foo'),
@@ -26,6 +31,18 @@ describe('GeneralEntityStartXToken (unit)', () => {
       const result = new GeneralEntityStartXToken(token);
 
       expect(result.name).toEqual('foo');
+   });
+
+   it('keeps the PToken it is created from', () => {
+      const token = new GeneralEntityStartPToken(
+         new GeneralEntityReferencePToken({
+            name: toSToken('foo'),
+            open: toSToken('&'),
+         }),
+      );
+
+      const result = new GeneralEntityStartXToken(token);
+
       expect(result.pToken).toEqual(token);
    });
 });

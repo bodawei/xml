@@ -59,21 +59,29 @@ describe('TextXToken (unit)', () => {
 
    describe('isTextXToken', () => {
       it('rejects an undefined value', () => {
-         expect(isTextXToken(undefined)).toEqual(false);
+         const result = isTextXToken(undefined);
+
+         expect(result).toEqual(false);
       });
 
       it('rejects a string', () => {
-         expect(isTextXToken('bad')).toEqual(false);
+         const result = isTextXToken('bad');
+
+         expect(result).toEqual(false);
       });
 
       it('rejects a non-xtoken', () => {
-         expect(isTextXToken({ bar: true })).toEqual(false);
+         const result = isTextXToken({ bar: true });
+
+         expect(result).toEqual(false);
       });
 
       it('accepts an TextXToken', () => {
-         const result = new TextXToken('bar');
+         const token = new TextXToken('bar');
 
-         expect(isTextXToken(result)).toEqual(true);
+         const result = isTextXToken(token);
+
+         expect(result).toEqual(true);
       });
    });
 });

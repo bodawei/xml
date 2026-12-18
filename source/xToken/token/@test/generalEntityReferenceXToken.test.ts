@@ -19,7 +19,9 @@ describe('ParameterEntityReferenceXToken()', () => {
          openSpace: toSToken(' '),
       });
 
-      expect(new GeneralEntityReferenceXToken(pePToken)).toEqual({
+      const result = new GeneralEntityReferenceXToken(pePToken);
+
+      expect(result).toEqual({
          name: 'entityName',
          pToken: pePToken,
          type: GENERAL_ENTITY_REFERENCE_XTOKEN,
@@ -27,7 +29,9 @@ describe('ParameterEntityReferenceXToken()', () => {
    });
 
    it('can pass just a name to the constructor function', () => {
-      expect(new GeneralEntityReferenceXToken('foo')).toEqual({
+      const result = new GeneralEntityReferenceXToken('foo');
+
+      expect(result).toEqual({
          name: 'foo',
          type: GENERAL_ENTITY_REFERENCE_XTOKEN,
       });
