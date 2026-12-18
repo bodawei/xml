@@ -22,7 +22,7 @@ README goals and the current code; edit, reorder, or replace them as priorities 
 | P14 | done   | Make `xToken` lint-perfect on as near to the stock oxlint settings as possible          |
 | P12 | done   | Switch to one of the mono repo systems so we can lock down cross "package" dependencies |
 | P17 | done   | Make `basic` a workspace package                                                        |
-| P29 | next   | Polish and reorganize `basic`                                                           |
+| P29 | active | Polish and reorganize `basic`                                                           |
 | P13 | idea   | Clarify/fix the impossible to "fix" core of the parsing loop                            |
 | P15 | idea   | Make the suite safe for shared-worker (`isolate: false`) runs                           |
 | P16 | idea   | Evaluate Nx on top of the pnpm workspace (`affected`, caching)                          |
@@ -891,12 +891,26 @@ rules, and its `README.md` describes what it holds.
 
 ### Current state
 
-Not started. Depends on P17.
+Decided (2026-12-18): keep the name `basic`. Leave `extractor/*New.ts` as it is (P1 decides
+its future). Use exactly xToken's lint rules, and apply them file by file.
+
+- `basic` has its own `.oxlintrc.json` and `.oxfmtrc.json`, and `lint` / `format` /
+  `format:check` scripts. The root `.oxlintrc.jsonc` no longer configures it, so `basic` lost
+  the `import` and recommended-type-checked rules it had there.
+- `.oxlintrc.json` is xToken's config plus the test-helper import rule. An override switches
+  off, for every file, the 8 rules that still report in `basic`; the last override turns them
+  back on for the files listed in its `files`, which are the polished ones. None yet.
+- Measured against the full rules (2026-12-18): 422 findings in 32 files, 395 of them
+  `sort-keys`. Others: `util/chars.ts` 15, `extractor/PeekDecl.ts` 5, a few elsewhere.
+- `RANGES.md` is excluded from oxfmt, which would flatten its ASCII-art ranges.
 
 ### Next actions
 
-- Decide whether to rename the package (for example to `@tiramisu-xml/foundation`).
-- Give `basic` its own oxlint and oxfmt configs, with an override that lists the files
-  polished so far, so the stricter rules grow file by file.
-- Decide what to do with the unfinished extractor rewrite (`extractor/*New.ts`, P1).
-- Review the exports of `index.ts` and drop what only `basic` itself uses.
+- Polish files and add each to the polished list. Small, self-contained ones first
+  (`versionTypes.ts`, `token/`, the small `util/` files), then `sToken/` and `extractor/`.
+- Bring each test file in with its source file, under the one-`expect` and setup / work /
+  expect rules.
+- Review the exports of `index.ts`. Used by no other module: `getSTokenStartOffset`,
+  `isSToken`, `makeOffset`, `isRestrictedChar`, `ExtractorMap`, `ProblemConstructor`,
+  `ProblemParam`.
+- When the list covers every file, drop both overrides.

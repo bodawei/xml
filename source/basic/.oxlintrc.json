@@ -1,0 +1,56 @@
+{
+   "$schema": "./node_modules/oxlint/configuration_schema.json",
+   "ignorePatterns": ["extractor/*New.ts"],
+   "rules": {
+      "no-restricted-imports": [
+         "error",
+         {
+            "patterns": [
+               {
+                  "group": ["@tiramisu-xml/*/test"],
+                  "message": "Only test code (under @test/) may import a test helper."
+               }
+            ]
+         }
+      ],
+      "sort-keys": ["error", "asc", { "caseSensitive": false, "minKeys": 2, "natural": true }]
+   },
+   "overrides": [
+      {
+         "files": ["**/@test/**"],
+         "rules": {
+            "no-restricted-imports": "off"
+         }
+      },
+      {
+         "files": ["**/*.ts"],
+         "rules": {
+            "no-control-regex": "off",
+            "no-misleading-character-class": "off",
+            "no-unused-vars": "off",
+            "no-useless-escape": "off",
+            "sort-keys": "off",
+            "typescript/no-duplicate-type-constituents": "off",
+            "typescript/no-redundant-type-constituents": "off",
+            "typescript/unbound-method": "off"
+         }
+      },
+      {
+         "files": [],
+         "rules": {
+            "no-control-regex": "warn",
+            "no-misleading-character-class": "warn",
+            "no-unused-vars": "warn",
+            "no-useless-escape": "warn",
+            "sort-keys": [
+               "error",
+               "asc",
+               { "caseSensitive": false, "minKeys": 2, "natural": true }
+            ],
+            "typescript/no-duplicate-type-constituents": "warn",
+            "typescript/no-redundant-type-constituents": "warn",
+            "typescript/unbound-method": "warn"
+         }
+      }
+   ]
+}
