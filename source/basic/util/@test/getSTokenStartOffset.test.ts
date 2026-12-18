@@ -27,7 +27,7 @@ describe('getSTokenStartOffset() (unit)', () => {
            "column": 3,
            "entityId": EntityId {
              "publicId": undefined,
-             "systemId": "",
+             "systemId": undefined,
              "type": "ENTITY_ID",
            },
            "index": 1,

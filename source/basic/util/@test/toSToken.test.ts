@@ -17,7 +17,7 @@ describe('isSToken()', () => {
                endRow: 0,
                entityId: {
                   publicId: undefined,
-                  systemId: '',
+                  systemId: undefined,
                   type: 'ENTITY_ID',
                },
                startColumn: 0,

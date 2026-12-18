@@ -22,6 +22,8 @@ XML 1.0 has five published editions and XML 1.1 has two. Each also has one more 
 
 Captures the system and public identifiers of a particular XML entity. Like ConformanceVersion, this is used to help convey through the processing pipeline what entity is being processed. It is carried by every SToken, through its ranges, as well as appearing in the stream of PTokens.
 
+As in §4.2.2, an external identifier always has a system identifier, which may be the empty string, and may also have a public identifier. Either is `undefined` when there is none, such as for a document that was not loaded from a file.
+
 ## Offsets and Ranges
 
 Offsets and ranges keep track of either "points" or "ranges of points" in an entity. For example, the letter "x" might be at index 2, row 0 and column 2 of an XML document (an offset), while "xml" might be a sequence of characters from the offset (index 2, row 0, column 2) to (index 4, row 0 and column 4). These are involved with the processing of STokens.

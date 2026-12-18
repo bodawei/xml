@@ -13,12 +13,12 @@ const ENTITY_ID = 'ENTITY_ID';
 class EntityId {
    public readonly type: typeof ENTITY_ID = ENTITY_ID;
 
-   public readonly systemId: string;
+   public readonly systemId?: string;
 
    public readonly publicId?: string;
 
    constructor(systemId?: string, publicId?: string) {
-      this.systemId = systemId ?? '';
+      this.systemId = systemId;
       this.publicId = publicId;
    }
 }

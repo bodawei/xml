@@ -122,7 +122,7 @@ function resolveEntityId(
    baseEntity: EntityId | OpaqueEntityLoc,
    relativeEntity: EntityId,
 ): OpaqueEntityLoc {
-   const entityName = relativeEntity.systemId;
+   const entityName = relativeEntity.systemId ?? '';
    let pathToEntity: string;
 
    /*

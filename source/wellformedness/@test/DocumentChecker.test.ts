@@ -639,7 +639,7 @@ describe('DocumentChecker (unit)', () => {
                      "column": 0,
                      "entityId": EntityId {
                        "publicId": undefined,
-                       "systemId": "",
+                       "systemId": undefined,
                        "type": "ENTITY_ID",
                      },
                      "index": 0,
@@ -651,7 +651,7 @@ describe('DocumentChecker (unit)', () => {
                      "column": 0,
                      "entityId": EntityId {
                        "publicId": undefined,
-                       "systemId": "",
+                       "systemId": undefined,
                        "type": "ENTITY_ID",
                      },
                      "index": 0,
@@ -677,7 +677,7 @@ describe('DocumentChecker (unit)', () => {
                      "column": 0,
                      "entityId": EntityId {
                        "publicId": undefined,
-                       "systemId": "",
+                       "systemId": undefined,
                        "type": "ENTITY_ID",
                      },
                      "index": 0,
@@ -689,7 +689,7 @@ describe('DocumentChecker (unit)', () => {
                      "column": 0,
                      "entityId": EntityId {
                        "publicId": undefined,
-                       "systemId": "",
+                       "systemId": undefined,
                        "type": "ENTITY_ID",
                      },
                      "index": 0,
