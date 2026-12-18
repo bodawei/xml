@@ -886,7 +886,7 @@ worth it only where the new API cannot be shared with the old callers.
 
 ### Done when
 
-`basic` is formatting- and lint-clean under its own `.oxlintrc.json` and `.oxfmtrc.json`
+`basic` is formatting- and lint-clean under its own `.oxlintrc.jsonc` and `.oxfmtrc.json`
 with no unpolished-files override left, its tests follow the one-`expect`, setup / work / expect
 rules, and its `README.md` describes what it holds.
 
@@ -895,7 +895,7 @@ rules, and its `README.md` describes what it holds.
 Decided (2026-12-18): keep the name `basic`. Leave `extractor/*New.ts` as it is (P1 decides
 its future). Apply the stricter lint rules file by file.
 
-- `basic` has its own `.oxlintrc.json` and `.oxfmtrc.json`, and `lint` (`--max-warnings 0`)
+- `basic` has its own `.oxlintrc.jsonc` and `.oxfmtrc.json`, and `lint` (`--max-warnings 0`)
   / `format` / `format:check` scripts. The root `.oxlintrc.jsonc` no longer configures it.
 - Lint rules, decided 2026-12-18: stricter than xToken's (P30 revisits xToken). oxlint has no
   "recommended" preset, only categories, and only `correctness` is on by default, so:

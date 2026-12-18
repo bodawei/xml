@@ -1,54 +1,62 @@
+/* Copyright ® 2026 by 柏大衛. All rights reserved. */
+
+// basic's own lint rules (ROADMAP P29). oxlint uses this file for basic instead of the root
+// .oxlintrc.jsonc; nested configs do not merge. oxlint has no "recommended" preset, only
+// categories, so the three below are on and a few rules from other categories are named.
 {
    "$schema": "./node_modules/oxlint/configuration_schema.json",
    "plugins": ["eslint", "typescript", "unicorn", "oxc", "import"],
    "categories": {
       "correctness": "error",
       "suspicious": "error",
-      "pedantic": "error"
+      "pedantic": "error",
    },
+   // Unfinished extractor rewrite (ROADMAP P1); tsconfig.json excludes it too.
    "ignorePatterns": ["extractor/*New.ts"],
    "rules": {
-      "import/no-duplicates": "error",
+      // Off for every file: these report on size and taste more than on quality.
       "max-lines": "off",
       "max-lines-per-function": "off",
       "no-inline-comments": "off",
+      "typescript/prefer-readonly-parameter-types": "off",
+
+      // From the restriction and style categories, which are not on as a whole.
+      "import/no-duplicates": "error",
+      "no-var": "error",
+      "prefer-const": "error",
+      "prefer-rest-params": "error",
+      "prefer-spread": "error",
+      "typescript/no-empty-object-type": "error",
+      "typescript/no-explicit-any": "error",
+      "typescript/no-namespace": "error",
+      "typescript/no-require-imports": "error",
+
+      // Test helpers (@tiramisu-xml/<name>/test) only from test code; check:deps enforces the
+      // same thing.
       "no-restricted-imports": [
          "error",
          {
             "patterns": [
                {
                   "group": ["@tiramisu-xml/*/test"],
-                  "message": "Only test code (under @test/) may import a test helper."
-               }
-            ]
-         }
+                  "message": "Only test code (under @test/) may import a test helper.",
+               },
+            ],
+         },
       ],
-      "no-var": "error",
-      "prefer-const": "error",
-      "prefer-rest-params": "error",
-      "prefer-spread": "error",
-      "sort-keys": [
-         "error",
-         "asc",
-         {
-            "caseSensitive": false,
-            "minKeys": 2,
-            "natural": true
-         }
-      ],
-      "typescript/no-empty-object-type": "error",
-      "typescript/no-explicit-any": "error",
-      "typescript/no-namespace": "error",
-      "typescript/no-require-imports": "error",
-      "typescript/prefer-readonly-parameter-types": "off"
+      "sort-keys": ["error", "asc", { "caseSensitive": false, "minKeys": 2, "natural": true }],
    },
    "overrides": [
       {
          "files": ["**/@test/**"],
          "rules": {
-            "no-restricted-imports": "off"
-         }
+            "no-restricted-imports": "off",
+         },
       },
+      // Files not yet polished: the rules that still report somewhere in basic are off for them.
+      // Add each file to excludeFiles as it is polished, so the full set applies to it. Drop a
+      // rule from the list once no unpolished file breaks it, and this override once the list
+      // of files is complete. Overrides cannot set categories, hence the list of rules.
       {
          "files": ["**/*.ts"],
          "excludeFiles": [],
@@ -91,8 +99,8 @@
             "unicorn/prefer-code-point": "off",
             "unicorn/prefer-regexp-test": "off",
             "unicorn/prefer-string-replace-all": "off",
-            "unicorn/prefer-string-slice": "off"
-         }
-      }
-   ]
+            "unicorn/prefer-string-slice": "off",
+         },
+      },
+   ],
 }

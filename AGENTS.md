@@ -93,7 +93,7 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
   foundational patterns that `xToken` does not cover. `valid` is the module under the
   `import` rules and typescript-eslint's recommended-type-checked set in `.oxlintrc.jsonc`.
 - `source/basic/` is being polished to `xToken`'s standard one file at a time (ROADMAP P29).
-  Its own `.oxlintrc.json` is stricter than xToken's, but an override switches off the rules
+  Its own `.oxlintrc.jsonc` is stricter than xToken's, but an override switches off the rules
   that still report findings, for every file but those in its `excludeFiles`. When you finish
   polishing a file, add it there and make `pnpm -F @tiramisu-xml/basic lint` clean.
 - Match: the copyright header, camelCase filenames, 3-space indentation, declarations

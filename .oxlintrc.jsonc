@@ -47,9 +47,9 @@
       "node": true,
    },
 
-   // source/basic and source/xToken are not configured here: each has its own .oxlintrc.json,
-   // which oxlint uses for its files instead of this one (nested configs do not merge). Only 'typeAware' still comes
-   // from here, since oxlint accepts it in the root config alone.
+   // source/basic and source/xToken are not configured here: each has its own oxlint config,
+   // which oxlint uses for its files instead of this one (nested configs do not merge). Only
+   // 'typeAware' still comes from here, since oxlint accepts it in the root config alone.
    "overrides": [
       // valid: the import rules and typescript-eslint's recommended-type-checked set.
       {
