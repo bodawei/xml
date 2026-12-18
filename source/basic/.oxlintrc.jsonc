@@ -51,6 +51,9 @@
          "files": ["**/*.ts"],
          "excludeFiles": [
             // polished files go here
+            "token/@test/conformanceVersion.test.ts",
+            "token/conformanceVersion.ts",
+            "type/version.ts",
          ],
          "rules": {
             "max-classes-per-file": "off",

@@ -4,58 +4,46 @@ import { describe, expect, it } from 'vitest';
 
 import { CONFORMANCE_VERSION, ConformanceVersion } from '../conformanceVersion';
 
-describe('ConformanceVersion', () => {
-   it('exports a CONFORMANCE_VERSION constant', () => {
-      expect(CONFORMANCE_VERSION).toEqual('CONFORMANCE_VERSION');
+describe('conformanceVersion (unit)', () => {
+   it('exports the CONFORMANCE_VERSION token type', () => {
+      expect(CONFORMANCE_VERSION).toBe('CONFORMANCE_VERSION');
    });
 
-   it('exports a ConformanceVersion type', () => {
-      const token: ConformanceVersion = {
-         type: CONFORMANCE_VERSION,
-         version: 1,
-         edition: 4,
-      };
+   it('defaults to the 5th edition of XML 1.0', () => {
+      const confVer = new ConformanceVersion();
 
-      // This is a lame test.  The core of it really is that
-      // we can use the type declaration above without is causing problems.
-      expect(token).toEqual({
-         type: 'CONFORMANCE_VERSION',
-         version: 1,
-         edition: 4,
-      });
+      expect(confVer).toEqual({ edition: 5, type: CONFORMANCE_VERSION, version: 1 });
    });
 
-   it('constructs from another instance', () => {
-      const token: ConformanceVersion = new ConformanceVersion(1, 4);
+   it('defaults XML 1.0 to its 5th edition', () => {
+      const confVer = new ConformanceVersion(1);
 
-      expect(new ConformanceVersion(token)).toEqual({
-         type: 'CONFORMANCE_VERSION',
-         version: 1,
-         edition: 4,
-      });
+      expect(confVer).toEqual({ edition: 5, type: CONFORMANCE_VERSION, version: 1 });
    });
 
-   it('constructs with no arguments', () => {
-      expect(new ConformanceVersion()).toEqual({
-         type: 'CONFORMANCE_VERSION',
-         version: 1,
-         edition: 5,
-      });
+   it('defaults XML 1.1 to its 2nd edition', () => {
+      const confVer = new ConformanceVersion(1.1);
+
+      expect(confVer).toEqual({ edition: 2, type: CONFORMANCE_VERSION, version: 1.1 });
    });
 
-   it('constructs with only a 1.1 version ', () => {
-      expect(new ConformanceVersion(1.1)).toEqual({
-         type: 'CONFORMANCE_VERSION',
-         version: 1.1,
-         edition: 2,
-      });
+   it('takes a version and an edition', () => {
+      const confVer = new ConformanceVersion(1.1, 3);
+
+      expect(confVer).toEqual({ edition: 3, type: CONFORMANCE_VERSION, version: 1.1 });
    });
 
-   it('constructs with only a 1.0 version ', () => {
-      expect(new ConformanceVersion(1.0)).toEqual({
-         type: 'CONFORMANCE_VERSION',
-         version: 1,
-         edition: 5,
-      });
+   it('takes a version and edition pair', () => {
+      const confVer = new ConformanceVersion({ edition: 6, version: 1 });
+
+      expect(confVer).toEqual({ edition: 6, type: CONFORMANCE_VERSION, version: 1 });
+   });
+
+   it('copies another instance', () => {
+      const original = new ConformanceVersion(1, 4);
+
+      const copy = new ConformanceVersion(original);
+
+      expect(copy).toEqual({ edition: 4, type: CONFORMANCE_VERSION, version: 1 });
    });
 });
