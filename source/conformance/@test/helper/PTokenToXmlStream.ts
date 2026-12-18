@@ -2,7 +2,7 @@
 
 import { Transform } from 'stream';
 
-import { strOrBlank } from 'basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
 import {
    CHARREF_PTOKEN,
    ExternalIdP,

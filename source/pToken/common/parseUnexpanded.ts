@@ -1,7 +1,7 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { doAsyncWhileLoop } from 'basic';
-import { SToken, STokenSource } from 'basic';
+import { doAsyncWhileLoop } from '@tiramisu-xml/basic';
+import { SToken, STokenSource } from '@tiramisu-xml/basic';
 
 import { parseParameterEntityReference } from '../token/parameterEntityReference';
 import { TextPToken, parseText } from '../token/text';

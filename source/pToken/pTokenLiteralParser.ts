@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2021 by 柏大衛. All rights reserved. */
 
-import { STokenSource } from 'basic';
+import { STokenSource } from '@tiramisu-xml/basic';
 
 import { parseInstruction } from './bridge/instruction';
 import { parseCharRef } from './token/charRef';

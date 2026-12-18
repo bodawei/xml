@@ -1,6 +1,12 @@
 /* Copyright ® 2019-2026 by 柏大衛. All rights reserved. */
 
-import { PROBLEM, CONFORMANCE_VERSION, ENTITY_ID, Problem, ProblemCollector } from 'basic';
+import {
+   PROBLEM,
+   CONFORMANCE_VERSION,
+   ENTITY_ID,
+   Problem,
+   ProblemCollector,
+} from '@tiramisu-xml/basic';
 import {
    PROCESSING_INSTRUCTION_PTOKEN,
    XMLDECL_PTOKEN,

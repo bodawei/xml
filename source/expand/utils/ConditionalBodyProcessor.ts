@@ -1,7 +1,7 @@
 /* Copyright ® 2021 by 柏大衛. All rights reserved. */
 
-import { PROBLEM } from 'basic';
-import { STokenSource, strOrBlank } from 'basic';
+import { PROBLEM } from '@tiramisu-xml/basic';
+import { STokenSource, strOrBlank } from '@tiramisu-xml/basic';
 import { ParseToken, TEXT_PTOKEN } from 'pToken';
 import { CONDITIONAL_START_PTOKEN } from 'token';
 type PTokenExpanded = () => void;

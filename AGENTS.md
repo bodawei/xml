@@ -141,13 +141,18 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
 
 ## Workspace packages
 
-The repo is moving to one pnpm workspace package per module (ROADMAP P17 to P28). So far only
-`source/xToken` is one, published in the workspace as `@tiramisu-xml/xtoken`.
-Everything else is still part of the root package and reached through path aliases.
+The repo is moving to one pnpm workspace package per module (ROADMAP P17 to P28). So far
+`source/basic` (`@tiramisu-xml/basic`) and `source/xToken` (`@tiramisu-xml/xtoken`) are
+packages. Everything else is still part of the root package and reached through path aliases.
 
 - A package's `package.json` `exports` lists what other modules may import. Today that is
   `"."` pointing straight at `index.ts`, so there is no build step, and a deep import such
-  as `@tiramisu-xml/xtoken/types` fails in `tsc`, Vitest and Node alike.
+  as `@tiramisu-xml/xtoken/types` fails in `tsc`, Vitest, Node and `check:deps` alike.
+- A package with a test helper exports it as the `./test` subpath, pointing at
+  `@test/helper/index.ts` (`@tiramisu-xml/basic/test`), in place of a `<name>-test` alias.
+  `check:deps` (`test-helpers-only-from-tests`) keeps non-test code from importing it.
+- A package's own files never import it by its package name: code imports its siblings by
+  relative path, and so do its tests.
 - A consumer must declare the package (`"@tiramisu-xml/xtoken": "workspace:*"`); the root
   `package.json` does so for the rest of the repo.
 - To split out the next module: add its directory to `pnpm-workspace.yaml`; give it a
@@ -159,8 +164,8 @@ Everything else is still part of the root package and reached through path alias
 - A package declares the external packages its own files use, tests included (xToken lists
   `vitest`), at the root's exact version so pnpm links a single instance.
   `pnpm run check:deps` (`no-undeclared-package`) reports any it misses.
-- Not enforced yet: xToken still reaches `basic`, `token`, `pToken` and the `token-test`
-  helper through aliases, since those are not packages. And because the packages live under
+- Not enforced yet: xToken still reaches `token`, `pToken` and the `token-test` helper
+  through aliases, since those are not packages. And because the packages live under
   the root, Node's upward search still finds the root's own dependencies from inside them.
 
 ## Dependency rules

@@ -1,6 +1,6 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { STokenSource, toSToken } from 'basic';
+import { STokenSource, toSToken } from '@tiramisu-xml/basic';
 import { describe, expect, it } from 'vitest';
 
 import {

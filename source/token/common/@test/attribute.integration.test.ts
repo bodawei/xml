@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { STokenSource } from 'basic';
+import { STokenSource } from '@tiramisu-xml/basic';
 import { TextPToken } from 'pToken';
 import { makeSTokenMaker } from 'pToken-test';
 import { beforeEach, describe, expect, it } from 'vitest';

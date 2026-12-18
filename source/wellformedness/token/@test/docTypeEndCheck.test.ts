@@ -1,7 +1,7 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { toSToken } from 'basic';
-import { ParamCollector } from 'basic-test';
+import { toSToken } from '@tiramisu-xml/basic';
+import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { DocTypeEndPToken, DocTypeStartPToken } from 'token';
 import { describe, expect, it } from 'vitest';
 

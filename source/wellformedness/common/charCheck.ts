@@ -1,7 +1,7 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, Collector } from 'basic';
-import { SToken } from 'basic';
+import { ConformanceVersion, Collector } from '@tiramisu-xml/basic';
+import { SToken } from '@tiramisu-xml/basic';
 
 import { Warning } from '../error/warning';
 import { warningCodes } from '../error/warningCodes';

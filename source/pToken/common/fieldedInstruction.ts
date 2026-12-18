@@ -1,6 +1,6 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { strOrBlank, SToken, STokenSource } from 'basic';
+import { strOrBlank, SToken, STokenSource } from '@tiramisu-xml/basic';
 import { TEXT_PTOKEN } from 'pToken';
 
 import literal from '../../token/common/literal';

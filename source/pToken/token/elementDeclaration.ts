@@ -1,4 +1,4 @@
-import { combineSTokens, SToken, STokenSource } from 'basic';
+import { combineSTokens, SToken, STokenSource } from '@tiramisu-xml/basic';
 import { DeclarationStart } from 'token';
 
 import { ContentModelP, parseContentModel, resumeParseContentModel } from '../common/contentModel';

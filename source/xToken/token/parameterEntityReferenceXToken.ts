@@ -1,6 +1,6 @@
 /* Copyright ® 2018-2021 by 柏大衛. All rights reserved. */
 
-import { strOrBlank } from 'basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
 import { ParameterEntityReferencePToken } from 'pToken';
 
 const PARAMETER_ENTITY_REFERENCE_XTOKEN = 'PARAMETER_ENTITY_REFERENCE_XTOKEN';

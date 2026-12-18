@@ -1,6 +1,6 @@
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 
-import { Collector, ConformanceVersion } from 'basic';
+import { Collector, ConformanceVersion } from '@tiramisu-xml/basic';
 import {
    GENERAL_ENTITY_REFERENCE_PTOKEN,
    CHARREF_PTOKEN,

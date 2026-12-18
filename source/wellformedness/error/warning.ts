@@ -1,6 +1,6 @@
 /* Copyright ® 2021 by 柏大衛. All rights reserved. */
 
-import { ProblemPosition, Problem, WARNING_SEVERITY } from 'basic';
+import { ProblemPosition, Problem, WARNING_SEVERITY } from '@tiramisu-xml/basic';
 
 import { warningCodes } from './warningCodes';
 

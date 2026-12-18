@@ -1,8 +1,8 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { Range, EntityId } from 'basic';
-
 import { SEGMENT_TYPE } from '../../extractor/Segment';
+import { EntityId } from '../../token/entityId';
+import { Range } from '../../util/range';
 import { SToken } from '../sToken';
 import { STokenSource } from '../STokenSource';
 

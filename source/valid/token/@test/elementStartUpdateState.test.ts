@@ -1,6 +1,6 @@
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 
-import { toSToken } from 'basic';
+import { toSToken } from '@tiramisu-xml/basic';
 import { ElementDeclarationPToken, TextPToken } from 'pToken';
 import { ElementStartPToken, ElementEmptyPToken } from 'token';
 import { describe, expect, it } from 'vitest';

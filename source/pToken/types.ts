@@ -1,4 +1,4 @@
-import { Problem, EntityId, ConformanceVersion } from 'basic';
+import { Problem, EntityId, ConformanceVersion } from '@tiramisu-xml/basic';
 import { PToken as PTokenClassic } from 'token';
 import { ParameterEntityEndPToken, ParameterEntityStartPToken } from 'token';
 

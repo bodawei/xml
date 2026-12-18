@@ -2,7 +2,7 @@
 
 import { Readable } from 'stream';
 
-import { STokenSource } from 'basic';
+import { STokenSource } from '@tiramisu-xml/basic';
 import { PTokenLiteralParser } from 'pToken';
 
 type Options = {

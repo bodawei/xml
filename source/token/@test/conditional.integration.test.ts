@@ -1,6 +1,6 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { STokenSource, SToken, toSToken } from 'basic';
+import { STokenSource, SToken, toSToken } from '@tiramisu-xml/basic';
 import { ParameterEntityReferencePToken } from 'pToken';
 import { beforeEach, describe, expect, it } from 'vitest';
 

@@ -1,7 +1,7 @@
 /* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, Collector } from 'basic';
-import { SToken } from 'basic';
+import { ConformanceVersion, Collector } from '@tiramisu-xml/basic';
+import { SToken } from '@tiramisu-xml/basic';
 import { InstructionField } from 'pToken';
 
 import { Error } from '../error/error';

@@ -4,8 +4,8 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from 'fs';
 import { dirname, extname, relative, resolve, join } from 'path';
 import { Transform } from 'stream';
 
-import { EntityId, ConformanceVersion } from 'basic';
-import { STokenSource } from 'basic';
+import { EntityId, ConformanceVersion } from '@tiramisu-xml/basic';
+import { STokenSource } from '@tiramisu-xml/basic';
 import { EntityExpanderStream, PTokenStream, PToXTokenStream } from 'node';
 
 import SimpleObj from '../../../simpleobj/so';

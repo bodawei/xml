@@ -1,7 +1,7 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { doAsyncWhileLoop } from 'basic';
-import { SToken, STokenSource, combineSTokens } from 'basic';
+import { doAsyncWhileLoop } from '@tiramisu-xml/basic';
+import { SToken, STokenSource, combineSTokens } from '@tiramisu-xml/basic';
 
 type DeliverContentModel = (pToken?: ContentModelP) => void;
 

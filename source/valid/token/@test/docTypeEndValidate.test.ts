@@ -1,7 +1,7 @@
 /* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, toSToken } from 'basic';
-import { ParamCollector } from 'basic-test';
+import { ConformanceVersion, toSToken } from '@tiramisu-xml/basic';
+import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { GeneralEntityDeclarationPToken } from 'pToken';
 import { NOTATION_PTOKEN } from 'token';
 import { makeElementDeclaration } from 'token-test';

@@ -1,6 +1,6 @@
 /* Copyright ® 2016-2021 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, Collector } from 'basic';
+import { ConformanceVersion, Collector } from '@tiramisu-xml/basic';
 import { DocTypeStartPToken } from 'token';
 
 import { externalIdCheck } from '../common/externalIdCheck';

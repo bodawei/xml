@@ -1,7 +1,7 @@
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 
-import { Problem } from 'basic';
-import { STokenSource } from 'basic';
+import { Problem } from '@tiramisu-xml/basic';
+import { STokenSource } from '@tiramisu-xml/basic';
 import {
    GENERAL_ENTITY_REFERENCE_PTOKEN,
    GeneralEntityReferencePToken,

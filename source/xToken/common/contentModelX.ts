@@ -1,6 +1,6 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { strOrBlank } from 'basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
 import { ContentModelP, isContentModelP } from 'pToken';
 
 import { cloneInstance } from './cloneInstance';

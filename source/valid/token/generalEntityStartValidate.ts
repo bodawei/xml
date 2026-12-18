@@ -1,6 +1,6 @@
 /* Copyright ® 2021 by 柏大衛. All rights reserved. */
 
-import { Collector, strOrBlank } from 'basic';
+import { Collector, strOrBlank } from '@tiramisu-xml/basic';
 import { GeneralEntityStartPToken } from 'token';
 
 import { ancestorPERefsValidate } from '../common/ancestorPERefsValidate';

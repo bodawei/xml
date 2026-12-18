@@ -1,8 +1,8 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { toSToken, SToken } from 'basic';
 import { describe, expect, it } from 'vitest';
 
+import { SToken } from '../../sToken/sToken';
 import { EntityId } from '../../token/entityId';
 import { ERROR_SEVERITY, WARNING_SEVERITY, ProblemPosition, Problem } from '../../token/problem';
 import { Offset } from '../offset';
@@ -10,6 +10,7 @@ import { ProblemCodes } from '../problemCodes';
 import { ProblemCollector } from '../problemCollector';
 import { Range } from '../range';
 import { rangeEndOffset } from '../rangeEndOffset';
+import { toSToken } from '../toSToken';
 
 class TestError extends Problem {
    constructor(

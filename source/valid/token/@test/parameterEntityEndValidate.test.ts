@@ -1,7 +1,7 @@
 /* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
-import { SToken, toSToken } from 'basic';
-import { ParamCollector } from 'basic-test';
+import { SToken, toSToken } from '@tiramisu-xml/basic';
+import { ParamCollector } from '@tiramisu-xml/basic/test';
 import {
    AttListDeclarationPToken,
    ElementDeclarationPToken,

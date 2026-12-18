@@ -1,7 +1,7 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion } from 'basic';
-import { STokenSource, SToken, toSToken } from 'basic';
+import { ConformanceVersion } from '@tiramisu-xml/basic';
+import { STokenSource, SToken, toSToken } from '@tiramisu-xml/basic';
 import { GeneralEntityDeclarationPToken, TextPToken } from 'pToken';
 import { beforeEach, describe, expect, it } from 'vitest';
 

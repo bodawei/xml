@@ -1,7 +1,6 @@
-/* Copyright ® 2021-2022 by 柏大衛. All rights reserved. */
+/* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
-import { SToken } from 'basic';
-
+import { SToken } from '../sToken/sToken';
 import { makeOffset } from '../util/makeOffset';
 import { Offset } from '../util/offset';
 import { ProblemCodes } from '../util/problemCodes';

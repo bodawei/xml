@@ -1,6 +1,6 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { SToken, STokenSource } from 'basic';
+import { SToken, STokenSource } from '@tiramisu-xml/basic';
 
 import { InstructionStart } from '../bridge/instruction';
 import {

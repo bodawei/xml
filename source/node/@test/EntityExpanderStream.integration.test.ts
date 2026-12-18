@@ -1,7 +1,7 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { EntityId, CONFORMANCE_VERSION, ENTITY_ID, ConformanceVersion } from 'basic';
-import { STokenSource, toSToken } from 'basic';
+import { EntityId, CONFORMANCE_VERSION, ENTITY_ID, ConformanceVersion } from '@tiramisu-xml/basic';
+import { STokenSource, toSToken } from '@tiramisu-xml/basic';
 import {
    ATTLIST_DECLARATION_PTOKEN,
    CHARREF_PTOKEN,

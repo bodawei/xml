@@ -1,9 +1,9 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { Range } from 'basic';
 import { describe, it, expect } from 'vitest';
 
 import { EntityId } from '../../token/entityId';
+import { Range } from '../../util/range';
 import { SToken } from '../sToken';
 
 describe('SToken', () => {

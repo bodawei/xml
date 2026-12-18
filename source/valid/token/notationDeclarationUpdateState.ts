@@ -1,6 +1,6 @@
 /* Copyright ® 2020 by 柏大衛. All rights reserved. */
 
-import { strOrBlank } from 'basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
 import { NotationDeclarationPToken } from 'pToken';
 
 import { ValidityState } from '../common/validityState';

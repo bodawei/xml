@@ -1,7 +1,7 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { Offset, EntityId } from 'basic';
-import { STokenSource } from 'basic';
+import { Offset, EntityId } from '@tiramisu-xml/basic';
+import { STokenSource } from '@tiramisu-xml/basic';
 import { ELEMENT_START_PTOKEN } from 'token';
 import { beforeEach, describe, it } from 'vitest';
 import { WellFormedError, wellFormedErrorCodes } from 'wellformedness';

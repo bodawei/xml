@@ -1,7 +1,8 @@
-import { EntityId, Range } from 'basic';
-/* Copyright ® 2020 by 柏大衛. All rights reserved. */
+/* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 import { describe, it, expect } from 'vitest';
 
+import { EntityId } from '../../token/entityId';
+import { Range } from '../../util/range';
 import { Extractor } from '../Extractor';
 import { PeekDecl } from '../PeekDecl';
 import { PseudoSpace, Segment } from '../Segment';

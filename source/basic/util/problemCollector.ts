@@ -1,7 +1,6 @@
-/* Copyright ® 2016-2022 by 柏大衛. All rights reserved. */
+/* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { SToken } from 'basic';
-
+import { SToken } from '../sToken/sToken';
 import { Problem, ProblemConstructor, ProblemParam, ProblemPosition } from '../token/problem';
 import { Collector } from './collector';
 import { makeOffset } from './makeOffset';

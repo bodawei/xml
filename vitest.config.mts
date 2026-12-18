@@ -10,8 +10,6 @@ export default defineConfig({
    resolve: {
       alias: [
          { find: /^attFixer$/, replacement: source('attFixer') },
-         { find: /^basic$/, replacement: source('basic') },
-         { find: /^basic-test$/, replacement: source('basic/@test/helper') },
          { find: /^conformance$/, replacement: source('conformance') },
          { find: /^error$/, replacement: source('error') },
          { find: /^error-test$/, replacement: source('error/@test/helper') },

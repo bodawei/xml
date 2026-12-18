@@ -1,6 +1,6 @@
 /* Copyright ® 2020-2021 by 柏大衛. All rights reserved. */
 
-import { Collector, isSpace, strOrBlank } from 'basic';
+import { Collector, isSpace, strOrBlank } from '@tiramisu-xml/basic';
 import { CharDataPToken } from 'token';
 
 import { ElDeclType, ElementContext, ValidityState } from '../common/validityState';

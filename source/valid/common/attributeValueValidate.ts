@@ -1,6 +1,6 @@
 /* Copyright ® 2021 by 柏大衛. All rights reserved. */
 
-import { Collector } from 'basic';
+import { Collector } from '@tiramisu-xml/basic';
 import { GENERAL_ENTITY_REFERENCE_PTOKEN } from 'pToken';
 import { GENERAL_ENTITY_START_PTOKEN, LiteralValuePToken } from 'token';
 

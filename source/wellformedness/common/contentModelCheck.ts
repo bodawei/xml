@@ -1,7 +1,7 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { Collector, ConformanceVersion } from 'basic';
-import { strOrBlank } from 'basic';
+import { Collector, ConformanceVersion } from '@tiramisu-xml/basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
 import { ContentModelP, isContentModelP } from 'pToken';
 
 import { wellFormedErrorCodes } from '../error/wellFormedError';

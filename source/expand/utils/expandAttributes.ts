@@ -1,8 +1,8 @@
 /* Copyright ® 2020 by 柏大衛. All rights reserved. */
 
-import { Problem } from 'basic';
-import { doAsyncLoop } from 'basic';
-import { strOrBlank, STokenSource } from 'basic';
+import { Problem } from '@tiramisu-xml/basic';
+import { doAsyncLoop } from '@tiramisu-xml/basic';
+import { strOrBlank, STokenSource } from '@tiramisu-xml/basic';
 import { GENERAL_ENTITY_REFERENCE_PTOKEN, GeneralEntityReferencePToken } from 'pToken';
 import {
    AttributeValuePToken,

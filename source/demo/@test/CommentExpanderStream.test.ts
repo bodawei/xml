@@ -1,7 +1,7 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { Range } from 'basic';
-import { toSToken, SToken } from 'basic';
+import { Range } from '@tiramisu-xml/basic';
+import { toSToken, SToken } from '@tiramisu-xml/basic';
 import { CommentPToken } from 'token';
 import { vi, type Mock } from 'vitest';
 

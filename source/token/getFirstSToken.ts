@@ -1,5 +1,5 @@
 // import { ParseToken } from "pToken";
-import { SToken } from 'basic';
+import { SToken } from '@tiramisu-xml/basic';
 
 import { DOCTYPE_END_PTOKEN } from './docTypeEnd';
 import { GENERAL_ENTITY_END_PTOKEN } from './marker/generalEntityEnd';

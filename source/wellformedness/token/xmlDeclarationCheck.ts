@@ -1,7 +1,7 @@
 /* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, Collector } from 'basic';
-import { strOrBlank } from 'basic';
+import { ConformanceVersion, Collector } from '@tiramisu-xml/basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
 import { InstructionField, XmlDeclarationPToken } from 'pToken';
 
 import { charCheck } from '../common/charCheck';

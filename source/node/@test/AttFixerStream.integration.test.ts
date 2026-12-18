@@ -1,7 +1,7 @@
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 
-import { toSToken, SToken, STokenSource } from 'basic';
-import { gatherStreamResults } from 'basic-test';
+import { toSToken, SToken, STokenSource } from '@tiramisu-xml/basic';
+import { gatherStreamResults } from '@tiramisu-xml/basic/test';
 import { XmlDeclarationPToken, XMLDECL_PTOKEN, TextPToken, ParseToken } from 'pToken';
 import { ElementStartPToken } from 'token';
 import { beforeEach, describe, expect, it } from 'vitest';

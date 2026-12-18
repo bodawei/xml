@@ -1,6 +1,6 @@
 /* Copyright ® 2020 by 柏大衛. All rights reserved. */
 
-import { SToken } from 'basic';
+import { SToken } from '@tiramisu-xml/basic';
 import { ParameterEntityDeclarationPToken, PARAMETER_ENTITY_DECLARATION_PTOKEN } from 'pToken';
 
 import { EntityValuePToken } from './EntityValuePToken';

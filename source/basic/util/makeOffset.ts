@@ -1,6 +1,7 @@
-import { getSTokenStartOffset, SToken, isSToken } from 'basic';
-
+import { SToken } from '../sToken/sToken';
 import { Offset } from '../util/offset';
+import { getSTokenStartOffset } from './getSTokenStartOffset';
+import { isSToken } from './isSToken';
 
 function makeOffset(place?: Offset | SToken): Offset | undefined {
    if (isSToken(place)) {

@@ -1,6 +1,6 @@
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 
-import { EntityId } from 'basic';
+import { EntityId } from '@tiramisu-xml/basic';
 import { describe, expect, it } from 'vitest';
 
 import { resolveEntityId } from '../resolveEntityId';

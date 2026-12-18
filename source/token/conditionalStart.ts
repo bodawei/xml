@@ -1,6 +1,6 @@
 /* Copyright ® 2019-2021 by 柏大衛. All rights reserved. */
 
-import { combineSTokens, SToken, STokenSource } from 'basic';
+import { combineSTokens, SToken, STokenSource } from '@tiramisu-xml/basic';
 import { parseParameterEntityReference, ParameterEntityReferencePToken } from 'pToken';
 
 import { SectionStart } from './bridge/section';

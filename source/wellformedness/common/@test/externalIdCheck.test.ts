@@ -1,8 +1,8 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion } from 'basic';
-import { toSToken } from 'basic';
-import { ParamCollector } from 'basic-test';
+import { ConformanceVersion } from '@tiramisu-xml/basic';
+import { toSToken } from '@tiramisu-xml/basic';
+import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { CharRefPToken, ExternalIdP, TextPToken } from 'pToken';
 import { describe, expect, it, vi, type MockedFunction } from 'vitest';
 

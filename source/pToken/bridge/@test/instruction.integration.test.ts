@@ -1,6 +1,6 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { STokenSource, SToken, toSToken } from 'basic';
+import { STokenSource, SToken, toSToken } from '@tiramisu-xml/basic';
 import { ProcessingInstructionPToken, TextDeclarationPToken, XmlDeclarationPToken } from 'pToken';
 
 import { parseInstruction } from '../instruction';

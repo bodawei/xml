@@ -1,6 +1,6 @@
 /* Copyright ® 2021 by 柏大衛. All rights reserved. */
 
-import { ProblemCodes } from 'basic';
+import { ProblemCodes } from '@tiramisu-xml/basic';
 
 // Recall, can not remove a key once we hit 1.0
 // Note: We get codes 1100-1299

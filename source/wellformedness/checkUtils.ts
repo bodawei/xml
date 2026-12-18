@@ -1,5 +1,5 @@
-import { Collector, ConformanceVersion } from 'basic';
-import { SToken, strOrBlank } from 'basic';
+import { Collector, ConformanceVersion } from '@tiramisu-xml/basic';
+import { SToken, strOrBlank } from '@tiramisu-xml/basic';
 import {
    CHARREF_PTOKEN,
    GENERAL_ENTITY_REFERENCE_PTOKEN,

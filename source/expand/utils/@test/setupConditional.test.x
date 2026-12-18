@@ -1,6 +1,6 @@
 /* Copyright ® 2020-2021 by 柏大衛. All rights reserved. */
 
-import { ENTITY_ID, ConformanceVersion } from 'basic';
+import { ENTITY_ID, ConformanceVersion } from '@tiramisu-xml/basic';
 import {
    CharRefPToken,
    ParseType,
@@ -8,7 +8,7 @@ import {
    ParameterEntityReferencePToken,
    TextPToken,
 } from 'pToken';
-import { toSToken, STokenSource } from 'basic';
+import { toSToken, STokenSource } from '@tiramisu-xml/basic';
 import { ConditionalStartPToken, EntityValuePToken } from 'token';
 
 import { ExpandParams } from '../../types';

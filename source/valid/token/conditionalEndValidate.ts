@@ -1,6 +1,6 @@
 /* Copyright ® 2021 by 柏大衛. All rights reserved. */
 
-import { Collector } from 'basic';
+import { Collector } from '@tiramisu-xml/basic';
 import { ConditionalEndPToken, CONDITIONAL_START_PTOKEN } from 'token';
 
 import { ValidityState } from '../common/validityState';

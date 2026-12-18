@@ -1,7 +1,7 @@
 /* Copyright ® 2018-2020 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, Collector } from 'basic';
-import { strOrBlank } from 'basic';
+import { ConformanceVersion, Collector } from '@tiramisu-xml/basic';
+import { strOrBlank } from '@tiramisu-xml/basic';
 import { ParameterEntityReferencePToken } from 'pToken';
 
 import { nameCheck } from '../common/nameCheck';
