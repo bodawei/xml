@@ -1,6 +1,6 @@
-/* Copyright ® 2017-2022 by 柏大衛. All rights reserved. */
+/* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-export * from './versionTypes';
+export * from './type/version';
 export * from './util/problemCodes';
 export * from './sToken/sToken';
 export * from './sToken/STokenSource';

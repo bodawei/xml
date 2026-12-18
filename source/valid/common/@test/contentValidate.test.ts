@@ -1,6 +1,6 @@
 /* Copyright ® 2021-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, XmlEdition, XmlVersion, toSToken } from '@tiramisu-xml/basic';
+import { ConformanceVersion, XmlVersionEdition, toSToken } from '@tiramisu-xml/basic';
 import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { ContentModelP, ElementDeclarationPToken, ParseToken } from 'pToken';
 import { getFirstSToken } from 'token';
@@ -175,17 +175,19 @@ describe('conentValidate (unit)', () => {
       const [token, versions] = items;
       const [v10e1, v10e5, v11e1] = versions;
 
-      const editions: Array<[XmlVersion, XmlEdition, boolean]> = [
-         [1.0, 2, v10e1],
-         [1.0, 5, v10e5],
-         [1.1, 1, v11e1],
+      const editions: Array<[XmlVersionEdition, boolean]> = [
+         [{ version: 1, edition: 2 }, v10e1],
+         [{ version: 1, edition: 5 }, v10e5],
+         [{ version: 1.1, edition: 1 }, v11e1],
       ];
-      editions.forEach(([version, edition, pass]) => {
+      editions.forEach(([versionEdition, pass]) => {
+         const { version, edition } = versionEdition;
+
          it(`${pass ? 'does not report' : 'reports'} an error when a ${
             token.type
          } token is found in an element with element content in ${version}/${edition} (§3.0.0)`, () => {
             const state = new ValidityState({
-               confVer: new ConformanceVersion(version, edition),
+               confVer: new ConformanceVersion(versionEdition),
                elementContext: {
                   contextStack: [
                      {
@@ -355,17 +357,19 @@ describe('conentValidate (unit)', () => {
       const [token, versions] = items;
       const [v10e1, v10e3, v11e2] = versions;
 
-      const editions: Array<[XmlVersion, XmlEdition, boolean]> = [
-         [1.0, 1, v10e1],
-         [1.0, 3, v10e3],
-         [1.1, 2, v11e2],
+      const editions: Array<[XmlVersionEdition, boolean]> = [
+         [{ version: 1, edition: 1 }, v10e1],
+         [{ version: 1, edition: 3 }, v10e3],
+         [{ version: 1.1, edition: 2 }, v11e2],
       ];
-      editions.forEach(([version, edition, pass]) => {
+      editions.forEach(([versionEdition, pass]) => {
+         const { version, edition } = versionEdition;
+
          it(`${pass ? 'does not report' : 'reports'} an error when a ${
             token.type
          } token is found in an element with MIXED content in ${version}/${edition} (§3.0.0)`, () => {
             const state = new ValidityState({
-               confVer: new ConformanceVersion(version, edition),
+               confVer: new ConformanceVersion(versionEdition),
                elementContext: {
                   contextStack: [
                      {
@@ -407,7 +411,7 @@ describe('conentValidate (unit)', () => {
             token.type
          } token is found in an element with an ANY content in ${version}/${edition} (§3.0.0)`, () => {
             const state = new ValidityState({
-               confVer: new ConformanceVersion(version, edition),
+               confVer: new ConformanceVersion(versionEdition),
                elementContext: {
                   contextStack: [
                      {

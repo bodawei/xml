@@ -920,7 +920,7 @@ its future). Apply the stricter lint rules file by file.
 ### Next actions
 
 - Polish files and add each to the override's `excludeFiles`. Small, self-contained ones first
-  (`versionTypes.ts`, `token/`, the small `util/` files), then `sToken/` and `extractor/`.
+  (`type/version.ts`, `token/`, the small `util/` files), then `sToken/` and `extractor/`.
 - Bring each test file in with its source file, under the one-`expect` and setup / work /
   expect rules.
 - Review the exports of `index.ts`. Used by no other module: `getSTokenStartOffset`,

@@ -6,6 +6,7 @@ import {
    ConformanceVersion,
    XmlEdition,
    XmlVersion,
+   XmlVersionEdition,
    SToken,
    STokenSource,
 } from '@tiramisu-xml/basic';
@@ -51,7 +52,10 @@ describe('flat (integration)', () => {
                   parseType: ParseType.DOCUMENT,
                   confVer:
                      verToUse && editionToUse
-                        ? new ConformanceVersion(verToUse, editionToUse)
+                        ? new ConformanceVersion({
+                             version: verToUse,
+                             edition: editionToUse,
+                          } as XmlVersionEdition)
                         : undefined,
                });
                const flat = new FlattenPTokenStream();
