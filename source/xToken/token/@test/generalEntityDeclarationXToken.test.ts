@@ -11,6 +11,7 @@ import {
 import { ParameterEntityEndPToken, ParameterEntityStartPToken } from 'token';
 import { describe, expect, it } from 'vitest';
 
+import { cloneInstance } from '../../common/cloneInstance';
 import { ParameterEntityEndXToken } from '../../marker/parameterEntityEndXToken';
 import { ParameterEntityStartXToken } from '../../marker/parameterEntityStartXToken';
 import { CharRefXToken } from '../charRefXToken';
@@ -50,14 +51,14 @@ describe('GeneralEntityDeclarationXToken()', () => {
 
    it('constructs an entity declaration token with the name and value found in the PToken', () => {
       const result = new GeneralEntityDeclarationXToken(pToken);
-      const modifiedResult = {
-         ...result,
+
+      const modifiedResult = cloneInstance(result, {
          value: result.value.map((x) => {
             delete x.pToken;
 
             return x;
          }),
-      };
+      });
 
       expect(modifiedResult).toEqual({
          externalId: undefined,

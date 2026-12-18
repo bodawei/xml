@@ -479,6 +479,13 @@ tables in the package; `tsc` and all 323 Vitest files pass. What remains is 8
 this project settles on goes in `source/xToken/.oxlintrc.json`, not `.oxlintrc.jsonc`. The
 measurements below predate this.
 
+2026-12-18: `xToken` reports **zero** findings under its own config (stock oxlint plus `sort-keys`),
+with `no-misused-spread` left on. Its 8 findings were all copies made by spreading a class instance
+(`{ ...item }`), which silently turned each copy into a plain object typed as the class. A new
+`common/cloneInstance.ts` copies an object while keeping its prototype, and replaces every such
+spread; the clone tests now use `toStrictEqual` so they check the class too. The last
+`no-duplicate-type-constituents` was a redundant `| undefined` on an optional parameter.
+
 Measured 2026-11-10 on the P9 branches, over `xToken`'s 76 files:
 
 - **Formatting is already perfect.** `oxfmt --check` is clean, as it now is for the whole tree.
@@ -549,10 +556,10 @@ Also still open: `sort-keys` is currently scoped to the strict file set only, so
 - [ ] Decide whether `sort-keys` should also cover `basic` and `valid`, which it exempts today.
 - [ ] Triage the shortlist above rule by rule; widen `.oxlintrc.jsonc` to match, recording the
       deliberate exclusions and their reasons the way the current config already does.
-- [ ] Fix the residue in `xToken` so it reports zero, including the 9 `no-unsafe-enum-comparison`
+- [x] Fix the residue in `xToken` so it reports zero, including the 9 `no-unsafe-enum-comparison`
       and the 1 `switch-exhaustiveness-check` it reports today.
-- [ ] Decide whether `no-misused-spread` stays off, or whether the token-spreading pattern should
-      be expressed in a way that does not need the rule off.
+- [x] Decide whether `no-misused-spread` stays off, or whether the token-spreading pattern should
+      be expressed in a way that does not need the rule off. It stays on; see 2026-12-18 above.
 - [ ] Only then consider holding other modules to the same bar.
 
 ## P15: Make the suite safe for shared-worker (`isolate: false`) runs
