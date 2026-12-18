@@ -12,7 +12,7 @@
    "scripts": {
       "test": "vitest run --root ../.. --coverage=false source/basic/",
       "test:watch": "vitest --root ../.. --coverage=false source/basic/",
-      "lint": "oxlint --type-aware",
+      "lint": "oxlint --type-aware --max-warnings 0",
       "format": "oxfmt",
       "format:check": "oxfmt --check"
    },

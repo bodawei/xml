@@ -1,7 +1,17 @@
 {
    "$schema": "./node_modules/oxlint/configuration_schema.json",
+   "plugins": ["eslint", "typescript", "unicorn", "oxc", "import"],
+   "categories": {
+      "correctness": "error",
+      "suspicious": "error",
+      "pedantic": "error"
+   },
    "ignorePatterns": ["extractor/*New.ts"],
    "rules": {
+      "import/no-duplicates": "error",
+      "max-lines": "off",
+      "max-lines-per-function": "off",
+      "no-inline-comments": "off",
       "no-restricted-imports": [
          "error",
          {
@@ -13,7 +23,24 @@
             ]
          }
       ],
-      "sort-keys": ["error", "asc", { "caseSensitive": false, "minKeys": 2, "natural": true }]
+      "no-var": "error",
+      "prefer-const": "error",
+      "prefer-rest-params": "error",
+      "prefer-spread": "error",
+      "sort-keys": [
+         "error",
+         "asc",
+         {
+            "caseSensitive": false,
+            "minKeys": 2,
+            "natural": true
+         }
+      ],
+      "typescript/no-empty-object-type": "error",
+      "typescript/no-explicit-any": "error",
+      "typescript/no-namespace": "error",
+      "typescript/no-require-imports": "error",
+      "typescript/prefer-readonly-parameter-types": "off"
    },
    "overrides": [
       {
@@ -24,32 +51,47 @@
       },
       {
          "files": ["**/*.ts"],
+         "excludeFiles": [],
          "rules": {
+            "max-classes-per-file": "off",
+            "no-case-declarations": "off",
             "no-control-regex": "off",
+            "no-else-return": "off",
             "no-misleading-character-class": "off",
-            "no-unused-vars": "off",
+            "no-negated-condition": "off",
+            "no-new": "off",
+            "no-shadow": "off",
+            "no-underscore-dangle": "off",
             "no-useless-escape": "off",
+            "require-unicode-regexp": "off",
             "sort-keys": "off",
+            "typescript/consistent-return": "off",
+            "typescript/no-confusing-void-expression": "off",
+            "typescript/no-deprecated": "off",
             "typescript/no-duplicate-type-constituents": "off",
+            "typescript/no-explicit-any": "off",
             "typescript/no-redundant-type-constituents": "off",
-            "typescript/unbound-method": "off"
-         }
-      },
-      {
-         "files": [],
-         "rules": {
-            "no-control-regex": "warn",
-            "no-misleading-character-class": "warn",
-            "no-unused-vars": "warn",
-            "no-useless-escape": "warn",
-            "sort-keys": [
-               "error",
-               "asc",
-               { "caseSensitive": false, "minKeys": 2, "natural": true }
-            ],
-            "typescript/no-duplicate-type-constituents": "warn",
-            "typescript/no-redundant-type-constituents": "warn",
-            "typescript/unbound-method": "warn"
+            "typescript/no-unnecessary-type-parameters": "off",
+            "typescript/no-unsafe-type-assertion": "off",
+            "typescript/prefer-includes": "off",
+            "typescript/prefer-nullish-coalescing": "off",
+            "typescript/strict-boolean-expressions": "off",
+            "typescript/strict-void-return": "off",
+            "typescript/switch-exhaustiveness-check": "off",
+            "typescript/unbound-method": "off",
+            "unicorn/consistent-function-scoping": "off",
+            "unicorn/escape-case": "off",
+            "unicorn/explicit-length-check": "off",
+            "unicorn/no-immediate-mutation": "off",
+            "unicorn/no-lonely-if": "off",
+            "unicorn/no-negated-condition": "off",
+            "unicorn/no-typeof-undefined": "off",
+            "unicorn/no-useless-undefined": "off",
+            "unicorn/prefer-at": "off",
+            "unicorn/prefer-code-point": "off",
+            "unicorn/prefer-regexp-test": "off",
+            "unicorn/prefer-string-replace-all": "off",
+            "unicorn/prefer-string-slice": "off"
          }
       }
    ]

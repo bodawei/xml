@@ -23,6 +23,7 @@ README goals and the current code; edit, reorder, or replace them as priorities 
 | P12 | done   | Switch to one of the mono repo systems so we can lock down cross "package" dependencies |
 | P17 | done   | Make `basic` a workspace package                                                        |
 | P29 | active | Polish and reorganize `basic`                                                           |
+| P30 | idea   | Widen `xToken`'s lint rules to match `basic`'s                                          |
 | P13 | idea   | Clarify/fix the impossible to "fix" core of the parsing loop                            |
 | P15 | idea   | Make the suite safe for shared-worker (`isolate: false`) runs                           |
 | P16 | idea   | Evaluate Nx on top of the pnpm workspace (`affected`, caching)                          |
@@ -885,32 +886,73 @@ worth it only where the new API cannot be shared with the old callers.
 
 ### Done when
 
-`basic` is formatting- and lint-clean under its own near-stock `.oxlintrc.json` and
-`.oxfmtrc.json` (as `xToken` is), its tests follow the one-`expect`, setup / work / expect
+`basic` is formatting- and lint-clean under its own `.oxlintrc.json` and `.oxfmtrc.json`
+with no unpolished-files override left, its tests follow the one-`expect`, setup / work / expect
 rules, and its `README.md` describes what it holds.
 
 ### Current state
 
 Decided (2026-12-18): keep the name `basic`. Leave `extractor/*New.ts` as it is (P1 decides
-its future). Use exactly xToken's lint rules, and apply them file by file.
+its future). Apply the stricter lint rules file by file.
 
-- `basic` has its own `.oxlintrc.json` and `.oxfmtrc.json`, and `lint` / `format` /
-  `format:check` scripts. The root `.oxlintrc.jsonc` no longer configures it, so `basic` lost
-  the `import` and recommended-type-checked rules it had there.
-- `.oxlintrc.json` is xToken's config plus the test-helper import rule. An override switches
-  off, for every file, the 8 rules that still report in `basic`; the last override turns them
-  back on for the files listed in its `files`, which are the polished ones. None yet.
-- Measured against the full rules (2026-12-18): 422 findings in 32 files, 395 of them
-  `sort-keys`. Others: `util/chars.ts` 15, `extractor/PeekDecl.ts` 5, a few elsewhere.
+- `basic` has its own `.oxlintrc.json` and `.oxfmtrc.json`, and `lint` (`--max-warnings 0`)
+  / `format` / `format:check` scripts. The root `.oxlintrc.jsonc` no longer configures it.
+- Lint rules, decided 2026-12-18: stricter than xToken's (P30 revisits xToken). oxlint has no
+  "recommended" preset, only categories, and only `correctness` is on by default, so:
+   - the `correctness`, `suspicious` and `pedantic` categories are on, as errors, plus the `import`
+     plugin;
+   - `max-lines`, `max-lines-per-function`, `no-inline-comments` and
+     `typescript/prefer-readonly-parameter-types` (noisy, opinionated) are off;
+   - named from `restriction` and `style`: `no-explicit-any`, `no-var`, `no-namespace`,
+     `no-require-imports`, `no-empty-object-type`, `prefer-const`, `prefer-rest-params`,
+     `prefer-spread`, `import/no-duplicates`;
+   - plus `sort-keys` and the test-helper import rule.
+
+   This covers the import and recommended-type-checked rules `basic` had in the root config.
+
+- One override switches off, for every file except those in its `excludeFiles` (the polished
+  files, none yet), the 39 rules that report anywhere in `basic`. oxlint overrides cannot set
+  `categories`, hence the rule list.
+- Measured against the full rules (2026-12-18): 689 findings, 391 of them `sort-keys`, 79
+  `no-underscore-dangle`, 30 `no-unsafe-type-assertion`.
 - `RANGES.md` is excluded from oxfmt, which would flatten its ASCII-art ranges.
 
 ### Next actions
 
-- Polish files and add each to the polished list. Small, self-contained ones first
+- Polish files and add each to the override's `excludeFiles`. Small, self-contained ones first
   (`versionTypes.ts`, `token/`, the small `util/` files), then `sToken/` and `extractor/`.
 - Bring each test file in with its source file, under the one-`expect` and setup / work /
   expect rules.
 - Review the exports of `index.ts`. Used by no other module: `getSTokenStartOffset`,
   `isSToken`, `makeOffset`, `isRestrictedChar`, `ExtractorMap`, `ProblemConstructor`,
   `ProblemParam`.
-- When the list covers every file, drop both overrides.
+- When the list covers every file, drop the override.
+
+## P30: Widen `xToken`'s lint rules to match `basic`'s
+
+### Goal
+
+`xToken`'s `.oxlintrc.json` is stock oxlint plus `sort-keys`, which turns on only the
+`correctness` category. It leaves out rules the rest of the repo relies on, such as
+`no-explicit-any` and the `no-unsafe-*` family. P29 gave `basic` a wider set (see its
+"Current state"); `xToken` should be held to the same rules, so it stays the reference.
+
+### Done when
+
+`xToken`'s `.oxlintrc.json` has the same rules as `basic`'s (without its unpolished-files
+override), and `pnpm -F @tiramisu-xml/xtoken lint` is clean.
+
+### Current state
+
+Not started. Measured 2026-12-18 with `suspicious` and `pedantic` on top of the current
+config:
+
+- `suspicious`: 53 findings, 38 `no-unsafe-type-assertion`, 9 `no-unsafe-enum-comparison`,
+  4 `no-new`.
+- `pedantic`: 112 findings, mostly `prefer-readonly-parameter-types` (71) and
+  `max-lines-per-function` (24), both off in `basic`'s set. None from the `no-unsafe-*`
+  rules.
+
+### Next actions
+
+- Copy `basic`'s rules into `xToken`'s config and fix what they report.
