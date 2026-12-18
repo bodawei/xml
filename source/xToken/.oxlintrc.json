@@ -1,6 +1,25 @@
 {
    "$schema": "./node_modules/oxlint/configuration_schema.json",
    "rules": {
+      "no-restricted-imports": [
+         "error",
+         {
+            "patterns": [
+               {
+                  "group": ["@tiramisu-xml/*/test"],
+                  "message": "Only test code (under @test/) may import a test helper."
+               }
+            ]
+         }
+      ],
       "sort-keys": ["error", "asc", { "caseSensitive": false, "minKeys": 2, "natural": true }]
-   }
+   },
+   "overrides": [
+      {
+         "files": ["**/@test/**"],
+         "rules": {
+            "no-restricted-imports": "off"
+         }
+      }
+   ]
 }
