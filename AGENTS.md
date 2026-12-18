@@ -87,10 +87,8 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
 - Treat that as a claim about _style_, not about lint. `xToken` has its own, near-stock
   `source/xToken/.oxlintrc.json` and `.oxfmtrc.json`, which oxlint and oxfmt use for its
   files instead of the root configs (run them with `pnpm -F @tiramisu-xml/xtoken lint` /
-  `format:check`). It is formatting- and `sort-keys`-clean, but still reports 8
-  `no-misused-spread` warnings and 1 `no-duplicate-type-constituents`. Making it
-  lint-perfect is ROADMAP P14 — so do not read "canonical" as "lint-clean", and do not
-  copy a pattern out of it merely because it currently reports nothing.
+  `format:check`). It is formatting- and lint-clean under those configs, which are not the root
+  rules the rest of the repo is held to.
 - `source/basic/` and `source/valid/` follow the same conventions and are the two
   modules under the `import` rules and typescript-eslint's recommended-type-checked
   set in `.oxlintrc.jsonc`; use them for foundational patterns that `xToken` does not
@@ -143,7 +141,7 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
 
 ## Workspace packages
 
-The repo is moving to one pnpm workspace package per module (ROADMAP P12). So far only
+The repo is moving to one pnpm workspace package per module (ROADMAP P17 to P28). So far only
 `source/xToken` is one, published in the workspace as `@tiramisu-xml/xtoken`.
 Everything else is still part of the root package and reached through path aliases.
 
