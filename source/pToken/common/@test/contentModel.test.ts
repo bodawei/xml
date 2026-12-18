@@ -65,15 +65,15 @@ describe('ContentModel (unit)', () => {
    describe('construction', () => {
       it('returns simple instance given no parameter', () => {
          expect(new ContentModelP()).toMatchInlineSnapshot(`
-            ContentModelP {
-              "close": undefined,
-              "closeSpace": undefined,
-              "delimitedParticles": [],
-              "open": undefined,
-              "openSpace": undefined,
-              "repeat": undefined,
-              "repeatSpace": undefined,
-            }
+           ContentModelP {
+             "close": undefined,
+             "closeSpace": undefined,
+             "delimitedParticles": [],
+             "open": undefined,
+             "openSpace": undefined,
+             "repeat": undefined,
+             "repeatSpace": undefined,
+           }
          `);
       });
 

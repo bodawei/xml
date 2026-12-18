@@ -21,11 +21,11 @@ describe('wellformedness', () => {
 
    it('adds several errors to the fatalError', () => {
       expect(fatalErrorCodes.id).toMatchInlineSnapshot(`
-         {
-           "REFERENCE_INVALID_UNPARSED": "REFERENCE_INVALID_UNPARSED",
-           "TEXTDECL_INVALID_SPACE": "TEXTDECL_INVALID_SPACE",
-           "XMLDECL_INVALID_SPACE": "XMLDECL_INVALID_SPACE",
-         }
+        {
+          "REFERENCE_INVALID_UNPARSED": "REFERENCE_INVALID_UNPARSED",
+          "TEXTDECL_INVALID_SPACE": "TEXTDECL_INVALID_SPACE",
+          "XMLDECL_INVALID_SPACE": "XMLDECL_INVALID_SPACE",
+        }
       `);
    });
 });

@@ -23,16 +23,16 @@ describe('getSTokenStartOffset() (unit)', () => {
       );
 
       expect(offset).toMatchInlineSnapshot(`
-         Offset {
-           "column": 3,
-           "entityId": EntityId {
-             "publicId": undefined,
-             "systemId": undefined,
-             "type": "ENTITY_ID",
-           },
-           "index": 1,
-           "row": 2,
-         }
+        Offset {
+          "column": 3,
+          "entityId": EntityId {
+            "publicId": undefined,
+            "systemId": undefined,
+            "type": "ENTITY_ID",
+          },
+          "index": 1,
+          "row": 2,
+        }
       `);
    });
 });

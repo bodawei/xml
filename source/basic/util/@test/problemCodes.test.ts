@@ -18,26 +18,26 @@ describe('ProblemCodes()', () => {
       });
 
       expect(result).toMatchInlineSnapshot(`
-         ProblemCodes {
-           "code": {
-             "ID": 1,
-             "ID2": 2,
-           },
-           "id": {
-             "ID": "ID",
-             "ID2": "ID2",
-           },
-           "mapping": {
-             "ID": {
-               "code": 1,
-               "message": "whee",
-             },
-             "ID2": {
-               "code": 2,
-               "message": "whee {0} {{1} {1} {0}",
-             },
-           },
-         }
+        ProblemCodes {
+          "code": {
+            "ID": 1,
+            "ID2": 2,
+          },
+          "id": {
+            "ID": "ID",
+            "ID2": "ID2",
+          },
+          "mapping": {
+            "ID": {
+              "code": 1,
+              "message": "whee",
+            },
+            "ID2": {
+              "code": 2,
+              "message": "whee {0} {{1} {1} {0}",
+            },
+          },
+        }
       `);
    });
 

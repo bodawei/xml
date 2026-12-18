@@ -28,10 +28,10 @@ describe('space (unit)', () => {
       const token = new SpaceXToken('\t');
 
       expect(token).toMatchInlineSnapshot(`
-         SpaceXToken {
-           "text": "	",
-           "type": "SPACE_XTOKEN",
-         }
+        SpaceXToken {
+          "text": "	",
+          "type": "SPACE_XTOKEN",
+        }
       `);
    });
 });

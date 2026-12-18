@@ -632,36 +632,36 @@ describe('DocumentChecker (unit)', () => {
             const p3 = checker.check(cdata);
 
             expect([...p1, ...p2, ...p3]).toMatchInlineSnapshot(`
-               [
-                 WellFormedError {
-                   "code": 1003,
-                   "context": Offset {
-                     "column": 0,
-                     "entityId": EntityId {
-                       "publicId": undefined,
-                       "systemId": undefined,
-                       "type": "ENTITY_ID",
-                     },
-                     "index": 0,
-                     "row": 0,
-                   },
-                   "id": "TOKEN_INVALID_CONTEXT",
-                   "message": "The token (CDATA_PTOKEN) must not be used in this location.",
-                   "place": Offset {
-                     "column": 0,
-                     "entityId": EntityId {
-                       "publicId": undefined,
-                       "systemId": undefined,
-                       "type": "ENTITY_ID",
-                     },
-                     "index": 0,
-                     "row": 0,
-                   },
-                   "severity": "FATAL_ERROR_SEVERITY",
-                   "source": "wellformed",
-                   "type": "PROBLEM",
-                 },
-               ]
+              [
+                WellFormedError {
+                  "code": 1003,
+                  "context": Offset {
+                    "column": 0,
+                    "entityId": EntityId {
+                      "publicId": undefined,
+                      "systemId": undefined,
+                      "type": "ENTITY_ID",
+                    },
+                    "index": 0,
+                    "row": 0,
+                  },
+                  "id": "TOKEN_INVALID_CONTEXT",
+                  "message": "The token (CDATA_PTOKEN) must not be used in this location.",
+                  "place": Offset {
+                    "column": 0,
+                    "entityId": EntityId {
+                      "publicId": undefined,
+                      "systemId": undefined,
+                      "type": "ENTITY_ID",
+                    },
+                    "index": 0,
+                    "row": 0,
+                  },
+                  "severity": "FATAL_ERROR_SEVERITY",
+                  "source": "wellformed",
+                  "type": "PROBLEM",
+                },
+              ]
             `);
          });
 
@@ -670,36 +670,36 @@ describe('DocumentChecker (unit)', () => {
             const p2 = checker.check(cdata);
 
             expect([...p1, ...p2]).toMatchInlineSnapshot(`
-               [
-                 WellFormedError {
-                   "code": 1003,
-                   "context": Offset {
-                     "column": 0,
-                     "entityId": EntityId {
-                       "publicId": undefined,
-                       "systemId": undefined,
-                       "type": "ENTITY_ID",
-                     },
-                     "index": 0,
-                     "row": 0,
-                   },
-                   "id": "TOKEN_INVALID_CONTEXT",
-                   "message": "The token (CDATA_PTOKEN) must not be used in this location.",
-                   "place": Offset {
-                     "column": 0,
-                     "entityId": EntityId {
-                       "publicId": undefined,
-                       "systemId": undefined,
-                       "type": "ENTITY_ID",
-                     },
-                     "index": 0,
-                     "row": 0,
-                   },
-                   "severity": "FATAL_ERROR_SEVERITY",
-                   "source": "wellformed",
-                   "type": "PROBLEM",
-                 },
-               ]
+              [
+                WellFormedError {
+                  "code": 1003,
+                  "context": Offset {
+                    "column": 0,
+                    "entityId": EntityId {
+                      "publicId": undefined,
+                      "systemId": undefined,
+                      "type": "ENTITY_ID",
+                    },
+                    "index": 0,
+                    "row": 0,
+                  },
+                  "id": "TOKEN_INVALID_CONTEXT",
+                  "message": "The token (CDATA_PTOKEN) must not be used in this location.",
+                  "place": Offset {
+                    "column": 0,
+                    "entityId": EntityId {
+                      "publicId": undefined,
+                      "systemId": undefined,
+                      "type": "ENTITY_ID",
+                    },
+                    "index": 0,
+                    "row": 0,
+                  },
+                  "severity": "FATAL_ERROR_SEVERITY",
+                  "source": "wellformed",
+                  "type": "PROBLEM",
+                },
+              ]
             `);
          });
 
