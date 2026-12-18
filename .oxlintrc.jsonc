@@ -57,6 +57,28 @@
    // those files instead of this one (nested configs do not merge). Only 'typeAware' still comes
    // from here, since oxlint accepts it in the root config alone.
    "overrides": [
+      // basic: test helpers (`@tiramisu-xml/<name>/test`) only from test code. check:deps
+      // enforces the same thing; this reports it in the editor. xToken has its own copy.
+      {
+         "files": ["source/basic/**/*.ts"],
+         "rules": {
+            "no-restricted-imports": [
+               "error",
+               {
+                  "patterns": [
+                     {
+                        "group": ["@tiramisu-xml/*/test"],
+                        "message": "Only test code (under @test/) may import a test helper.",
+                     },
+                  ],
+               },
+            ],
+         },
+      },
+      {
+         "files": ["source/basic/**/@test/**"],
+         "rules": { "no-restricted-imports": "off" },
+      },
       // basic and valid: the import rules and typescript-eslint's recommended-type-checked set.
       {
          "files": ["source/basic/**/*.ts", "source/valid/**/*.ts"],

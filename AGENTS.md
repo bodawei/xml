@@ -150,7 +150,8 @@ packages. Everything else is still part of the root package and reached through 
   as `@tiramisu-xml/xtoken/types` fails in `tsc`, Vitest, Node and `check:deps` alike.
 - A package with a test helper exports it as the `./test` subpath, pointing at
   `@test/helper/index.ts` (`@tiramisu-xml/basic/test`), in place of a `<name>-test` alias.
-  `check:deps` (`test-helpers-only-from-tests`) keeps non-test code from importing it.
+  `check:deps` (`test-helpers-only-from-tests`) keeps non-test code from importing it; in
+  `basic` and `xToken`, oxlint's `no-restricted-imports` also reports it in the editor.
 - A package's own files never import it by its package name: code imports its siblings by
   relative path, and so do its tests.
 - A consumer must declare the package (`"@tiramisu-xml/xtoken": "workspace:*"`); the root
