@@ -3,8 +3,7 @@
 import { basename, dirname, relative, resolve, join } from 'path';
 import { Transform } from 'stream';
 
-import { EntityId, ENTITY_ID } from '@tiramisu-xml/basic';
-import { STokenSource } from '@tiramisu-xml/basic';
+import { EntityId, ENTITY_ID, STokenSource } from '@tiramisu-xml/basic';
 import { EntityExpander, OpaqueEntityLoc, RetrieveResults, AttributeValueResults } from 'expand';
 import { PTokenStream, PTokenLiteralStream } from 'node';
 import { ParseType } from 'pToken';

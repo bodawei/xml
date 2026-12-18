@@ -1,7 +1,6 @@
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 
-import { EntityId } from '@tiramisu-xml/basic';
-import { STokenSource } from '@tiramisu-xml/basic';
+import { EntityId, STokenSource } from '@tiramisu-xml/basic';
 import { CHARREF_PTOKEN, PARAMETER_ENTITY_REFERENCE_PTOKEN, TEXT_PTOKEN } from 'pToken';
 import {
    EntityValuePToken,

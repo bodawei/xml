@@ -1,7 +1,6 @@
 /* Copyright ® 2020 by 柏大衛. All rights reserved. */
 
-import { Collector } from '@tiramisu-xml/basic';
-import { strOrBlank } from '@tiramisu-xml/basic';
+import { Collector, strOrBlank } from '@tiramisu-xml/basic';
 import { DeclarationStart } from 'token';
 
 import { wellFormedErrorCodes } from '../error/wellFormedError';

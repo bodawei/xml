@@ -1,5 +1,4 @@
-import { ConformanceVersion, Collector } from '@tiramisu-xml/basic';
-import { SToken } from '@tiramisu-xml/basic';
+import { ConformanceVersion, Collector, SToken } from '@tiramisu-xml/basic';
 import { pattern as BCP47_REGEX } from 'bcp47-validate';
 import { GENERAL_ENTITY_REFERENCE_PTOKEN, isTextPToken } from 'pToken';
 import { AttributeValuePToken } from 'token';

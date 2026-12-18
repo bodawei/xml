@@ -1,7 +1,15 @@
 /* Copyright ® 2020-2026 by 柏大衛. All rights reserved. */
 
-import { Token, Range, EntityId, ENTITY_ID, Problem } from '@tiramisu-xml/basic';
-import { toSToken, SToken, STokenSource } from '@tiramisu-xml/basic';
+import {
+   Token,
+   Range,
+   EntityId,
+   ENTITY_ID,
+   Problem,
+   toSToken,
+   SToken,
+   STokenSource,
+} from '@tiramisu-xml/basic';
 import { PTokenStream, PTokenLiteralStream } from 'node';
 import {
    ParseType,

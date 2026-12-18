@@ -1,7 +1,6 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { extractSurrogatePair } from '@tiramisu-xml/basic';
-import { SToken, STokenSource } from '@tiramisu-xml/basic';
+import { extractSurrogatePair, SToken, STokenSource } from '@tiramisu-xml/basic';
 
 const CHARREF_PTOKEN = 'CHARREF_PTOKEN';
 

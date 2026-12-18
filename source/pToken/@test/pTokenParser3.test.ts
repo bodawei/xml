@@ -1,7 +1,13 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { CONFORMANCE_VERSION, ENTITY_ID, EntityId, ConformanceVersion } from '@tiramisu-xml/basic';
-import { SToken, STokenSource } from '@tiramisu-xml/basic';
+import {
+   CONFORMANCE_VERSION,
+   ENTITY_ID,
+   EntityId,
+   ConformanceVersion,
+   SToken,
+   STokenSource,
+} from '@tiramisu-xml/basic';
 import { ELEMENT_DECLARATION_PTOKEN, TEXT_PTOKEN, ParseToken, ParseType } from 'pToken';
 // import { SToken, toSToken } from '@tiramisu-xml/basic';
 import { MockSTokenSource } from 'pToken-test';

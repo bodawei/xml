@@ -7,8 +7,9 @@ import {
    ConformanceVersion,
    PROBLEM,
    Problem,
+   STokenSource,
+   strOrBlank,
 } from '@tiramisu-xml/basic';
-import { STokenSource, strOrBlank } from '@tiramisu-xml/basic';
 import {
    ATTLIST_DECLARATION_PTOKEN,
    ELEMENT_DECLARATION_PTOKEN,

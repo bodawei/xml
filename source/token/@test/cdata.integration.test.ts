@@ -1,7 +1,6 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, Range, EntityId } from '@tiramisu-xml/basic';
-import { SToken, STokenSource } from '@tiramisu-xml/basic';
+import { ConformanceVersion, Range, EntityId, SToken, STokenSource } from '@tiramisu-xml/basic';
 import { makeSTokenMaker } from 'pToken-test';
 import { beforeEach, describe, expect, it } from 'vitest';
 

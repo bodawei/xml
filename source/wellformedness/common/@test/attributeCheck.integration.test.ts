@@ -1,7 +1,12 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, ProblemCollector } from '@tiramisu-xml/basic';
-import { SToken, STokenSource, toSToken } from '@tiramisu-xml/basic';
+import {
+   ConformanceVersion,
+   ProblemCollector,
+   SToken,
+   STokenSource,
+   toSToken,
+} from '@tiramisu-xml/basic';
 import { parseAttribute } from 'token';
 
 import { warningCodes } from '../../error/warningCodes';

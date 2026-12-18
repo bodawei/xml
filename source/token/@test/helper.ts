@@ -1,7 +1,6 @@
 /* Copyright ® 2018-220 by 柏大衛. All rights reserved. */
 
-import { EntityId, Range } from '@tiramisu-xml/basic';
-import { SToken, toSToken } from '@tiramisu-xml/basic';
+import { EntityId, Range, SToken, toSToken } from '@tiramisu-xml/basic';
 import {
    AttListDeclarationPToken,
    CharRefPToken,

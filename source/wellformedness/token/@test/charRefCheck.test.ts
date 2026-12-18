@@ -1,7 +1,6 @@
 /* Copyright ® 2018-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, extractSurrogatePair, isChar } from '@tiramisu-xml/basic';
-import { toSToken } from '@tiramisu-xml/basic';
+import { ConformanceVersion, extractSurrogatePair, isChar, toSToken } from '@tiramisu-xml/basic';
 import { ParamCollector } from '@tiramisu-xml/basic/test';
 import { CharRefPToken } from 'pToken';
 import { makeCharRef } from 'token-test';

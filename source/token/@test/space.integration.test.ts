@@ -1,7 +1,6 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { EntityId, Range } from '@tiramisu-xml/basic';
-import { SToken, STokenSource } from '@tiramisu-xml/basic';
+import { EntityId, Range, SToken, STokenSource } from '@tiramisu-xml/basic';
 import { describe, expect, it } from 'vitest';
 
 import { parseSpace } from '../space';

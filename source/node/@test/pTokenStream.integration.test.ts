@@ -1,7 +1,6 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { CONFORMANCE_VERSION, ENTITY_ID } from '@tiramisu-xml/basic';
-import { STokenSource } from '@tiramisu-xml/basic';
+import { CONFORMANCE_VERSION, ENTITY_ID, STokenSource } from '@tiramisu-xml/basic';
 import {
    GENERAL_ENTITY_DECLARATION_PTOKEN,
    GENERAL_ENTITY_REFERENCE_PTOKEN,

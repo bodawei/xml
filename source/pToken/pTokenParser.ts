@@ -1,7 +1,6 @@
 /* Copyright ® 2017-2026 by 柏大衛. All rights reserved. */
 
-import { ConformanceVersion, EntityId } from '@tiramisu-xml/basic';
-import { strOrBlank, STokenSource } from '@tiramisu-xml/basic';
+import { ConformanceVersion, EntityId, strOrBlank, STokenSource } from '@tiramisu-xml/basic';
 import {
    ParseType,
    ParseToken,
