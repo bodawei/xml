@@ -1,8 +1,5 @@
 /* Copyright ® 2026 by 柏大衛. All rights reserved. */
 
-// basic's own lint rules (ROADMAP P29). oxlint uses this file for basic instead of the root
-// .oxlintrc.jsonc; nested configs do not merge. oxlint has no "recommended" preset, only
-// categories, so the three below are on and a few rules from other categories are named.
 {
    "$schema": "./node_modules/oxlint/configuration_schema.json",
    "plugins": ["eslint", "typescript", "unicorn", "oxc", "import"],
@@ -14,12 +11,6 @@
    // Unfinished extractor rewrite (ROADMAP P1); tsconfig.json excludes it too.
    "ignorePatterns": ["extractor/*New.ts"],
    "rules": {
-      // Off for every file: these report on size and taste more than on quality.
-      "max-lines": "off",
-      "max-lines-per-function": "off",
-      "no-inline-comments": "off",
-      "typescript/prefer-readonly-parameter-types": "off",
-
       // From the restriction and style categories, which are not on as a whole.
       "import/no-duplicates": "error",
       "no-var": "error",
@@ -31,8 +22,7 @@
       "typescript/no-namespace": "error",
       "typescript/no-require-imports": "error",
 
-      // Test helpers (@tiramisu-xml/<name>/test) only from test code; check:deps enforces the
-      // same thing.
+      // Test helpers (@tiramisu-xml/<name>/test) only from test code; check:deps also enforces
       "no-restricted-imports": [
          "error",
          {
@@ -59,12 +49,17 @@
       // of files is complete. Overrides cannot set categories, hence the list of rules.
       {
          "files": ["**/*.ts"],
-         "excludeFiles": [],
+         "excludeFiles": [
+            // polished files go here
+         ],
          "rules": {
             "max-classes-per-file": "off",
+            "max-lines": "off",
+            "max-lines-per-function": "off",
             "no-case-declarations": "off",
             "no-control-regex": "off",
             "no-else-return": "off",
+            "no-inline-comments": "off",
             "no-misleading-character-class": "off",
             "no-negated-condition": "off",
             "no-new": "off",
@@ -83,6 +78,7 @@
             "typescript/no-unsafe-type-assertion": "off",
             "typescript/prefer-includes": "off",
             "typescript/prefer-nullish-coalescing": "off",
+            "typescript/prefer-readonly-parameter-types": "off",
             "typescript/strict-boolean-expressions": "off",
             "typescript/strict-void-return": "off",
             "typescript/switch-exhaustiveness-check": "off",

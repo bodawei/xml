@@ -901,17 +901,17 @@ its future). Apply the stricter lint rules file by file.
   "recommended" preset, only categories, and only `correctness` is on by default, so:
    - the `correctness`, `suspicious` and `pedantic` categories are on, as errors, plus the `import`
      plugin;
-   - `max-lines`, `max-lines-per-function`, `no-inline-comments` and
-     `typescript/prefer-readonly-parameter-types` (noisy, opinionated) are off;
    - named from `restriction` and `style`: `no-explicit-any`, `no-var`, `no-namespace`,
      `no-require-imports`, `no-empty-object-type`, `prefer-const`, `prefer-rest-params`,
      `prefer-spread`, `import/no-duplicates`;
-   - plus `sort-keys` and the test-helper import rule.
+   - plus `sort-keys` and the test-helper import rule;
+   - no rule in those categories is off for polished files, so they are held to
+     `max-lines` (300), `max-lines-per-function` (50) and `no-inline-comments` too.
 
    This covers the import and recommended-type-checked rules `basic` had in the root config.
 
 - One override switches off, for every file except those in its `excludeFiles` (the polished
-  files, none yet), the 39 rules that report anywhere in `basic`. oxlint overrides cannot set
+  files, none yet), the 43 rules that report anywhere in `basic`. oxlint overrides cannot set
   `categories`, hence the rule list.
 - Measured against the full rules (2026-12-18): 689 findings, 391 of them `sort-keys`, 79
   `no-underscore-dangle`, 30 `no-unsafe-type-assertion`.
