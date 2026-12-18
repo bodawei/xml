@@ -109,7 +109,7 @@ class EntityExpander {
       this.expandParams = {
          confVer: new ConformanceVersion(),
          entityDetails: new EntityDetails(),
-         entityId: new EntityId(''),
+         entityId: new EntityId(),
          loadExternalEntities: validating,
          utils: processors,
       };

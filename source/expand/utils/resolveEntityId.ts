@@ -1,4 +1,4 @@
-/* Copyright ® 2016-2020 by 柏大衛. All rights reserved. */
+/* Copyright ® 2016-2026 by 柏大衛. All rights reserved. */
 
 import { EntityId, ENTITY_ID } from '@tiramisu-xml/basic';
 
@@ -59,18 +59,19 @@ function systemIsProtocolRelative(systemId: string): boolean {
  */
 function resolveEntityId(baseId: EntityId | OpaqueEntityLoc, newEntity: EntityId): OpaqueEntityLoc {
    let base: string;
-   let resolved = newEntity?.systemId || './missingSystemid.xml';
+   const systemId = newEntity?.systemId ?? '';
+   let resolved = systemId || './missingSystemid.xml';
 
    if (isEntityId(baseId)) {
-      base = baseId.systemId;
+      base = baseId.systemId ?? '';
    } else {
       base = baseId as string;
    }
 
-   if (base && systemIsRelative(newEntity.systemId)) {
-      resolved = getDirOf(base) + newEntity.systemId;
-   } else if (base && systemIsProtocolRelative(newEntity.systemId)) {
-      resolved = getDirOf(getSystemProtocol(base)) + newEntity.systemId;
+   if (base && systemIsRelative(systemId)) {
+      resolved = getDirOf(base) + systemId;
+   } else if (base && systemIsProtocolRelative(systemId)) {
+      resolved = getDirOf(getSystemProtocol(base)) + systemId;
    }
 
    return resolved;

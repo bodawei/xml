@@ -105,7 +105,7 @@ describe('ContentModel (integration)', () => {
                        "endRow": 0,
                        "entityId": EntityId {
                          "publicId": undefined,
-                         "systemId": "",
+                         "systemId": undefined,
                          "type": "ENTITY_ID",
                        },
                        "startColumn": 42,
@@ -127,7 +127,7 @@ describe('ContentModel (integration)', () => {
                            "endRow": 0,
                            "entityId": EntityId {
                              "publicId": undefined,
-                             "systemId": "",
+                             "systemId": undefined,
                              "type": "ENTITY_ID",
                            },
                            "startColumn": 7,
@@ -146,7 +146,7 @@ describe('ContentModel (integration)', () => {
                            "endRow": 0,
                            "entityId": EntityId {
                              "publicId": undefined,
-                             "systemId": "",
+                             "systemId": undefined,
                              "type": "ENTITY_ID",
                            },
                            "startColumn": 8,
@@ -166,7 +166,7 @@ describe('ContentModel (integration)', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 2,
@@ -186,7 +186,7 @@ describe('ContentModel (integration)', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 5,
@@ -205,7 +205,7 @@ describe('ContentModel (integration)', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 6,
@@ -227,7 +227,7 @@ describe('ContentModel (integration)', () => {
                            "endRow": 0,
                            "entityId": EntityId {
                              "publicId": undefined,
-                             "systemId": "",
+                             "systemId": undefined,
                              "type": "ENTITY_ID",
                            },
                            "startColumn": 36,
@@ -246,7 +246,7 @@ describe('ContentModel (integration)', () => {
                            "endRow": 0,
                            "entityId": EntityId {
                              "publicId": undefined,
-                             "systemId": "",
+                             "systemId": undefined,
                              "type": "ENTITY_ID",
                            },
                            "startColumn": 37,
@@ -266,7 +266,7 @@ describe('ContentModel (integration)', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 33,
@@ -288,7 +288,7 @@ describe('ContentModel (integration)', () => {
                                  "endRow": 0,
                                  "entityId": EntityId {
                                    "publicId": undefined,
-                                   "systemId": "",
+                                   "systemId": undefined,
                                    "type": "ENTITY_ID",
                                  },
                                  "startColumn": 27,
@@ -307,7 +307,7 @@ describe('ContentModel (integration)', () => {
                                  "endRow": 0,
                                  "entityId": EntityId {
                                    "publicId": undefined,
-                                   "systemId": "",
+                                   "systemId": undefined,
                                    "type": "ENTITY_ID",
                                  },
                                  "startColumn": 28,
@@ -327,7 +327,7 @@ describe('ContentModel (integration)', () => {
                                    "endRow": 0,
                                    "entityId": EntityId {
                                      "publicId": undefined,
-                                     "systemId": "",
+                                     "systemId": undefined,
                                      "type": "ENTITY_ID",
                                    },
                                    "startColumn": 24,
@@ -349,7 +349,7 @@ describe('ContentModel (integration)', () => {
                                        "endRow": 0,
                                        "entityId": EntityId {
                                          "publicId": undefined,
-                                         "systemId": "",
+                                         "systemId": undefined,
                                          "type": "ENTITY_ID",
                                        },
                                        "startColumn": 17,
@@ -368,7 +368,7 @@ describe('ContentModel (integration)', () => {
                                        "endRow": 0,
                                        "entityId": EntityId {
                                          "publicId": undefined,
-                                         "systemId": "",
+                                         "systemId": undefined,
                                          "type": "ENTITY_ID",
                                        },
                                        "startColumn": 18,
@@ -388,7 +388,7 @@ describe('ContentModel (integration)', () => {
                                          "endRow": 0,
                                          "entityId": EntityId {
                                            "publicId": undefined,
-                                           "systemId": "",
+                                           "systemId": undefined,
                                            "type": "ENTITY_ID",
                                          },
                                          "startColumn": 13,
@@ -407,7 +407,7 @@ describe('ContentModel (integration)', () => {
                                          "endRow": 0,
                                          "entityId": EntityId {
                                            "publicId": undefined,
-                                           "systemId": "",
+                                           "systemId": undefined,
                                            "type": "ENTITY_ID",
                                          },
                                          "startColumn": 16,
@@ -434,7 +434,7 @@ describe('ContentModel (integration)', () => {
                                          "endRow": 0,
                                          "entityId": EntityId {
                                            "publicId": undefined,
-                                           "systemId": "",
+                                           "systemId": undefined,
                                            "type": "ENTITY_ID",
                                          },
                                          "startColumn": 19,
@@ -459,7 +459,7 @@ describe('ContentModel (integration)', () => {
                                    "endRow": 0,
                                    "entityId": EntityId {
                                      "publicId": undefined,
-                                     "systemId": "",
+                                     "systemId": undefined,
                                      "type": "ENTITY_ID",
                                    },
                                    "startColumn": 11,
@@ -478,7 +478,7 @@ describe('ContentModel (integration)', () => {
                                    "endRow": 0,
                                    "entityId": EntityId {
                                      "publicId": undefined,
-                                     "systemId": "",
+                                     "systemId": undefined,
                                      "type": "ENTITY_ID",
                                    },
                                    "startColumn": 12,
@@ -497,7 +497,7 @@ describe('ContentModel (integration)', () => {
                                    "endRow": 0,
                                    "entityId": EntityId {
                                      "publicId": undefined,
-                                     "systemId": "",
+                                     "systemId": undefined,
                                      "type": "ENTITY_ID",
                                    },
                                    "startColumn": 25,
@@ -516,7 +516,7 @@ describe('ContentModel (integration)', () => {
                                    "endRow": 0,
                                    "entityId": EntityId {
                                      "publicId": undefined,
-                                     "systemId": "",
+                                     "systemId": undefined,
                                      "type": "ENTITY_ID",
                                    },
                                    "startColumn": 26,
@@ -541,7 +541,7 @@ describe('ContentModel (integration)', () => {
                                    "endRow": 0,
                                    "entityId": EntityId {
                                      "publicId": undefined,
-                                     "systemId": "",
+                                     "systemId": undefined,
                                      "type": "ENTITY_ID",
                                    },
                                    "startColumn": 29,
@@ -566,7 +566,7 @@ describe('ContentModel (integration)', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 9,
@@ -585,7 +585,7 @@ describe('ContentModel (integration)', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 10,
@@ -604,7 +604,7 @@ describe('ContentModel (integration)', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 34,
@@ -623,7 +623,7 @@ describe('ContentModel (integration)', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 35,
@@ -648,7 +648,7 @@ describe('ContentModel (integration)', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 38,
@@ -673,7 +673,7 @@ describe('ContentModel (integration)', () => {
                        "endRow": 0,
                        "entityId": EntityId {
                          "publicId": undefined,
-                         "systemId": "",
+                         "systemId": undefined,
                          "type": "ENTITY_ID",
                        },
                        "startColumn": 0,
@@ -692,7 +692,7 @@ describe('ContentModel (integration)', () => {
                        "endRow": 0,
                        "entityId": EntityId {
                          "publicId": undefined,
-                         "systemId": "",
+                         "systemId": undefined,
                          "type": "ENTITY_ID",
                        },
                        "startColumn": 1,

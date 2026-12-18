@@ -90,7 +90,7 @@ describe('convertPTokenToXToken() (integration)', () => {
                            "endRow": 0,
                            "entityId": EntityId {
                              "publicId": undefined,
-                             "systemId": "",
+                             "systemId": undefined,
                              "type": "ENTITY_ID",
                            },
                            "startColumn": 0,
@@ -456,7 +456,7 @@ describe('convertPTokenToXToken() (integration)', () => {
                        "endRow": 0,
                        "entityId": EntityId {
                          "publicId": undefined,
-                         "systemId": "",
+                         "systemId": undefined,
                          "type": "ENTITY_ID",
                        },
                        "startColumn": 0,

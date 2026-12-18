@@ -21,9 +21,9 @@ describe('entityId (unit)', () => {
       expect(entityId).toEqual({ publicId: undefined, systemId: 'foo.xml', type: ENTITY_ID });
    });
 
-   it('defaults the system identifier to an empty string', () => {
+   it('has no identifiers when given none', () => {
       const entityId = new EntityId();
 
-      expect(entityId).toEqual({ publicId: undefined, systemId: '', type: ENTITY_ID });
+      expect(entityId).toEqual({ publicId: undefined, systemId: undefined, type: ENTITY_ID });
    });
 });

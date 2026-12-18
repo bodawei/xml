@@ -94,7 +94,7 @@ describe('elementDeclaration', () => {
                        "endRow": 0,
                        "entityId": EntityId {
                          "publicId": undefined,
-                         "systemId": "",
+                         "systemId": undefined,
                          "type": "ENTITY_ID",
                        },
                        "startColumn": 83,
@@ -114,7 +114,7 @@ describe('elementDeclaration', () => {
                          "endRow": 0,
                          "entityId": EntityId {
                            "publicId": undefined,
-                           "systemId": "",
+                           "systemId": undefined,
                            "type": "ENTITY_ID",
                          },
                          "startColumn": 80,
@@ -136,7 +136,7 @@ describe('elementDeclaration', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 17,
@@ -155,7 +155,7 @@ describe('elementDeclaration', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 18,
@@ -175,7 +175,7 @@ describe('elementDeclaration', () => {
                                "endRow": 0,
                                "entityId": EntityId {
                                  "publicId": undefined,
-                                 "systemId": "",
+                                 "systemId": undefined,
                                  "type": "ENTITY_ID",
                                },
                                "startColumn": 12,
@@ -195,7 +195,7 @@ describe('elementDeclaration', () => {
                                "endRow": 0,
                                "entityId": EntityId {
                                  "publicId": undefined,
-                                 "systemId": "",
+                                 "systemId": undefined,
                                  "type": "ENTITY_ID",
                                },
                                "startColumn": 15,
@@ -214,7 +214,7 @@ describe('elementDeclaration', () => {
                                "endRow": 0,
                                "entityId": EntityId {
                                  "publicId": undefined,
-                                 "systemId": "",
+                                 "systemId": undefined,
                                  "type": "ENTITY_ID",
                                },
                                "startColumn": 16,
@@ -236,7 +236,7 @@ describe('elementDeclaration', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 24,
@@ -257,7 +257,7 @@ describe('elementDeclaration', () => {
                                "endRow": 0,
                                "entityId": EntityId {
                                  "publicId": undefined,
-                                 "systemId": "",
+                                 "systemId": undefined,
                                  "type": "ENTITY_ID",
                                },
                                "startColumn": 19,
@@ -276,7 +276,7 @@ describe('elementDeclaration', () => {
                                "endRow": 0,
                                "entityId": EntityId {
                                  "publicId": undefined,
-                                 "systemId": "",
+                                 "systemId": undefined,
                                  "type": "ENTITY_ID",
                                },
                                "startColumn": 22,
@@ -295,7 +295,7 @@ describe('elementDeclaration', () => {
                                "endRow": 0,
                                "entityId": EntityId {
                                  "publicId": undefined,
-                                 "systemId": "",
+                                 "systemId": undefined,
                                  "type": "ENTITY_ID",
                                },
                                "startColumn": 23,
@@ -318,7 +318,7 @@ describe('elementDeclaration', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 43,
@@ -337,7 +337,7 @@ describe('elementDeclaration', () => {
                              "endRow": 0,
                              "entityId": EntityId {
                                "publicId": undefined,
-                               "systemId": "",
+                               "systemId": undefined,
                                "type": "ENTITY_ID",
                              },
                              "startColumn": 44,
@@ -357,7 +357,7 @@ describe('elementDeclaration', () => {
                                "endRow": 0,
                                "entityId": EntityId {
                                  "publicId": undefined,
-                                 "systemId": "",
+                                 "systemId": undefined,
                                  "type": "ENTITY_ID",
                                },
                                "startColumn": 40,
@@ -379,7 +379,7 @@ describe('elementDeclaration', () => {
                                    "endRow": 0,
                                    "entityId": EntityId {
                                      "publicId": undefined,
-                                     "systemId": "",
+                                     "systemId": undefined,
                                      "type": "ENTITY_ID",
                                    },
                                    "startColumn": 32,
@@ -400,7 +400,7 @@ describe('elementDeclaration', () => {
                                      "endRow": 0,
                                      "entityId": EntityId {
                                        "publicId": undefined,
-                                       "systemId": "",
+                                       "systemId": undefined,
                                        "type": "ENTITY_ID",
                                      },
                                      "startColumn": 26,
@@ -428,7 +428,7 @@ describe('elementDeclaration', () => {
                                      "endRow": 0,
                                      "entityId": EntityId {
                                        "publicId": undefined,
-                                       "systemId": "",
+                                       "systemId": undefined,
                                        "type": "ENTITY_ID",
                                      },
                                      "startColumn": 33,
@@ -448,7 +448,7 @@ describe('elementDeclaration', () => {
                                      "endRow": 0,
                                      "entityId": EntityId {
                                        "publicId": undefined,
-                                       "systemId": "",
+                                       "systemId": undefined,
                                        "type": "ENTITY_ID",
                                      },
                                      "startColumn": 39,
@@ -471,7 +471,7 @@ describe('elementDeclaration', () => {
                                "endRow": 0,
                                "entityId": EntityId {
                                  "publicId": undefined,
-                                 "systemId": "",
+                                 "systemId": undefined,
                                  "type": "ENTITY_ID",
                                },
                                "startColumn": 25,
@@ -491,7 +491,7 @@ describe('elementDeclaration', () => {
                                "endRow": 0,
                                "entityId": EntityId {
                                  "publicId": undefined,
-                                 "systemId": "",
+                                 "systemId": undefined,
                                  "type": "ENTITY_ID",
                                },
                                "startColumn": 41,
@@ -510,7 +510,7 @@ describe('elementDeclaration', () => {
                                "endRow": 0,
                                "entityId": EntityId {
                                  "publicId": undefined,
-                                 "systemId": "",
+                                 "systemId": undefined,
                                  "type": "ENTITY_ID",
                                },
                                "startColumn": 42,
@@ -535,7 +535,7 @@ describe('elementDeclaration', () => {
                                "endRow": 0,
                                "entityId": EntityId {
                                  "publicId": undefined,
-                                 "systemId": "",
+                                 "systemId": undefined,
                                  "type": "ENTITY_ID",
                                },
                                "startColumn": 79,
@@ -557,7 +557,7 @@ describe('elementDeclaration', () => {
                                    "endRow": 0,
                                    "entityId": EntityId {
                                      "publicId": undefined,
-                                     "systemId": "",
+                                     "systemId": undefined,
                                      "type": "ENTITY_ID",
                                    },
                                    "startColumn": 52,
@@ -576,7 +576,7 @@ describe('elementDeclaration', () => {
                                    "endRow": 0,
                                    "entityId": EntityId {
                                      "publicId": undefined,
-                                     "systemId": "",
+                                     "systemId": undefined,
                                      "type": "ENTITY_ID",
                                    },
                                    "startColumn": 53,
@@ -596,7 +596,7 @@ describe('elementDeclaration', () => {
                                      "endRow": 0,
                                      "entityId": EntityId {
                                        "publicId": undefined,
-                                       "systemId": "",
+                                       "systemId": undefined,
                                        "type": "ENTITY_ID",
                                      },
                                      "startColumn": 47,
@@ -621,7 +621,7 @@ describe('elementDeclaration', () => {
                                    "endRow": 0,
                                    "entityId": EntityId {
                                      "publicId": undefined,
-                                     "systemId": "",
+                                     "systemId": undefined,
                                      "type": "ENTITY_ID",
                                    },
                                    "startColumn": 72,
@@ -640,7 +640,7 @@ describe('elementDeclaration', () => {
                                    "endRow": 0,
                                    "entityId": EntityId {
                                      "publicId": undefined,
-                                     "systemId": "",
+                                     "systemId": undefined,
                                      "type": "ENTITY_ID",
                                    },
                                    "startColumn": 73,
@@ -660,7 +660,7 @@ describe('elementDeclaration', () => {
                                      "endRow": 0,
                                      "entityId": EntityId {
                                        "publicId": undefined,
-                                       "systemId": "",
+                                       "systemId": undefined,
                                        "type": "ENTITY_ID",
                                      },
                                      "startColumn": 70,
@@ -682,7 +682,7 @@ describe('elementDeclaration', () => {
                                          "endRow": 0,
                                          "entityId": EntityId {
                                            "publicId": undefined,
-                                           "systemId": "",
+                                           "systemId": undefined,
                                            "type": "ENTITY_ID",
                                          },
                                          "startColumn": 62,
@@ -701,7 +701,7 @@ describe('elementDeclaration', () => {
                                          "endRow": 0,
                                          "entityId": EntityId {
                                            "publicId": undefined,
-                                           "systemId": "",
+                                           "systemId": undefined,
                                            "type": "ENTITY_ID",
                                          },
                                          "startColumn": 63,
@@ -721,7 +721,7 @@ describe('elementDeclaration', () => {
                                            "endRow": 0,
                                            "entityId": EntityId {
                                              "publicId": undefined,
-                                             "systemId": "",
+                                             "systemId": undefined,
                                              "type": "ENTITY_ID",
                                            },
                                            "startColumn": 55,
@@ -740,7 +740,7 @@ describe('elementDeclaration', () => {
                                            "endRow": 0,
                                            "entityId": EntityId {
                                              "publicId": undefined,
-                                             "systemId": "",
+                                             "systemId": undefined,
                                              "type": "ENTITY_ID",
                                            },
                                            "startColumn": 61,
@@ -767,7 +767,7 @@ describe('elementDeclaration', () => {
                                            "endRow": 0,
                                            "entityId": EntityId {
                                              "publicId": undefined,
-                                             "systemId": "",
+                                             "systemId": undefined,
                                              "type": "ENTITY_ID",
                                            },
                                            "startColumn": 64,
@@ -792,7 +792,7 @@ describe('elementDeclaration', () => {
                                      "endRow": 0,
                                      "entityId": EntityId {
                                        "publicId": undefined,
-                                       "systemId": "",
+                                       "systemId": undefined,
                                        "type": "ENTITY_ID",
                                      },
                                      "startColumn": 54,
@@ -812,7 +812,7 @@ describe('elementDeclaration', () => {
                                      "endRow": 0,
                                      "entityId": EntityId {
                                        "publicId": undefined,
-                                       "systemId": "",
+                                       "systemId": undefined,
                                        "type": "ENTITY_ID",
                                      },
                                      "startColumn": 71,
@@ -838,7 +838,7 @@ describe('elementDeclaration', () => {
                                      "endRow": 0,
                                      "entityId": EntityId {
                                        "publicId": undefined,
-                                       "systemId": "",
+                                       "systemId": undefined,
                                        "type": "ENTITY_ID",
                                      },
                                      "startColumn": 74,
@@ -863,7 +863,7 @@ describe('elementDeclaration', () => {
                                "endRow": 0,
                                "entityId": EntityId {
                                  "publicId": undefined,
-                                 "systemId": "",
+                                 "systemId": undefined,
                                  "type": "ENTITY_ID",
                                },
                                "startColumn": 45,
@@ -882,7 +882,7 @@ describe('elementDeclaration', () => {
                                "endRow": 0,
                                "entityId": EntityId {
                                  "publicId": undefined,
-                                 "systemId": "",
+                                 "systemId": undefined,
                                  "type": "ENTITY_ID",
                                },
                                "startColumn": 46,
@@ -906,7 +906,7 @@ describe('elementDeclaration', () => {
                          "endRow": 0,
                          "entityId": EntityId {
                            "publicId": undefined,
-                           "systemId": "",
+                           "systemId": undefined,
                            "type": "ENTITY_ID",
                          },
                          "startColumn": 10,
@@ -925,7 +925,7 @@ describe('elementDeclaration', () => {
                          "endRow": 0,
                          "entityId": EntityId {
                            "publicId": undefined,
-                           "systemId": "",
+                           "systemId": undefined,
                            "type": "ENTITY_ID",
                          },
                          "startColumn": 11,
@@ -944,7 +944,7 @@ describe('elementDeclaration', () => {
                          "endRow": 0,
                          "entityId": EntityId {
                            "publicId": undefined,
-                           "systemId": "",
+                           "systemId": undefined,
                            "type": "ENTITY_ID",
                          },
                          "startColumn": 81,
@@ -963,7 +963,7 @@ describe('elementDeclaration', () => {
                          "endRow": 0,
                          "entityId": EntityId {
                            "publicId": undefined,
-                           "systemId": "",
+                           "systemId": undefined,
                            "type": "ENTITY_ID",
                          },
                          "startColumn": 82,
@@ -988,7 +988,7 @@ describe('elementDeclaration', () => {
                        "endRow": 0,
                        "entityId": EntityId {
                          "publicId": undefined,
-                         "systemId": "",
+                         "systemId": undefined,
                          "type": "ENTITY_ID",
                        },
                        "startColumn": 0,
@@ -1007,7 +1007,7 @@ describe('elementDeclaration', () => {
                        "endRow": 0,
                        "entityId": EntityId {
                          "publicId": undefined,
-                         "systemId": "",
+                         "systemId": undefined,
                          "type": "ENTITY_ID",
                        },
                        "startColumn": 9,
@@ -1026,7 +1026,7 @@ describe('elementDeclaration', () => {
                        "endRow": 0,
                        "entityId": EntityId {
                          "publicId": undefined,
-                         "systemId": "",
+                         "systemId": undefined,
                          "type": "ENTITY_ID",
                        },
                        "startColumn": 0,

@@ -827,6 +827,11 @@ decision from P17. Baseline violations: 47.
 Imports `basic` and `token` (see P18). `expand/@test/EntityExpander.test.ts` imports its
 internals as module namespaces for spying, which needs a decision. Baseline violations: 87.
 
+`pToken/util/externalIdToEntityId.ts` does not follow `EntityId`'s rule (see `basic/README.md`):
+its `valueToString()` returns `''` for a missing literal, so a missing public identifier, and a
+missing system identifier when there is no external identifier at all, become `''` instead of
+`undefined`.
+
 ## P20: Make `attFixer` a workspace package
 
 Imports `basic`, `pToken` and `token`. Baseline violations: 3.
@@ -934,8 +939,6 @@ its future). Apply the stricter lint rules file by file.
 - `wellformedness/error/wellFormedError.ts` uses 116 fatal codes in 3000-3999, a range the code
   table in `basic/README.md` does not cover (also from the earlier, unfinished cleanup).
   Renumber them or document the range.
-- Decide how `EntityId` says "no identifier": a missing `systemId` becomes `''`, a missing
-  `publicId` stays `undefined`. 278 places construct one.
 - When the list covers every file, drop the override.
 
 ## P30: Widen `xToken`'s lint rules to match `basic`'s
