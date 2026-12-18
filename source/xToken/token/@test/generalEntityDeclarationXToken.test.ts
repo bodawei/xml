@@ -51,6 +51,7 @@ describe('GeneralEntityDeclarationXToken()', () => {
 
    it('constructs an entity declaration token with the name and value found in the PToken', () => {
       const result = new GeneralEntityDeclarationXToken(pToken);
+
       const modifiedResult = cloneInstance(result, {
          value: result.value.map((x) => {
             delete x.pToken;

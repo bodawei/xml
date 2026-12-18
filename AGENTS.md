@@ -121,6 +121,11 @@ Do not treat these as regressions, and do not fix them as part of unrelated work
 ## Tests
 
 - Vitest specs live in `source/**/@test/**/*.test.ts`.
+- Each test has exactly one `expect`. To check two things, write two tests.
+- Each test has three sections, in this order, with a blank line between them: setup, the work
+  being tested, then the `expect`. Leave out setup when there is none.
+- Apply these two rules to tests you write or change. Many existing tests predate them; do not
+  convert those as part of unrelated work.
 - Custom matchers are registered by the `setupFiles` in `vitest.config.mts`. To add one,
   type it in a `declare module 'vitest'` block next to its implementation, as
   `source/pToken/@test/helper/matchers.ts` does, rather than suppressing the error with

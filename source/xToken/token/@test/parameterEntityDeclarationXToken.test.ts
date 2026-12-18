@@ -51,6 +51,7 @@ describe('ParameterEntityDeclarationXToken()', () => {
 
    it('constructs an entity declaration token with the name and value found in the PToken', () => {
       const result = new ParameterEntityDeclarationXToken(pToken);
+
       const modifiedResult = cloneInstance(result, {
          value: result.value.map((x) => {
             delete x.pToken;
