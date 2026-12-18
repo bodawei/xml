@@ -16,17 +16,29 @@ const CONFORMANCE_VERSION = 'CONFORMANCE_VERSION';
  * specified in the document. However, it may be set by the user of the
  * processor to a different value than that of the document.
  */
-class ConformanceVersion {
+// Shares its name with the constructor below, as a class would, so `ConformanceVersion` is
+// both the paired type and what `new` builds.
+// oxlint-disable-next-line no-redeclare
+type ConformanceVersion = XmlVersionEdition & { readonly type: typeof CONFORMANCE_VERSION };
+
+interface ConformanceVersionConstructor {
+   new (confVer?: ConformanceVersion | XmlVersionEdition): ConformanceVersion;
+   new (version: XmlVersion): ConformanceVersion;
+   new (version: 1, edition?: Xml10Edition): ConformanceVersion;
+   new (version: 1.1, edition?: Xml11Edition): ConformanceVersion;
+}
+
+// The constructor's overloads only admit real pairs, but TypeScript cannot check that against
+// its implementation, so the pairing is asserted here. The class keeps the name
+// ConformanceVersion, which is what debuggers and snapshots show.
+// oxlint-disable-next-line typescript/no-unsafe-type-assertion, no-shadow
+const ConformanceVersion = class ConformanceVersion {
    public readonly type: typeof CONFORMANCE_VERSION = CONFORMANCE_VERSION;
 
    public readonly version: XmlVersion;
 
    public readonly edition: XmlEdition;
 
-   constructor(confVer?: ConformanceVersion | XmlVersionEdition);
-   constructor(version: XmlVersion);
-   constructor(version: 1, edition?: Xml10Edition);
-   constructor(version: 1.1, edition?: Xml11Edition);
    constructor(
       verOrConfVer?: XmlVersion | ConformanceVersion | XmlVersionEdition,
       edition?: XmlEdition,
@@ -39,6 +51,6 @@ class ConformanceVersion {
          this.edition = verOrConfVer.edition;
       }
    }
-}
+} as unknown as ConformanceVersionConstructor;
 
 export { CONFORMANCE_VERSION, ConformanceVersion };
