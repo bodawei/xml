@@ -4,11 +4,11 @@ const ENTITY_ID = 'ENTITY_ID';
 
 /*
  * Carries the textual representation of the identifier of an
- * entity. This can be thought of as a condensed version of
- * an ExternalId. However, its role in the system is either
- * as a piece of metadata describing the location of the
- * document entity, or a transient bit of data used to
- * identify an entity during the expansion process.
+ * entity. This is similar to an ExternalId. However, the
+ * role of an EntityId is either as a piece of metadata
+ * describing the location of the document entity, or
+ * a transient token that identifies an entity during
+ * the expansion process.
  */
 class EntityId {
    public readonly type: typeof ENTITY_ID = ENTITY_ID;
